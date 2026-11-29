@@ -39,3 +39,8 @@ La référence OFF et les champs de circuits distinguent une composante d'ambian
 ## Calage du carré — 2.3.51
 
 `DINING_GLASS` dans `shade-scene.js` consigne les quadrilatères mesurés sur la photo source et les contours de vitrage arrondis en pixels. La projection de la toile suit ces quadrilatères ; un second clip fixe contient aussi la barre basse dans le verre, en préservant le joint noir et les montants. La lumière naturelle utilise les mêmes quadrilatères actualisés.
+
+
+## Bureau capitaine — 2.3.52
+
+Le vitrage du bureau possède un contour cubique arrondi en pixels photo, dans `GLASS_OUTLINES.Office`. La projection reste quadrilatérale ; ce contour fixe contient la toile et la barre basse. Le joint noir reste visible dans les coins haut et bas gauche. Les mêmes coordonnées de baie alimentent le masque de lumière naturelle.

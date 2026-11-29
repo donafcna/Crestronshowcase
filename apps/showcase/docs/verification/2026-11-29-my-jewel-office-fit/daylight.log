@@ -1,0 +1,3 @@
+Dining true
+Office true
+{ checks: 6, failed: [], errors: [] }

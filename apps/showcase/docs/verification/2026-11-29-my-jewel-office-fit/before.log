@@ -1,0 +1,86 @@
+{
+  count: 10,
+  failed: [
+    {
+      type: 'roman',
+      width: 1672,
+      height: 941,
+      inside: [Array],
+      outside: [Array],
+      pass: false
+    },
+    {
+      type: 'roman',
+      width: 1591,
+      height: 959,
+      inside: [Array],
+      outside: [Array],
+      pass: false
+    },
+    {
+      type: 'roman',
+      width: 1920,
+      height: 1200,
+      inside: [Array],
+      outside: [Array],
+      pass: false
+    },
+    {
+      type: 'roman',
+      width: 1024,
+      height: 768,
+      inside: [Array],
+      outside: [Array],
+      pass: false
+    },
+    {
+      type: 'roman',
+      width: 900,
+      height: 1100,
+      inside: [Array],
+      outside: [Array],
+      pass: false
+    },
+    {
+      type: 'blackout',
+      width: 1672,
+      height: 941,
+      inside: [Array],
+      outside: [Array],
+      pass: false
+    },
+    {
+      type: 'blackout',
+      width: 1591,
+      height: 959,
+      inside: [Array],
+      outside: [Array],
+      pass: false
+    },
+    {
+      type: 'blackout',
+      width: 1920,
+      height: 1200,
+      inside: [Array],
+      outside: [Array],
+      pass: false
+    },
+    {
+      type: 'blackout',
+      width: 1024,
+      height: 768,
+      inside: [Array],
+      outside: [Array],
+      pass: false
+    },
+    {
+      type: 'blackout',
+      width: 900,
+      height: 1100,
+      inside: [Array],
+      outside: [Array],
+      pass: false
+    }
+  ],
+  errors: []
+}
