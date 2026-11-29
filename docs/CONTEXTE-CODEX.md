@@ -767,3 +767,7 @@ Géométries et fonction de déplacement identiques aux sources validées, conto
 
 ## M/Y Jewel 2.3.56 — rideaux ivoire perle
 Les quatre pièces à rideaux (Living, Dining, Master, Bedroom) conservent un nombre fixe de plis projetés sur leurs vitrages. Leur largeur suit 8 + 0,92 × position en pourcentage ; paquet à droite de 8 % à 0, déploiement intégral à 100. Le GUI utilise le même intervalle et une texture proportionnelle à la largeur. Grain et palette 2.3.55 conservés. Aucun changement des joins, automates, CH5Z, CPZ ou LPZ.
+
+
+## M/Y Jewel 2.3.59 — texture photo uniquement
+À la demande de Donatien, affiner la matière des stores bateaux et rideaux dans la scène photo, sans modifier les aperçus du GUI. La trame ivoire perle SVG possède des fils fins irréguliers et fibres déterministes (graine fixe), un éclairage vertical doux et des reflets de plis légèrement variables. Fonctions de déplacement et contours inchangés. Aucun média externe.

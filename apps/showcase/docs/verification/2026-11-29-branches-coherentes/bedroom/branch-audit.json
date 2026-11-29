@@ -1,0 +1,35 @@
+{
+  "room": "Bedroom",
+  "baselineControlStrainP90": 0.49885817585291997,
+  "branchControlStrainP90": 0.10550839453935623,
+  "calibratedRotationGain": 1.653867450546335,
+  "previewMotionP90Px720": 4.3237442016601575,
+  "previousMotionP90Px720": 4.327857494354248,
+  "method": "blended rigid branch rotations; colour used only for compositing",
+  "groups": [
+    {
+      "pivot": [
+        1080.7225206340206,
+        223.60637169882278
+      ],
+      "angle": 0.065,
+      "plant": false
+    },
+    {
+      "pivot": [
+        1097.0334928229663,
+        417.76833156216793
+      ],
+      "angle": 0.1,
+      "plant": true
+    },
+    {
+      "pivot": [
+        1172.8229665071772,
+        420.8289054197662
+      ],
+      "angle": 0.1,
+      "plant": true
+    }
+  ]
+}

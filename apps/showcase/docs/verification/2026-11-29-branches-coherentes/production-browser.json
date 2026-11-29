@@ -1,0 +1,292 @@
+[
+  {
+    "room": "Living",
+    "before": {
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.010498046875,
+        "x": 0,
+        "y": -5.828125
+      },
+      "src": "assets/video/landscape-living-foliage-v7.mp4?v=2.3.60",
+      "time": 8.1449
+    },
+    "after": {
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.010498046875,
+        "x": 0,
+        "y": -5.828125
+      },
+      "src": "assets/video/landscape-living-foliage-v7.mp4?v=2.3.60",
+      "time": 10.4179
+    },
+    "frame": {
+      "x": 280,
+      "y": 0
+    }
+  },
+  {
+    "room": "Dining",
+    "before": {
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.010498046875,
+        "x": 0,
+        "y": -5.828125
+      },
+      "src": "assets/video/landscape-dining-foliage-v7.mp4?v=2.3.60",
+      "time": 5.3619
+    },
+    "after": {
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.010498046875,
+        "x": 0,
+        "y": -5.828125
+      },
+      "src": "assets/video/landscape-dining-foliage-v7.mp4?v=2.3.60",
+      "time": 7.5863
+    },
+    "frame": {
+      "x": 280,
+      "y": 0
+    }
+  },
+  {
+    "room": "Kitchen",
+    "before": {
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.010498046875,
+        "x": 0,
+        "y": -5.828125
+      },
+      "src": "assets/video/landscape-kitchen-foliage-v7.mp4?v=2.3.60",
+      "time": 4.3364
+    },
+    "after": {
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.010498046875,
+        "x": 0,
+        "y": -5.828125
+      },
+      "src": "assets/video/landscape-kitchen-foliage-v7.mp4?v=2.3.60",
+      "time": 6.5834
+    },
+    "frame": {
+      "x": 280,
+      "y": 0
+    }
+  },
+  {
+    "room": "Office",
+    "before": {
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.010498046875,
+        "x": 0,
+        "y": -5.828125
+      },
+      "src": "assets/video/landscape-office-foliage-v7.mp4?v=2.3.60",
+      "time": 4.6117
+    },
+    "after": {
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.010498046875,
+        "x": 0,
+        "y": -5.828125
+      },
+      "src": "assets/video/landscape-office-foliage-v7.mp4?v=2.3.60",
+      "time": 6.9816
+    },
+    "frame": {
+      "x": 280,
+      "y": 0
+    }
+  },
+  {
+    "room": "Pool",
+    "before": {
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.010498046875,
+        "x": 0,
+        "y": -11.828125
+      },
+      "src": "assets/video/landscape-pool-foliage-v6.mp4?v=2.3.57",
+      "time": 15.5197
+    },
+    "after": {
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.010498046875,
+        "x": 0,
+        "y": -11.828125
+      },
+      "src": "assets/video/landscape-pool-foliage-v6.mp4?v=2.3.57",
+      "time": 17.7622
+    },
+    "frame": {
+      "x": 280,
+      "y": 0
+    }
+  },
+  {
+    "room": "Exterior",
+    "before": {
+      "ready": 4,
+      "rect": {
+        "height": 922.9896240234376,
+        "width": 1640,
+        "x": 0,
+        "y": -5.828125
+      },
+      "src": "assets/video/landscape-exterior-foliage-v7.mp4?v=2.3.60",
+      "time": 17.3047
+    },
+    "after": {
+      "ready": 4,
+      "rect": {
+        "height": 922.9896240234376,
+        "width": 1640,
+        "x": 0,
+        "y": -5.828125
+      },
+      "src": "assets/video/landscape-exterior-foliage-v7.mp4?v=2.3.60",
+      "time": 19.5898
+    },
+    "frame": {
+      "x": 280,
+      "y": 0
+    }
+  },
+  {
+    "room": "Fitness",
+    "before": {
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.010498046875,
+        "x": 0,
+        "y": -11.828125
+      },
+      "src": "assets/video/landscape-fitness-foliage-v7.mp4?v=2.3.60",
+      "time": 6.7983
+    },
+    "after": {
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.010498046875,
+        "x": 0,
+        "y": -11.828125
+      },
+      "src": "assets/video/landscape-fitness-foliage-v7.mp4?v=2.3.60",
+      "time": 9.1399
+    },
+    "frame": {
+      "x": 280,
+      "y": 0
+    }
+  },
+  {
+    "room": "Entry",
+    "before": {
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.010498046875,
+        "x": 0,
+        "y": -11.828125
+      },
+      "src": "assets/video/landscape-entry-foliage-v7.mp4?v=2.3.60",
+      "time": 6.9202
+    },
+    "after": {
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.010498046875,
+        "x": 0,
+        "y": -11.828125
+      },
+      "src": "assets/video/landscape-entry-foliage-v7.mp4?v=2.3.60",
+      "time": 9.1687
+    },
+    "frame": {
+      "x": 280,
+      "y": 0
+    }
+  },
+  {
+    "room": "Master",
+    "before": {
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.010498046875,
+        "x": 0,
+        "y": -11.828125
+      },
+      "src": "assets/video/landscape-master-foliage-v7.mp4?v=2.3.60",
+      "time": 6.7289
+    },
+    "after": {
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.010498046875,
+        "x": 0,
+        "y": -11.828125
+      },
+      "src": "assets/video/landscape-master-foliage-v7.mp4?v=2.3.60",
+      "time": 9.0042
+    },
+    "frame": {
+      "x": 280,
+      "y": 0
+    }
+  },
+  {
+    "room": "Bedroom",
+    "before": {
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.010498046875,
+        "x": 0,
+        "y": -11.828125
+      },
+      "src": "assets/video/landscape-bedroom-foliage-v7.mp4?v=2.3.60",
+      "time": 31.6014
+    },
+    "after": {
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.010498046875,
+        "x": 0,
+        "y": -11.828125
+      },
+      "src": "assets/video/landscape-bedroom-foliage-v7.mp4?v=2.3.60",
+      "time": 33.8121
+    },
+    "frame": {
+      "x": 280,
+      "y": 0
+    }
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "room": "Master",
+  "baselineControlStrainP90": null,
+  "branchControlStrainP90": 0.12021450698375702,
+  "calibratedRotationGain": 1.8206670827908675,
+  "previewMotionP90Px720": 4.326305961608887,
+  "previousMotionP90Px720": 4.818886995315552,
+  "method": "blended rigid branch rotations; colour used only for compositing",
+  "groups": [
+    {
+      "pivot": [
+        715.70790605715,
+        289.4832453904236
+      ],
+      "angle": 0.065,
+      "plant": false
+    },
+    {
+      "pivot": [
+        834.4990973869069,
+        239.05823025995605
+      ],
+      "angle": 0.04661273703853447,
+      "plant": false
+    },
+    {
+      "pivot": [
+        1238.093256659516,
+        223.21746940109546
+      ],
+      "angle": 0.06387109858364742,
+      "plant": false
+    },
+    {
+      "pivot": [
+        937.799043062201,
+        389.45802337938363
+      ],
+      "angle": 0.1,
+      "plant": true
+    },
+    {
+      "pivot": [
+        912.5358851674641,
+        432.30605738575986
+      ],
+      "angle": 0.1,
+      "plant": true
+    },
+    {
+      "pivot": [
+        1189.2822966507179,
+        419.29861849096704
+      ],
+      "angle": 0.1,
+      "plant": true
+    },
+    {
+      "pivot": [
+        719.5382883166071,
+        333.7826891002414
+      ],
+      "angle": 0.065,
+      "plant": false
+    }
+  ]
+}

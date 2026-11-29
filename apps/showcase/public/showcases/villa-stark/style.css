@@ -35,8 +35,8 @@ button { font-family: inherit; }
 /* la scène couvre toute la fenêtre (cover), ancrée à gauche pour garder la villa entière */
 .house-wrap { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: max(100vw, calc(100vh * 2496 / 1404)); aspect-ratio: 2496 / 1404; }
 .house-box { position: absolute; inset: 0; }
-.house-stage { position: absolute; inset: 0; overflow: hidden; background: #05070C; transition: filter 1.1s; }
-.house-stage.zoomed { filter: brightness(0.35) blur(6px); pointer-events: none; }
+.house-stage { position: absolute; inset: 0; overflow: hidden; background: #05070C; transition: transform 1.25s cubic-bezier(.22,.61,.36,1), filter 1.25s; }
+.house-stage.zoomed { transform: scale(1.65); filter: brightness(0.55) blur(3px); pointer-events: none; }
 .house-stage.zoomed::after { display: none; }
 .house-base { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .house-stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,7,12,0.35), rgba(5,7,12,0) 18%); pointer-events: none; }
@@ -110,7 +110,7 @@ button { font-family: inherit; }
 .visitor.ringing .visitor-bubble { opacity: 1; animation: ring 0.6s ease-in-out infinite; }
 @keyframes ring { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-3px); } }
 /* vue intérieure */
-.room-view { position: fixed; inset: 0; z-index: 8; opacity: 0; transform: scale(0.2); pointer-events: none; transition: opacity 0.8s ease 0.15s, transform 1.1s cubic-bezier(.4,0,.2,1); overflow: hidden; }
+.room-view { position: fixed; inset: 0; z-index: 8; opacity: 0; transform: scale(0.2); pointer-events: none; transition: opacity 0.8s ease 0.35s, transform 1.25s cubic-bezier(.4,0,.2,1); overflow: hidden; }
 .room-view.open { opacity: 1; transform: none; pointer-events: auto; }
 .rv-photo { position: absolute; inset: 0; background: center/cover no-repeat; transition: filter 0.9s ease; }
 .rv-night { position: absolute; inset: 0; background: linear-gradient(180deg, #0A1428, #06090F); mix-blend-mode: multiply; opacity: 0; transition: opacity 0.9s; pointer-events: none; }

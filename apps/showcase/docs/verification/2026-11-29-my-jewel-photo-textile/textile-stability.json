@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "id": "Living",
+      "fps": 55.2,
+      "stable": true,
+      "pass": true
+    },
+    {
+      "id": "Dining",
+      "fps": 59.9,
+      "stable": true,
+      "pass": true
+    },
+    {
+      "id": "Master",
+      "fps": 60.6,
+      "stable": true,
+      "pass": true
+    },
+    {
+      "id": "Bedroom",
+      "fps": 60,
+      "stable": true,
+      "pass": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,15 @@
+{
+  "room": "Fitness",
+  "frames": 1152,
+  "fps": 24,
+  "duration": 48,
+  "file": "landscape-fitness-foliage-v7.mp4",
+  "mask": "fitness-foliage-mask-v7.png",
+  "bytes": 5099255,
+  "roi": [
+    0,
+    0,
+    600,
+    451
+  ]
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "room": "Living",
+    "rigidProbesMaxRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "videoAdvanced": true,
+    "ready": 4
+  },
+  {
+    "room": "Dining",
+    "rigidProbesMaxRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "videoAdvanced": true,
+    "ready": 4
+  },
+  {
+    "room": "Kitchen",
+    "rigidProbesMaxRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "videoAdvanced": true,
+    "ready": 4
+  },
+  {
+    "room": "Office",
+    "rigidProbesMaxRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "videoAdvanced": true,
+    "ready": 4
+  },
+  {
+    "room": "Pool",
+    "rigidProbesMaxRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "videoAdvanced": true,
+    "ready": 4
+  },
+  {
+    "room": "Exterior",
+    "rigidProbesMaxRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "videoAdvanced": true,
+    "ready": 4
+  },
+  {
+    "room": "Fitness",
+    "rigidProbesMaxRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "videoAdvanced": true,
+    "ready": 4
+  },
+  {
+    "room": "Entry",
+    "rigidProbesMaxRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "videoAdvanced": true,
+    "ready": 4
+  },
+  {
+    "room": "Master",
+    "rigidProbesMaxRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "videoAdvanced": true,
+    "ready": 4
+  },
+  {
+    "room": "Bedroom",
+    "rigidProbesMaxRGB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "videoAdvanced": true,
+    "ready": 4
+  }
+]

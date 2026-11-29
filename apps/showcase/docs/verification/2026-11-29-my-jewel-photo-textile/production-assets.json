@@ -1,0 +1,21 @@
+{
+  "commit": "e600021ab5444b45851220a10d3deeb4d460f2b2",
+  "checks": [
+    {
+      "file": "index.html",
+      "matches": true
+    },
+    {
+      "file": "shade-scene.js",
+      "matches": true
+    },
+    {
+      "file": "app.js",
+      "matches": true
+    },
+    {
+      "file": "jewel.css",
+      "matches": true
+    }
+  ]
+}

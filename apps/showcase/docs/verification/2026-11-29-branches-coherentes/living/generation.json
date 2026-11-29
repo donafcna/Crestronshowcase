@@ -1,0 +1,15 @@
+{
+  "room": "Living",
+  "frames": 1152,
+  "fps": 24,
+  "duration": 48,
+  "file": "landscape-living-foliage-v7.mp4",
+  "mask": "living-foliage-mask-v7.png",
+  "bytes": 4705666,
+  "roi": [
+    0,
+    49,
+    520,
+    422
+  ]
+}

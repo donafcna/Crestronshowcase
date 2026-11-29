@@ -1,0 +1,91 @@
+{
+  "room": "Exterior",
+  "baselineControlStrainP90": 0.4585535338096595,
+  "branchControlStrainP90": 0.09504836052656174,
+  "calibratedRotationGain": 1.6041280512310305,
+  "previewMotionP90Px720": 5.534774303436279,
+  "previousMotionP90Px720": 5.562719678878783,
+  "method": "blended rigid branch rotations; colour used only for compositing",
+  "groups": [
+    {
+      "pivot": [
+        184.58151575353682,
+        151.54381777781592
+      ],
+      "angle": 0.05104292260947631,
+      "plant": false
+    },
+    {
+      "pivot": [
+        486.3454595361153,
+        196.21628423866343
+      ],
+      "angle": 0.065,
+      "plant": false
+    },
+    {
+      "pivot": [
+        675.6612029881079,
+        205.60517062281392
+      ],
+      "angle": 0.065,
+      "plant": false
+    },
+    {
+      "pivot": [
+        1263.9955770350243,
+        299.9535529115296
+      ],
+      "angle": 0.056068158518257576,
+      "plant": false
+    },
+    {
+      "pivot": [
+        132.82296650717703,
+        564.6758767268863
+      ],
+      "angle": 0.1,
+      "plant": true
+    },
+    {
+      "pivot": [
+        466.2200956937799,
+        547.8427205100957
+      ],
+      "angle": 0.1,
+      "plant": true
+    },
+    {
+      "pivot": [
+        422.96650717703346,
+        629.7130712008502
+      ],
+      "angle": 0.1,
+      "plant": true
+    },
+    {
+      "pivot": [
+        97.22488038277513,
+        720.0
+      ],
+      "angle": 0.1,
+      "plant": true
+    },
+    {
+      "pivot": [
+        797.3205741626793,
+        639.6599362380447
+      ],
+      "angle": 0.07592628414119414,
+      "plant": true
+    },
+    {
+      "pivot": [
+        1101.244019138756,
+        687.8639744952178
+      ],
+      "angle": 0.07959430892352344,
+      "plant": true
+    }
+  ]
+}

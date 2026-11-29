@@ -273,6 +273,7 @@ function enterRoom(id, navigate = true) {
   // origine du zoom : la fenêtre cliquée
   const w = id === "Pool" ? [1400, 615, 10, 10] : WIN[id];
   v.style.transformOrigin = `${sx(w[0] + w[2] / 2)}% ${sy(w[1] + w[3] / 2)}%`;
+  if (!$("#houseStage").classList.contains("zoomed")) $("#houseStage").style.transformOrigin = v.style.transformOrigin;
   $("#houseStage").classList.add("zoomed"); v.classList.add("open");
   if (navigate) go("light:" + id); else render();
 }

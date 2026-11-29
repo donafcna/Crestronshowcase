@@ -1,0 +1,95 @@
+{
+  "room": "Living",
+  "rigidMaxRGB": 0,
+  "motionP90Px720": 4.679137802124024,
+  "loopJoinP90Px": 0.18243750929832458,
+  "controlStrainP90": 0.07217904925346375,
+  "branchTracksBefore": [
+    {
+      "group": 0,
+      "frame": 48,
+      "points": 423,
+      "residualP90Px": 1.09128593966067,
+      "travelP90Px": 3.058069944381714
+    },
+    {
+      "group": 2,
+      "frame": 48,
+      "points": 136,
+      "residualP90Px": 0.7360802556115809,
+      "travelP90Px": 2.422685384750366
+    },
+    {
+      "group": 3,
+      "frame": 48,
+      "points": 99,
+      "residualP90Px": 0.4574635921210436,
+      "travelP90Px": 2.345099925994873
+    },
+    {
+      "group": 0,
+      "frame": 192,
+      "points": 419,
+      "residualP90Px": 1.4509611520662404,
+      "travelP90Px": 4.3978800773620605
+    },
+    {
+      "group": 2,
+      "frame": 192,
+      "points": 136,
+      "residualP90Px": 1.2041140996790336,
+      "travelP90Px": 3.9868574142456055
+    },
+    {
+      "group": 3,
+      "frame": 192,
+      "points": 99,
+      "residualP90Px": 0.7602188052182212,
+      "travelP90Px": 4.134365558624268
+    }
+  ],
+  "branchTracksAfter": [
+    {
+      "group": 0,
+      "frame": 48,
+      "points": 414,
+      "residualP90Px": 0.2739024003298257,
+      "travelP90Px": 3.728444814682007
+    },
+    {
+      "group": 2,
+      "frame": 48,
+      "points": 138,
+      "residualP90Px": 0.8130139440876859,
+      "travelP90Px": 4.01192569732666
+    },
+    {
+      "group": 3,
+      "frame": 48,
+      "points": 103,
+      "residualP90Px": 0.3344688498192124,
+      "travelP90Px": 2.6470882892608643
+    },
+    {
+      "group": 0,
+      "frame": 192,
+      "points": 403,
+      "residualP90Px": 0.4287987078186381,
+      "travelP90Px": 6.596786975860596
+    },
+    {
+      "group": 2,
+      "frame": 192,
+      "points": 136,
+      "residualP90Px": 1.5862491701340722,
+      "travelP90Px": 7.291927337646484
+    },
+    {
+      "group": 3,
+      "frame": 192,
+      "points": 103,
+      "residualP90Px": 0.5638444946348146,
+      "travelP90Px": 4.6109299659729
+    }
+  ]
+}

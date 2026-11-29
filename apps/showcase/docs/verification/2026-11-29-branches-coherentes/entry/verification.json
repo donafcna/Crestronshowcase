@@ -1,0 +1,67 @@
+{
+  "room": "Entry",
+  "rigidMaxRGB": 0,
+  "motionP90Px720": 3.577562046051025,
+  "loopJoinP90Px": 0.1747453808784485,
+  "controlStrainP90": 0.0026537112426012754,
+  "branchTracksBefore": [
+    {
+      "group": 0,
+      "frame": 48,
+      "points": 70,
+      "residualP90Px": 0.7111579345161461,
+      "travelP90Px": 2.9360687732696533
+    },
+    {
+      "group": 1,
+      "frame": 48,
+      "points": 143,
+      "residualP90Px": 0.44735125091246286,
+      "travelP90Px": 2.307142972946167
+    },
+    {
+      "group": 0,
+      "frame": 192,
+      "points": 68,
+      "residualP90Px": 1.368206430858727,
+      "travelP90Px": 4.287376880645752
+    },
+    {
+      "group": 1,
+      "frame": 192,
+      "points": 141,
+      "residualP90Px": 0.6363175658877875,
+      "travelP90Px": 3.5185446739196777
+    }
+  ],
+  "branchTracksAfter": [
+    {
+      "group": 0,
+      "frame": 48,
+      "points": 73,
+      "residualP90Px": 0.7257810163597105,
+      "travelP90Px": 3.208818197250366
+    },
+    {
+      "group": 1,
+      "frame": 48,
+      "points": 141,
+      "residualP90Px": 0.3228263143174269,
+      "travelP90Px": 2.4675028324127197
+    },
+    {
+      "group": 0,
+      "frame": 192,
+      "points": 73,
+      "residualP90Px": 1.416538600207437,
+      "travelP90Px": 5.609333515167236
+    },
+    {
+      "group": 1,
+      "frame": 192,
+      "points": 139,
+      "residualP90Px": 0.32873675126953206,
+      "travelP90Px": 4.316198348999023
+    }
+  ]
+}
