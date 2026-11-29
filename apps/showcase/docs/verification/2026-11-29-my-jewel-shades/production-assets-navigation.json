@@ -1,5 +1,5 @@
 {
-  "commit": "4f264b2691a076fea5333a9d19437fd296fd4b16",
+  "commit": "95f2a9ee9909a820d4c5995465d350374ec4bcbe",
   "checks": [
     {
       "file": "index.html",
@@ -10,7 +10,7 @@
     {
       "file": "app.js",
       "status": 200,
-      "sha256": "1e7d94c38cd14df1ae661ab514a71ae3c15f7f49a373b5cb81579b9a9448002f",
+      "sha256": "5d89df19a083285e2076df7b7c4610eb21d8196392c67985d1351ba67d7077e4",
       "pass": true
     },
     {
@@ -29,6 +29,12 @@
       "file": "shade-scene.js",
       "status": 200,
       "sha256": "556045cbc969c067b5a21dcda9a1a25612e843249b1f4bf0c2a1caa4583c2d28",
+      "pass": true
+    },
+    {
+      "file": "tv-broadcast.js",
+      "status": 200,
+      "sha256": "ce20bd43e78ba762b600bc97f7d64d8b3fb825b23ff4595258d7c8753a0a9f38",
       "pass": true
     },
     {

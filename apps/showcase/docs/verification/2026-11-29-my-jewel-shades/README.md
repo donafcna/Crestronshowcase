@@ -25,3 +25,10 @@ Le onzième contrôle de `framing-checks.json` confirme la présence de Yacht et
 `gui-checks.json` : 270 vues sans débordement ; `accessibility.json` : 39 vues (contraste DOM, cibles, aucun son) ; `host-checks.json` : 40 contrôles des supports et modes applicables. Le plein écran brut séparé ne s'applique pas au smartphone. `lighting-checks.json` : 30 contrôles des deux circuits, dix pièces et cinq niveaux. `dynamic.json` : 14 contrôles des scénarios, stores, TV, musique, climat et pixels de mer animés. Le test de store démarre maintenant à la fermeture réelle de fin de course avant l'ouverture et l'arrêt : les scènes ne ferment plus instantanément les stores.
 
 Build et lint passent. Les avertissements historiques sont conservés dans `lint.log`. CH5Z, CPZ slot 1 et LPZ slot 2 non modifiés.
+
+
+## Publication vérifiée
+
+Version 2.3.45, commit applicatif final `95f2a9ee`, déploiement Vercel `dpl_2r3gxz55Ci93XJwV9M6GJ9VXF5WY` READY. Huit fichiers applicatifs identiques aux blobs Git, deux redirections 308 vérifiées, paramètres `lang` et `kiosk` conservés (`production-assets-navigation.json`).
+
+En production : treize contrôles de mouvement du salon et du Beach Club, dont ouverture, fermeture, arrêt, cible et commande globale ; dix contrôles de pixels couvrant tous les espaces ; onze contrôles TV/navigation, sans erreur navigateur. Les rapports locaux détaillent les 61 contrôles de mouvement des dix espaces. La première passe TV publique a signalé les chemins relatifs de deux médias de programme hérités : remplacés par leurs adresses publiques partagées, puis nouvelle passe TV verte. Le rapport initial est conservé pour la traçabilité.
