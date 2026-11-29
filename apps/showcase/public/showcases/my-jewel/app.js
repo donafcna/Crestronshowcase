@@ -95,7 +95,7 @@ function renderHouse(){
 let roomView=null,lastRoomView=null;
 function enterRoom(id,navigate=true){
  if(backgroundOnly&&!applyingSnapshot){syncBus?.postMessage({type:'command',action:'room',value:id});return;}
- const v=$('#roomView');if(roomView&&roomView!==id)window.JEWEL_CAMERA?.transition(v);const target=document.querySelector('.jewel-zone[data-room="'+id+'"]');if(target){const bounds=target.getBoundingClientRect();v.style.transformOrigin=(bounds.left+bounds.width/2)+'px '+(bounds.top+bounds.height/2)+'px';}roomView=lastRoomView=id;photo($('.rv-photo',v),id);window.JEWEL_CAMERA?.setRoom(v,id);$('.rv-title',v).textContent=roomById[id].name;
+ const v=$('#roomView');if(roomView&&roomView!==id)window.JEWEL_CAMERA?.transition(v);v.style.transformOrigin='50% 50%';roomView=lastRoomView=id;photo($('.rv-photo',v),id);window.JEWEL_CAMERA?.setRoom(v,id);$('.rv-title',v).textContent=roomById[id].name;
  $('#houseStage').classList.add('zoomed');v.classList.add('open');window.JEWEL_MARINE.mount(v,id);
  if(navigate)go('light:'+id);else render();
 }

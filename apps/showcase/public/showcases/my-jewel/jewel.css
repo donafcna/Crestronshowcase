@@ -10,7 +10,7 @@
 .jewel-sign{position:absolute;right:5%;top:12%;z-index:4;color:white;text-shadow:0 2px 12px #000b;letter-spacing:.15em;font-size:clamp(25px,4vw,70px);font-family:Georgia,serif}
 .jewel-sign span{font-size:.35em}.jewel-sign small{display:block;font:10px Arial,sans-serif;letter-spacing:.24em;margin-top:12px}
 .jewel-zones{position:absolute;z-index:5;left:42%;right:11%;bottom:5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
-html[data-mode=background] .jewel-zones{display:block;inset:0;pointer-events:none}
+html[data-mode=background] .jewel-zones{display:none}
 html[data-mode=background] .jewel-zone{position:absolute;pointer-events:auto;min-height:0;padding:0;background:transparent;border:1px solid transparent;border-radius:7px;color:transparent;font-size:0;transition:background .2s,border-color .2s}
 html[data-mode=background] .jewel-zone:hover,html[data-mode=background] .jewel-zone:focus-visible{background:#ffffff30;border-color:#ffe1a0;outline:2px solid #fff9}
 html[data-mode=background] .jewel-zone[data-room=Pool]{left:23%;top:55%;width:9%;height:7%}
