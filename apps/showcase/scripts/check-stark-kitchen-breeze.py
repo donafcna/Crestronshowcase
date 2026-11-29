@@ -1,10 +1,12 @@
 """Check the exact composition used by the foliage-only browser layer."""
 from pathlib import Path
-import cv2,numpy as np,json
+import cv2,numpy as np,json,sys
+ROOM=sys.argv[1] if len(sys.argv)>1 else "Kitchen"
+SLUG=ROOM.lower()
 ROOT=Path(__file__).resolve().parents[1];A=ROOT/'public/showcases/villa-stark/assets'
-photo=cv2.resize(cv2.imread(str(A/'original/room-Kitchen.webp')),(1280,720))
-alpha=cv2.imread(str(A/'video/kitchen-foliage-mask-v5.png'),cv2.IMREAD_UNCHANGED)[:,:,3].astype(np.float32)/255
-cap=cv2.VideoCapture(str(A/'video/landscape-kitchen-loop-v5.mp4'))
+photo=cv2.resize(cv2.imread(str(A/f'original/room-{ROOM}.webp')),(1280,720))
+alpha=cv2.imread(str(A/f'video/{SLUG}-foliage-mask-v5.png'),cv2.IMREAD_UNCHANGED)[:,:,3].astype(np.float32)/255
+cap=cv2.VideoCapture(str(A/f'video/landscape-{SLUG}-loop-v5.mp4'))
 n=int(cap.get(cv2.CAP_PROP_FRAME_COUNT));fps=cap.get(cv2.CAP_PROP_FPS)
 assert n==1152 and fps==24,(n,fps)
 frames=[]
@@ -27,5 +29,5 @@ result={'joinFlowP90Px':seam,'firstAdjacentDifferenceRGB255':normal,'durationSec
 assert rigid==0
 assert result['foliageFlowP90Px']>.25
 assert seam<.25
-(ROOT/'docs/verification/2026-11-29-cuisine-vegetation/composition-check.json').write_text(json.dumps(result,indent=2))
+(ROOT/('docs/verification/2026-11-29-cuisine-vegetation/composition-check.json' if ROOM=='Kitchen' else 'docs/verification/2026-11-29-salle-manger-vegetation/composition-check.json')).write_text(json.dumps(result,indent=2))
 print(json.dumps(result,indent=2))

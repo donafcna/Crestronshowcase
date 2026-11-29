@@ -1,22 +1,31 @@
-"""Kitchen foliage only: anchored clusters, irregular periodic wind, rigid photo."""
+"""Kitchen/Dining foliage only: anchored clusters, irregular periodic wind, rigid photo."""
 from pathlib import Path
-import cv2, numpy as np, runpy, subprocess, imageio_ffmpeg, json
+import cv2, numpy as np, runpy, subprocess, imageio_ffmpeg, json, sys
+ROOM=sys.argv[1] if len(sys.argv)>1 else "Kitchen"
+SLUG=ROOM.lower()
 ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'public/showcases/villa-stark/assets'
-PROOF=ROOT/'docs/verification/2026-11-29-cuisine-vegetation'
+PROOF=ROOT/('docs/verification/2026-11-29-cuisine-vegetation' if ROOM=='Kitchen' else 'docs/verification/2026-11-29-salle-manger-vegetation')
 PROOF.mkdir(parents=True,exist_ok=True)
 W,H,FPS,N=1280,720,24,1152
 cv2.setNumThreads(2)
-photo=cv2.resize(cv2.imread(str(ASSETS/'original/room-Kitchen.webp')),(W,H))
-cfg=runpy.run_path(str(ROOT/'scripts/stark-foliage-masks.py'))['MASKS']['Kitchen']
+photo=cv2.resize(cv2.imread(str(ASSETS/f'original/room-{ROOM}.webp')),(W,H))
+cfg=runpy.run_path(str(ROOT/'scripts/stark-foliage-masks.py'))['MASKS'][ROOM]
 def points(p):return np.round(np.array(p)*[W/1672,H/941]).astype(np.int32)
 allowed=np.zeros((H,W),np.uint8);locked=np.zeros_like(allowed)
 for poly in cfg['crowns']:cv2.fillPoly(allowed,[points(poly)],255)
 for line,width in cfg['lines']:cv2.polylines(locked,[points(line)],False,255,round((width+14)*W/1672))
 for poly in cfg['rocks']:cv2.fillPoly(locked,[points(poly)],255)
 # The stone pier is not foliage, regardless of its warm/green pixel colours.
-locked[:,:round(1155*W/1672)]=255
-cv2.fillPoly(locked,[points([[1090,175],[1154,175],[1154,510],[1090,510]])],255)
+if ROOM=='Kitchen':
+ locked[:,:round(1155*W/1672)]=255
+ cv2.fillPoly(locked,[points([[1090,175],[1154,175],[1154,510],[1090,510]])],255)
+else:
+ # Include both forks and the small birch behind the pendant.
+ for line,width in [([[851,448],[846,412],[838,375],[829,338]],18),([[852,446],[863,408],[874,371],[883,334]],16),([[965,500],[964,406],[959,346],[943,306]],22),([[988,497],[1002,408],[1008,350],[1023,311]],22)]:
+  cv2.polylines(locked,[points(line)],False,255,round((width+20)*W/1672))
+ cv2.fillPoly(locked,[points([[620,313],[795,306],[957,351],[958,381],[620,386]])],255)
+ cv2.fillPoly(locked,[points([[600,396],[816,385],[907,456],[918,544],[650,555]])],255)
 locked=cv2.dilate(locked,np.ones((7,7),np.uint8))
 distance=cv2.distanceTransform(255-locked,cv2.DIST_L2,5)
 clearance=np.clip(distance/15,0,1);clearance=clearance**2*(3-2*clearance)
@@ -30,7 +39,7 @@ support=cv2.GaussianBlur(leaf.astype(np.float32)/255,(0,0),3)*region
 # H.264 compression. Its zero pixels expose the original sharp photograph.
 alpha=np.round(region*255).astype(np.uint8)
 mask=np.zeros((H,W,4),np.uint8);mask[:,:,:3]=255;mask[:,:,3]=alpha
-cv2.imwrite(str(ASSETS/'video/kitchen-foliage-mask-v5.png'),mask)
+cv2.imwrite(str(ASSETS/f'video/{SLUG}-foliage-mask-v5.png'),mask)
 review=photo.copy();review[:,:,1]=np.clip(review[:,:,1].astype(float)+support*90,0,255)
 cv2.imwrite(str(PROOF/'mask-review.jpg'),review)
 rng=np.random.default_rng(20261129)
@@ -44,25 +53,26 @@ def wind(knots):
 shared=wind(11);local=[wind(15),wind(17),wind(19)]
 y,x=np.mgrid[:H,:W].astype(np.float32)
 fields=[]
-for cx,cy,rx,ry in [(1190,310,75,155),(1320,300,125,200),(1510,260,220,210),(1430,520,260,85)]:
+clusters=([(1190,310,75,155),(1320,300,125,200),(1510,260,220,210),(1430,520,260,85)] if ROOM=='Kitchen' else [(870,340,100,150),(1010,300,150,210),(1520,200,220,260),(1135,480,160,90),(1430,562,160,90)])
+for cx,cy,rx,ry in clusters:
  fields.append(np.exp(-((x-cx*W/1672)/(rx*W/1672))**2-((y-cy*H/941)/(ry*H/941))**2))
 weights=np.stack(fields);weights/=np.maximum(.001,weights.sum(axis=0))
-target=ASSETS/'video/landscape-kitchen-loop-v5.mp4'
+target=ASSETS/f'video/landscape-{SLUG}-loop-v5.mp4'
 p=subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(),'-hide_banner','-loglevel','error','-y','-f','rawvideo','-pixel_format','bgr24','-video_size',f'{W}x{H}','-framerate',str(FPS),'-i','pipe:0','-an','-c:v','libx264','-threads','2','-preset','medium','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',str(target)],stdin=subprocess.PIPE)
 rigid_max=0
 for n in range(N):
  dx=np.zeros((H,W),np.float32);dy=dx.copy()
  for j,w in enumerate(weights):
   # Coherent gust with a delayed local branch response, no elastic wall warp.
-  gust=.74*shared[(n-j*7)%N]+.26*local[j%3][n]
+  gust=(.74*shared[(n-j*7)%N]+.26*local[j%3][n]) if ROOM=="Kitchen" else (.88*shared[(n-j*4)%N]+.12*local[j%3][n])
   dx+=w*(3.6 if j<3 else 2.8)*gust
-  dy+=w*.55*local[(j+1)%3][(n-5)%N]
+  dy+=w*.55*(local[(j+1)%3][(n-5)%N] if ROOM=="Kitchen" else .85*shared[(n-j*4-8)%N]+.15*local[(j+1)%3][n])
  dx*=support;dy*=support
  result=cv2.remap(photo,x+dx,y+dy,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101)
  result[region==0]=photo[region==0]
  rigid_max=max(rigid_max,int(np.max(np.abs(result[locked>0].astype(np.int16)-photo[locked>0].astype(np.int16)))))
  p.stdin.write(result.tobytes())
- if n%240==0:print('Kitchen frame',n,flush=True)
+ if n%240==0:print(ROOM,'frame',n,flush=True)
 p.stdin.close()
 if p.wait():raise RuntimeError('Encoding failed')
 (PROOF/'generation.json').write_text(json.dumps({'frames':N,'fps':FPS,'duration':N/FPS,'seed':20261129,'method':'anchored foliage clusters with correlated cubic gusts','maxHorizontalPx720':3.6,'maxVerticalPx720':.55,'rigidPixelDifferenceBeforeEncoding':rigid_max,'browserMaskExcludesRigidPixels':True,'bytes':target.stat().st_size},indent=2))

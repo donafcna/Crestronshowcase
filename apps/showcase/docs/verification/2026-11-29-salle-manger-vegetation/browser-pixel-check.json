@@ -1,0 +1,26 @@
+{
+  "smallBirch": {
+    "maxRGBDifference": 0.0,
+    "meanRGBDifference": 0.0
+  },
+  "centralTrunk": {
+    "maxRGBDifference": 0.0,
+    "meanRGBDifference": 0.0
+  },
+  "windowMullion": {
+    "maxRGBDifference": 0.0,
+    "meanRGBDifference": 0.0
+  },
+  "pendant": {
+    "maxRGBDifference": 0.0,
+    "meanRGBDifference": 0.0
+  },
+  "canopy": {
+    "maxRGBDifference": 171.0,
+    "meanRGBDifference": 27.33246212121212
+  },
+  "grasses": {
+    "maxRGBDifference": 118.0,
+    "meanRGBDifference": 16.008477366255143
+  }
+}

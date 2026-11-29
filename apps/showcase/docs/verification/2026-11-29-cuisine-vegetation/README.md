@@ -9,3 +9,7 @@ Contrôles : masque alpha des surfaces rigides, différence des pixels fixes ava
 ## Résultats locaux
 
 Vidéo 48 s / 1152 images. Après composition : différence des pixels rigides = 0 ; mouvement du feuillage P90 = 1,27 px ; raccord de boucle P90 = 0,12 px. Dans le navigateur, captures séparées de six secondes : mur et panneau de bois strictement identiques ; feuillage différence moyenne 4,87 / 255. Lecture effective v5, masque PNG chargé, aucune erreur console. Les captures sont prises en 1440 × 1000.
+
+## Publication
+
+Commit 8f3c41df1b308000044d3e141ccedb359b1a3226 déployé READY. Média cuisine v5 de 48 s et masque alpha vérifiés sur le domaine public, lecture effective readyState 4. Voir production-playback.json.

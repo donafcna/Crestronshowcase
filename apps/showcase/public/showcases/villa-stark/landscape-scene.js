@@ -26,15 +26,16 @@
  }
  function create(id,parent,geometry){
   const video=document.createElement('video');video.className='stark-landscape';video.dataset.landscape=id;
-  video.src=`assets/video/landscape-${id.toLowerCase()}-loop-${['Living','Kitchen'].includes(id)?'v5':'v4'}.mp4?v=2.3.49`;
+  video.src=`assets/video/landscape-${id.toLowerCase()}-loop-${['Living','Kitchen','Dining'].includes(id)?'v5':'v4'}.mp4?v=2.3.50`;
   video.poster=id==='Exterior'?'assets/original/hero-off.webp':`assets/original/room-${id}.webp`;
   video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;video.preload='metadata';
   video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('aria-hidden','true');
   video.addEventListener('error',playback);
-  // Kitchen has a foliage-only alpha matte: the pier and window frames never
+  // Foliage-only alpha mattes: the pier, trunks and window frames never
   // enter the video layer, including compression noise around moving leaves.
-  const mask=id==='Kitchen'?'url("assets/video/kitchen-foliage-mask-v5.png")':maskUrl(id,geometry);
-  Object.assign(video.style,{position:'absolute',pointerEvents:'none',zIndex:'0',objectFit:'fill',maskImage:mask,maskSize:'100% 100%',maskRepeat:'no-repeat'});
+  const foliageMask=['Kitchen','Dining'].includes(id)?`url("assets/video/${id.toLowerCase()}-foliage-mask-v5.png")`:null;
+  const mask=foliageMask?`${maskUrl(id,geometry)},${foliageMask}`:maskUrl(id,geometry);
+  Object.assign(video.style,{position:'absolute',pointerEvents:'none',zIndex:'0',objectFit:'fill',maskImage:mask,maskComposite:foliageMask?'intersect':'add',maskSize:'100% 100%',maskRepeat:'no-repeat'});
   if(id==='Exterior'){Object.assign(video.style,{inset:'0',width:'100%',height:'100%'});parent.insertBefore(video,parent.querySelector('.win'));}
   else parent.appendChild(video);
   const r={id,video};records.set(id,r);return r;
