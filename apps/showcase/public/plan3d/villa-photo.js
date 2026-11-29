@@ -57,14 +57,14 @@ export function createVillaPhoto(renderer) {
       vec2 p=vec2(vUv.x,1.-vUv.y),uv=vUv;
       if(windStrength>0.){
         vec2 vegetation=texture2D(foliageMap,vUv).rg;
-        // Slow shared gust, independent leaf clusters and tiny grass ripples.
-        // Pixel amplitudes are calibrated to the 1672x941 source photograph.
-        float gust=.68*sin(time*.78+p.x*7.+p.y*5.)
-                  +.23*sin(time*1.17+p.x*10.)+.09*sin(time*1.95+p.y*8.);
-        float tips=sin(time*2.73+p.x*37.-p.y*19.);
-        vec2 shift=vec2(4.4*gust+.65*tips, .85*sin(time*.78+p.x*9.+p.y*6.))
-                   *vegetation.r;
-        shift+=vec2(.32*sin(time*1.3+p.x*45.+p.y*29.),.09*tips)*vegetation.g;
+        // Broad, slow gusts keep neighbouring branches moving together.
+        // Existing masks anchor trunks and exclude architecture and mountains.
+        float gust=.72*sin(time*.43)+.20*sin(time*.71+.8)+.08*sin(time*1.13+1.7);
+        float canopy=sin(time*.57+p.x*5.+p.y*2.);
+        float tips=sin(time*1.6+p.x*18.+p.y*6.);
+        vec2 shift=vec2(1.65*gust+.35*canopy+.08*tips,
+                        .16*sin(time*.43+.5))*vegetation.r;
+        shift+=vec2(.16*gust,.025*tips)*vegetation.g;
         vec2 candidate=vUv+shift/vec2(1672.,941.);
         // Also guard the sampled position: never pull masonry across a mask edge.
         vec2 destination=texture2D(foliageMap,candidate).rg;
@@ -98,11 +98,9 @@ export function createVillaPhoto(renderer) {
         }
         if(steam>0. && inside(p,steamRect)>.5){float mist=.5+.5*sin(p.y*22.+time*.4+sin(p.x*35.+time*.25));color=mix(color,vec3(.72),steam*(.05+.09*mist));}
         color+=vec3(.18,.035,.005)*heat*exp(-distance(p,heatPoint)*55.);
-        // Subtle room air movement and audio pulse, never random simulated feedback.
+        // Subtle room air movement, never random simulated feedback.
         float flow=exp(-pow((p.x-.91)*35.,2.))*exp(-pow((p.y-.75)*8.,2.));
         color+=mix(vec3(.015,.035,.06),vec3(.055,.025,.008),heating)*hvac*flow*(.6+.4*sin(time*3.+p.y*80.));
-        float wave=abs(fract(distance(p,vec2(.89,.68))*8.-time*.65)-.5);
-        color+=vec3(.025,.04,.045)*audioLevel*(1.-smoothstep(0.,.08,wave))*exp(-distance(p,vec2(.89,.68))*12.);
       }
       color+=wet*vec3(.01,.018,.02)*(.5+.5*sin(p.x*210.+p.y*150.+time));
       gl_FragColor=vec4(color,opacity);
