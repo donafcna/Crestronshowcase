@@ -1,8 +1,7 @@
 {
   "name": "crestronshowcase",
   "private": true,
-  "version": "2.3.60",
-
+  "version": "2.3.64",
   "type": "module",
   "scripts": {
     "dev": "vite",

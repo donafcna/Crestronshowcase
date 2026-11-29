@@ -1050,3 +1050,7 @@ Les dix vues végétalisées utilisent des rotations de groupes de branches auto
 
 Stores bateaux et rideaux ivoire perle : fils fins irréguliers, petites fibres et variation douce de lumière sur la hauteur. Les plis des rideaux ont des reflets moins répétitifs et des ombres plus douces. Modification du rendu photographique uniquement ; aperçus et commandes du GUI conservés.
 
+
+## 2.3.61 — 29 novembre 2026 — Villa FTV : décors plein écran
+
+Les 17 photos de pièces remplissent désormais tout le fond derrière la GUI, avec cadrage proportionnel cover, comme la vue générale. TV et effets restent dans le repère de la photo. Le correctif local 2.3.59 fait passer les changements entre pièces par le dézoom extérieur puis le zoom de destination. Vérification navigateur des 17 pièces en 1280×720 : couverture entière et arrivée fixe ; aucune erreur console. Build et lint terminés sans erreur. Publication autorisée par Donatien après validation locale.

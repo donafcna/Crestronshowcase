@@ -1,0 +1,131 @@
+{
+  "checks": [
+    {
+      "id": "Living",
+      "case": "dolly",
+      "first": {
+        "transform": "matrix(1.02804, 0, 0, 1.02804, -11.6869, 3.28792)",
+        "animation": "rv-camera-dolly",
+        "layers": true,
+        "controlsOutside": true
+      },
+      "second": "matrix(1.0281, 0, 0, 1.0281, -11.643, 3.27748)",
+      "pass": true
+    },
+    {
+      "id": "Dining",
+      "case": "dolly",
+      "first": {
+        "transform": "matrix(1.03101, 0, 0, 1.03101, -7.52019, -1.6919)",
+        "animation": "rv-camera-dolly",
+        "layers": true,
+        "controlsOutside": true
+      },
+      "second": "matrix(1.03106, 0, 0, 1.03106, -7.49198, -1.68508)",
+      "pass": true
+    },
+    {
+      "id": "Kitchen",
+      "case": "dolly",
+      "first": {
+        "transform": "matrix(1.03002, 0, 0, 1.03002, 8.01949, 2.81988)",
+        "animation": "rv-camera-dolly",
+        "layers": true,
+        "controlsOutside": true
+      },
+      "second": "matrix(1.03007, 0, 0, 1.03007, 7.98854, 2.81064)",
+      "pass": true
+    },
+    {
+      "id": "Office",
+      "case": "dolly",
+      "first": {
+        "transform": "matrix(1.03203, 0, 0, 1.03203, -10.3509, 2.25237)",
+        "animation": "rv-camera-dolly",
+        "layers": true,
+        "controlsOutside": true
+      },
+      "second": "matrix(1.0321, 0, 0, 1.0321, -10.31, 2.24065)",
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "case": "dolly",
+      "first": {
+        "transform": "matrix(1.02901, 0, 0, 1.02901, 5.34839, -2.25662)",
+        "animation": "rv-camera-dolly",
+        "layers": true,
+        "controlsOutside": true
+      },
+      "second": "matrix(1.02905, 0, 0, 1.02905, 5.33185, -2.25064)",
+      "pass": true
+    },
+    {
+      "id": "Fitness",
+      "case": "dolly",
+      "first": {
+        "transform": "matrix(1.03205, 0, 0, 1.03205, -7.33382, 2.43893)",
+        "animation": "rv-camera-dolly",
+        "layers": true,
+        "controlsOutside": true
+      },
+      "second": "matrix(1.03212, 0, 0, 1.03212, -7.28984, 2.42643)",
+      "pass": true
+    },
+    {
+      "id": "Entry",
+      "case": "dolly",
+      "first": {
+        "transform": "matrix(1.02903, 0, 0, 1.02903, 7.01088, 1.87739)",
+        "animation": "rv-camera-dolly",
+        "layers": true,
+        "controlsOutside": true
+      },
+      "second": "matrix(1.02909, 0, 0, 1.02909, 6.98124, 1.86846)",
+      "pass": true
+    },
+    {
+      "id": "Master",
+      "case": "dolly",
+      "first": {
+        "transform": "matrix(1.03102, 0, 0, 1.03102, -9.35336, -2.06682)",
+        "animation": "rv-camera-dolly",
+        "layers": true,
+        "controlsOutside": true
+      },
+      "second": "matrix(1.03108, 0, 0, 1.03108, -9.32092, -2.05946)",
+      "pass": true
+    },
+    {
+      "id": "Bedroom",
+      "case": "dolly",
+      "first": {
+        "transform": "matrix(1.03003, 0, 0, 1.03003, 8.01496, 2.06644)",
+        "animation": "rv-camera-dolly",
+        "layers": true,
+        "controlsOutside": true
+      },
+      "second": "matrix(1.03009, 0, 0, 1.03009, 7.98204, 2.05816)",
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "dolly",
+      "first": {
+        "transform": "matrix(1.02806, 0, 0, 1.02806, -6.32745, 1.68548)",
+        "animation": "rv-camera-dolly",
+        "layers": true,
+        "controlsOutside": true
+      },
+      "second": "matrix(1.02813, 0, 0, 1.02813, -6.28837, 1.67449)",
+      "pass": true
+    },
+    {
+      "case": "exterior",
+      "pass": true,
+      "motion": "true",
+      "animated": true
+    }
+  ],
+  "errors": []
+}

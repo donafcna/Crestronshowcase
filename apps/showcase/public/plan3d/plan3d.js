@@ -1,4 +1,4 @@
-import { photoHit, photoWindow } from './villa-photo-navigation.js';
+import { photoHit, photoWindow } from './villa-photo-navigation.js?v=2026-11-29-fullscreen-2';
 /* ===========================================================================
  * Plan3D — fond de page 3D du SITE VITRINE (crestrongui.vercel.app), à la place de la vidéo.
  * Vue d'ensemble de la villa en écorché puis zoom sur la pièce affichée par le GUI, qui tourne
@@ -23,9 +23,9 @@ import { createResidence } from './residence.js?v=2026-11-22-chalet-1';
 import { enrichRoom } from './room-features.js?v=2026-09-27-residence-1';
 import { furnishSpecialRoom } from './special-rooms.js?v=2026-09-17-rooms-1';
 import { createSalonPhoto } from './salon-photo.js?v=2026-11-28-1';
-import { createVillaPhoto } from './villa-photo.js?v=2026-11-28-1';
+import { createVillaPhoto } from './villa-photo.js?v=2026-11-29-wind-3';
 import { PHOTO_ROOMS } from './villa-photo-layouts.js';
-import { createTVStage } from './tv-stage.js?v=2026-11-23-race-2';
+import { createTVStage } from './tv-stage.js?v=2026-11-29-runway-2';
 import { drawProgramme } from './tv-programmes.js?v=2026-09-16-estate-2';
 import { addNaturalMotion } from './natural-motion.js?v=2026-11-22-villa-4';
 
@@ -764,6 +764,7 @@ export function createPlan3D(opts) {
         else beginFocus(R);
     }
     function overview() {
+        tvStage?.pause();
         if (phase === 'overview-closed' || phase === 'overview-closing' || phase === 'overview-travel' || phase === 'assembling') return;
         activeRoom = null; tween = null; shellTween = null; layoutTween = null; showOnly(null);
         phase = 'overview-travel';
@@ -908,13 +909,14 @@ export function createPlan3D(opts) {
                 if (activeRoom.cfg.circuits) level = activeRoom.renderLevels.reduce(function (a, v) { return a + v; }, 0) / Math.max(1, activeRoom.renderLevels.length) * 1.8;
                 roomLights[i].intensity = level * (i === 0 ? 55 : 30) * (l.sousMarin ? .3 : 1);
             });
+            if(!activeRoom.tv||activeRoom.tv.source<=0||!activeRoom.tv.screen.st.program)tvStage?.pause();
             if (activeRoom.tv) activeRoom.tv.light.intensity = activeRoom.tv.source > 0 ? .28 : 0;
             if (activeRoom.tv && activeRoom.tv.source > 0 && ts - (activeRoom.tv.lastFrame || 0) >= 1000/(quality<1.25?10:15)) {
                 var television=activeRoom.tv,screen=television.screen;television.lastFrame=ts;
                 if(screen.st.program){
                     if(!screen.st.paused)screen.st.tick++;
                     tvStage ||= createTVStage(renderer,{realisticRace:cfg.raceBroadcast!==false,detailedRaceMaterials:cfg.raceMaterials!==false});
-                    screen.st.programme=tvStage.render(screen.st.source,screen.st.tick/15,screen.st.row);
+                    screen.st.programme=tvStage.render(screen.st.source,screen.st.tick/15,screen.st.row,screen.st.paused);
                     television.on.map=tvStage.texture;
                 }else television.on.map=screen.tex;
             }
@@ -923,7 +925,7 @@ export function createPlan3D(opts) {
                 // A travelling wave, not an almost static halo: expand then fade every 1.6 s.
                 // Both ends vanish at the loop boundary, so the diameter never visibly snaps.
                 var wave=(idle/1.6+s.phase/(Math.PI*2))%1, volume=level;
-                s.ring.visible=on;s.ring.material.opacity=on?(.16+volume*.16)*Math.sin(Math.PI*wave):0;
+                s.ring.visible=false;s.ring.material.opacity=on?(.16+volume*.16)*Math.sin(Math.PI*wave):0;
                 s.ring.scale.setScalar(on?2*(1+volume*.85)*(.6+.4*wave):1);
             });
             if(activeRoom.wellness){
@@ -962,6 +964,7 @@ export function createPlan3D(opts) {
         if (villaPhoto && !tvStage && villaPhoto.metrics().ready) {
             tvStage = createTVStage(renderer,{realisticRace:cfg.raceBroadcast!==false,detailedRaceMaterials:cfg.raceMaterials!==false});
             tvStage.render(2,0,0);
+            tvStage.pause();
         }
         renderer.info.autoReset = false; renderer.info.reset();
         renderer.clear();
