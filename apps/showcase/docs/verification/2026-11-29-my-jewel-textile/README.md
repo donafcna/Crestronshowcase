@@ -11,3 +11,5 @@ Choix de conception : lin-soie ivoire perle, reflet satiné discret, grain très
 - `gui-checks.json` : 270 vues ; `host-checks.json` : 40 cas des supports et modes applicables ; `accessibility.json` : 39 vues. Pas de plein écran brut séparé sur smartphone.
 
 Build et lint passent, avertissements historiques dans `lint.log`. Réalisation SVG/CSS native ; aucun générateur d'image ni média externe utilisé. Le grain a une graine fixe et les motifs ne sont pas animés. Il s'agit d'un rendu textile, pas d'une référence de fournisseur. Aucun CH5Z, CPZ slot 1, LPZ slot 2 ou matériel modifié.
+
+Production : version 2.3.55, commit 8e4dba4f, déploiement Vercel READY. Les trois sources publiques correspondent exactement aux objets Git (SHA-256). Captures Office et Dining sans erreur ; dix contrôles des arrondis Office en ligne passent, deux occultations sur cinq dimensions.
