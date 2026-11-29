@@ -27,7 +27,7 @@
  function create(id,parent,geometry){
   const video=document.createElement('video');video.className='stark-landscape';video.dataset.landscape=id;
   const slug=id==='ExteriorFoliage'?'exterior':id.toLowerCase();
-  const file=id==='Exterior'?'landscape-exterior-loop-v4.mp4':`landscape-${slug}-foliage-v7.mp4`;
+  const file=id==='Exterior'?'landscape-exterior-loop-v4.mp4':`landscape-${slug}-foliage-${id==='Living'?'v8':'v7'}.mp4`;
   video.src=`assets/video/${file}?v=2.3.60`;
   video.poster=id.startsWith('Exterior')?'assets/original/hero-on.webp':`assets/original/room-${id}.webp`;
   video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;video.preload='metadata';
@@ -35,7 +35,7 @@
   video.addEventListener('error',playback);
   // Foliage-only alpha mattes: the pier, trunks and window frames never
   // enter the video layer, including compression noise around moving leaves.
-  const maskFile=id==='Exterior'?'exterior-atmosphere-mask-v6.png':`${slug}-foliage-mask-v7.png`;
+  const maskFile=id==='Exterior'?'exterior-atmosphere-mask-v6.png':`${slug}-foliage-mask-${id==='Living'?'v8':'v7'}.png`;
   const foliageMask=`url("assets/video/${maskFile}")`;
   const glazed=!id.startsWith('Exterior')&&id!=='Pool';
   const mask=glazed?`${maskUrl(id,geometry)},${foliageMask}`:foliageMask;
