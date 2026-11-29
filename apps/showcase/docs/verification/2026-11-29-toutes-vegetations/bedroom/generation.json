@@ -1,0 +1,17 @@
+{
+  "room": "Bedroom",
+  "frames": 1152,
+  "fps": 24,
+  "duration": 48,
+  "amplitudePx720": 14.4,
+  "rigidMaskPixels": 60480,
+  "file": "landscape-bedroom-foliage-v6.mp4",
+  "mask": "bedroom-foliage-mask-v6.png",
+  "bytes": 2454772,
+  "roi": [
+    1025,
+    93,
+    1210,
+    421
+  ]
+}

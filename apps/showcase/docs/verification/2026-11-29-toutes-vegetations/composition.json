@@ -1,0 +1,92 @@
+[
+  {
+    "room": "Living",
+    "duration": 48,
+    "rigidMaxRGBDifference": 0,
+    "foliageP90Px720": 4.697251510620117,
+    "firstTwoSecondsP90Px720": 3.052865982055664,
+    "joinP90Px720": 0.18148566782474518,
+    "activePixels": 37567
+  },
+  {
+    "room": "Dining",
+    "duration": 48,
+    "rigidMaxRGBDifference": 0,
+    "foliageP90Px720": 5.122300481796265,
+    "firstTwoSecondsP90Px720": 2.8634884357452393,
+    "joinP90Px720": 0.15896326303482056,
+    "activePixels": 68822
+  },
+  {
+    "room": "Kitchen",
+    "duration": 48,
+    "rigidMaxRGBDifference": 0,
+    "foliageP90Px720": 4.736490488052368,
+    "firstTwoSecondsP90Px720": 2.841846466064453,
+    "joinP90Px720": 0.17486293613910675,
+    "activePixels": 30151
+  },
+  {
+    "room": "Office",
+    "duration": 48,
+    "rigidMaxRGBDifference": 0,
+    "foliageP90Px720": 4.4089783191680905,
+    "firstTwoSecondsP90Px720": 3.03786563873291,
+    "joinP90Px720": 0.16030699014663696,
+    "activePixels": 53299
+  },
+  {
+    "room": "Fitness",
+    "duration": 48,
+    "rigidMaxRGBDifference": 0,
+    "foliageP90Px720": 4.506975173950195,
+    "firstTwoSecondsP90Px720": 3.0450923442840576,
+    "joinP90Px720": 0.14270803332328796,
+    "activePixels": 52938
+  },
+  {
+    "room": "Entry",
+    "duration": 48,
+    "rigidMaxRGBDifference": 0,
+    "foliageP90Px720": 3.5546162128448486,
+    "firstTwoSecondsP90Px720": 2.334418296813965,
+    "joinP90Px720": 0.15183743834495544,
+    "activePixels": 14324
+  },
+  {
+    "room": "Master",
+    "duration": 48,
+    "rigidMaxRGBDifference": 0,
+    "foliageP90Px720": 4.818886995315552,
+    "firstTwoSecondsP90Px720": 4.041655540466309,
+    "joinP90Px720": 0.14631639420986176,
+    "activePixels": 78450
+  },
+  {
+    "room": "Bedroom",
+    "duration": 48,
+    "rigidMaxRGBDifference": 0,
+    "foliageP90Px720": 4.327857494354248,
+    "firstTwoSecondsP90Px720": 3.0211517810821533,
+    "joinP90Px720": 0.1659165322780609,
+    "activePixels": 20141
+  },
+  {
+    "room": "Exterior",
+    "duration": 48,
+    "rigidMaxRGBDifference": 0,
+    "foliageP90Px720": 5.562719678878783,
+    "firstTwoSecondsP90Px720": 3.4786877632141113,
+    "joinP90Px720": 0.1581156998872757,
+    "activePixels": 86438
+  },
+  {
+    "room": "Pool",
+    "duration": 48,
+    "rigidMaxRGBDifference": 0,
+    "foliageP90Px720": 5.74913215637207,
+    "firstTwoSecondsP90Px720": 2.9615254402160645,
+    "joinP90Px720": 0.1623639166355133,
+    "activePixels": 85636
+  }
+]

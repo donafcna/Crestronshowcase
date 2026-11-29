@@ -1,0 +1,50 @@
+[
+  {
+    "format": "Dalle TSW",
+    "pool": {
+      "active": "true",
+      "paused": false,
+      "ready": 4
+    },
+    "exterior": {
+      "active": "false",
+      "paused": true
+    }
+  },
+  {
+    "format": "PC / Xpanel",
+    "pool": {
+      "active": "true",
+      "paused": false,
+      "ready": 4
+    },
+    "exterior": {
+      "active": "false",
+      "paused": true
+    }
+  },
+  {
+    "format": "Tablette",
+    "pool": {
+      "active": "true",
+      "paused": false,
+      "ready": 4
+    },
+    "exterior": {
+      "active": "false",
+      "paused": true
+    }
+  },
+  {
+    "format": "Smartphone",
+    "pool": {
+      "active": "true",
+      "paused": false,
+      "ready": 4
+    },
+    "exterior": {
+      "active": "false",
+      "paused": true
+    }
+  }
+]

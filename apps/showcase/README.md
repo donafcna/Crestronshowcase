@@ -937,3 +937,10 @@ Commit applicatif 6d623aa publié par main → Vercel crestrongui, état READY. 
 Matière native SVG inspirée d'un lin-soie ivoire perle : micrograin déterministe, trame irrégulière discrète, reflet satiné léger, plis bateau à ombres douces. Les rideaux reçoivent des plis plus amples proportionnés à la largeur de chaque vitrage ; le blackout conserve une finition mate coordonnée. Les aperçus du GUI reprennent cette matière. Trois propositions comparées : ivoire perle (retenu par défaut), champagne plus brillant, pierre plus mat. Les variantes sont des captures de conception, sans ajout de sélecteur dans le GUI.
 
 Géométries et fonction de déplacement identiques aux sources validées, contours de vitrages conservés, variation de lumière et réglages électriques inchangés. Grain fixe sans animation ; stabilité et fluidité vérifiées. Preuves : docs/verification/2026-11-29-my-jewel-textile/. Aucun média externe ni changement matériel.
+
+
+## 29/11/2026 — Villa Stark 2.3.57 : végétations visibles dans toutes les vues
+
+Nouvelles boucles de feuillage cohérent de 48 secondes pour les pièces donnant sur le jardin, la piscine et la vue générale. Suite parentale v6 conservée. Masques alpha propres à chaque photo : troncs, minéral, montants et mobilier fixes. La vue générale sépare désormais atmosphère/eau et feuillage ; la piscine reçoit son propre paysage animé.
+
+Recette : dix médias décodés, mouvement P90 3,55–5,75 px à 720p, trente références rigides identiques entre captures navigateur ; lecture effective dans chaque vue et pause des vues masquées. Quatre supports et trois thèmes parcourus. Build/lint passés. Voir `docs/verification/2026-11-29-toutes-vegetations`.

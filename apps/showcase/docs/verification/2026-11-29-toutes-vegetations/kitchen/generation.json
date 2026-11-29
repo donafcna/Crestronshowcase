@@ -1,0 +1,17 @@
+{
+  "room": "Kitchen",
+  "frames": 1152,
+  "fps": 24,
+  "duration": 48,
+  "amplitudePx720": 14.4,
+  "rigidMaskPixels": 717197,
+  "file": "landscape-kitchen-foliage-v6.mp4",
+  "mask": "kitchen-foliage-mask-v6.png",
+  "bytes": 3139186,
+  "roi": [
+    885,
+    78,
+    1280,
+    428
+  ]
+}

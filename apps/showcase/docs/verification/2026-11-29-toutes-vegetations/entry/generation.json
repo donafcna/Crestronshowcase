@@ -1,0 +1,17 @@
+{
+  "room": "Entry",
+  "frames": 1152,
+  "fps": 24,
+  "duration": 48,
+  "amplitudePx720": 14.4,
+  "rigidMaskPixels": 81020,
+  "file": "landscape-entry-foliage-v6.mp4",
+  "mask": "entry-foliage-mask-v6.png",
+  "bytes": 2395382,
+  "roi": [
+    1123,
+    0,
+    1280,
+    548
+  ]
+}
