@@ -1,0 +1,26 @@
+{
+  "commit": "93fcd87d41828baeebf03101ed89f0beae893e1b",
+  "checks": [
+    {
+      "file": "index.html",
+      "url": "https://crestrongui.vercel.app/showcases/my-jewel/index.html",
+      "status": 200,
+      "sha256": "3c074c12440d6e26b6e445b425f7b946243264fdf51102bc2aed1e52a72b2347",
+      "pass": true
+    },
+    {
+      "file": "shade-scene.js",
+      "url": "https://crestrongui.vercel.app/showcases/my-jewel/shade-scene.js?v=2.3.52",
+      "status": 200,
+      "sha256": "bf105b924edb81e1fbe664550f7fd8d5150e7f7293d287cec914ced2ddcff3b9",
+      "pass": true
+    },
+    {
+      "file": "lighting-scene.js",
+      "url": "https://crestrongui.vercel.app/showcases/my-jewel/lighting-scene.js?v=2.3.52",
+      "status": 200,
+      "sha256": "fc2de12d05cb02ae84e5f89e1834060d035a96049c42246febd62de687b199bc",
+      "pass": true
+    }
+  ]
+}

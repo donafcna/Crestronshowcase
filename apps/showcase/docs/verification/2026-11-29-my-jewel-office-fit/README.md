@@ -9,3 +9,8 @@ Le contour fixe du vitrage du bureau suit les joints photographiques, avec des c
 Aucun changement au moteur de déplacement, aux autres coordonnées de vitrages ou au matériel.
 
 Le masque de lumière naturelle réutilise les contours arrondis : les coins du cadre restent des surfaces intérieures, sans triangle artificiellement éclairé. Les six contrôles de lumière sur Office et Dining passent, contribution électrique conservée.
+
+
+## Publication vérifiée — 2.3.52
+
+Sources `93fcd87d`, déploiement Vercel `dpl_BWW4PnE4MMEKHZApU4q4H7C3ePBF` READY. Index, géométrie et moteur de lumière identiques aux blobs Git (`production-assets.json`). Les dix contrôles du store et du blackout passent en ligne, sans erreur navigateur (`production-fit.json`). `public-roman-detail.png` montre les deux coins gauches de la version publique.
