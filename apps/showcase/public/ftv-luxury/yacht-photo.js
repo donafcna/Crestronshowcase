@@ -64,19 +64,20 @@
   // Discrete luminaires mapped to the deck edges in the overview photograph.
   function exteriorLights(g,w,h){
     const values=controller.state().levels;
-    const dot=(x,y,color,level,r=1.5)=>{if(level<=0)return;g.globalAlpha=Math.min(1,level/100);g.fillStyle=color;g.beginPath();g.arc(w*x,h*y,r*w/1672,0,Math.PI*2);g.fill();};
-    const rows=[
-      ['led_roof',.435,.575,.480,9],
-      ['led_sundeck',.40,.605,.516,12],
-      ['led_bridge',.365,.65,.552,15],
-      ['led_owner',.335,.68,.592,18],
-      ['led_main',.315,.705,.635,21],
-      ['led_swim',.248,.335,.666,7]
+    // Coordinates are traced against the visible soffits and the waterline of
+    // the four-deck photograph; no evenly spaced lights are placed in the sky.
+    const fixtures=[
+      ['led_sundeck',[[729,482],[765,482],[807,483],[854,484],[903,485],[948,486]]],
+      ['led_bridge',[[622,519],[660,519],[703,520],[748,520],[790,521],[837,522],[884,523],[931,524],[980,525],[1027,526]]],
+      ['led_owner',[[581,558],[620,558],[663,558],[709,559],[754,559],[801,559],[848,559],[895,559],[942,560],[989,560],[1036,560],[1080,561]]],
+      ['led_main',[[602,587],[644,587],[690,588],[737,588],[783,588],[829,588],[875,588],[920,588],[965,588],[1011,588]]],
+      ['led_swim',[[431,625],[455,624],[483,623],[510,623],[538,622]]]
     ];
+    const light=(px,py,color,level,underwater=false)=>{if(level<=0)return;const x=w*px/1672,y=h*py/941,r=w*(underwater?2.2:1.3)/1672;g.globalAlpha=Math.min(1,level/100);g.fillStyle=underwater?'#17abc7':'#e0aa68';g.fillRect(x-r*1.2,y-r*.55,r*2.4,r*1.1);g.fillStyle=color;g.beginPath();g.arc(x,y,r*.55,0,Math.PI*2);g.fill();};
     g.save();g.globalCompositeOperation='lighter';
-    for(const [id,start,end,y,count] of rows){const level=values[id]||0,color=state.displayTint==='#ffd7a2'?'#ffe2b1':state.displayTint;for(let i=0;i<count;i++)dot(start+(end-start)*i/(count-1),y,color,level,1.8);}
-    const pools=[['underwater_stern',.265],['underwater_stern',.30],['underwater_starboard',.335],['underwater_starboard',.37],['underwater_starboard',.405],['underwater_port',.44],['underwater_port',.475],['underwater_port',.51],['underwater_port',.545],['underwater_port',.58],['underwater_starboard',.615],['underwater_starboard',.65],['underwater_bow',.685],['underwater_bow',.72]];
-    for(const [id,x] of pools)dot(x,.688,'#3ae5ff',values[id]||0,2.8);
+    for(const [id,points] of fixtures){const color=state.displayTint==='#ffd7a2'?'#fff0ce':state.displayTint;for(const [x,y] of points)light(x,y,color,values[id]||0);}
+    const underwater=[['underwater_stern',470],['underwater_stern',525],['underwater_starboard',580],['underwater_starboard',635],['underwater_starboard',690],['underwater_port',745],['underwater_port',800],['underwater_port',855],['underwater_port',910],['underwater_starboard',965],['underwater_starboard',1020],['underwater_bow',1075],['underwater_bow',1130],['underwater_bow',1185]];
+    for(const [id,x] of underwater)light(x,641,'#91f5ff',values[id]||0,true);
     g.restore();
   }
   function tinted(entry,index){

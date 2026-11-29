@@ -32,9 +32,9 @@ const VIEWPORT_IDS = ["phone", "tablet", "wallpanel", "wallpanel_hd", "desktop",
 const VIEWPORT_ORDER = ["wallpanel", "wallpanel_hd", "desktop", "web-xpanel", "tablet", "phone"];
 // Premier support d'un projet dans cet ordre (à l'ouverture d'un projet).
 const firstViewportOf = (proj) => {
-  if (proj.defaultViewport) return proj.defaultViewport;
   const vps = proj.devices.map((id) => getDeviceById(id)?.viewport).filter(Boolean);
-  return VIEWPORT_ORDER.find((v) => vps.includes(v)) || vps[0];
+  if (vps.includes("phone")) return "phone";
+  return (proj.defaultViewport && vps.includes(proj.defaultViewport) ? proj.defaultViewport : null) || VIEWPORT_ORDER.find((v) => vps.includes(v)) || vps[0];
 };
 const IDLE_RESUME_MS = 120000; // deux minutes après la dernière interaction réelle
 
@@ -372,7 +372,7 @@ const ShowcaseInner = ({ sectorId, projectId, device }) => {
             {demoEnabled && activeProject.autoDemo !== false && !demoRunning && resumeAt && (
               <DemoCountdown inline resumeAt={resumeAt} total={idleResumeMs} onResumeNow={resumeDemo} />
             )}
-      {["villa-stark", "my-jewel"].includes(activeProject.id) ? (
+      {(["villa-stark", "my-jewel"].includes(activeProject.id) && viewportDevice === "phone") ? (
         <VillaStarkBackground channel={starkSession.current} projectId={activeProject.id} />
       ) : plan3dOn ? (
         <Plan3DBackground projectId={activeProject.id} stageRef={stageRef} guiFrameRef={guiFrameRef} tourSessionRef={villaSessionRef} />
@@ -510,7 +510,7 @@ const ShowcaseInner = ({ sectorId, projectId, device }) => {
                 )}
               </div>
             )}
-            {["villa-stark", "my-jewel"].includes(activeProject.id) && <VillaStarkTools channel={starkSession.current} projectId={activeProject.id} />}
+            {(["villa-stark", "my-jewel"].includes(activeProject.id) && viewportDevice === "phone") && <VillaStarkTools channel={starkSession.current} projectId={activeProject.id} />}
             {activeProject.id === "hotel-brassus" && <HotelBrassusTools key={viewportDevice} guiFrameRef={guiFrameRef} main={["phone", "tablet", "desktop"].includes(viewportDevice)} />}
             {activeProject.id === "villa-gemini-frequencetv" && viewportDevice !== "phone" && <VillaFtvTools key={viewportDevice} guiFrameRef={guiFrameRef} />}
 
