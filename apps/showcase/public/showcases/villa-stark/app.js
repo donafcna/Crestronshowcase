@@ -559,7 +559,7 @@ function tvPerspective(quad,w,h){const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=quad.ma
 const exteriorTVs=new Map();
 const exteriorTVQuads={
  Cinema:[[378,545],[426,552],[426,583],[378,589]],
- Living:[[493,369],[579,368],[579,421],[493,421]]
+ Living:[[520,351],[585,351],[585,400],[520,400]]
 };
 function renderExteriorTV(){
  if(integrationMode==='panel')return;
