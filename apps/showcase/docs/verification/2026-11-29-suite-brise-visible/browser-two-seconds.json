@@ -1,0 +1,50 @@
+{
+  "mainTrunk": {
+    "maxRGBDifference": 0.0,
+    "meanRGBDifference": 0.0,
+    "p90FlowScreenPx": 0,
+    "measurement": "identical pixels"
+  },
+  "smallTrunk": {
+    "maxRGBDifference": 0.0,
+    "meanRGBDifference": 0.0,
+    "p90FlowScreenPx": 0,
+    "measurement": "identical pixels"
+  },
+  "windowFrame": {
+    "maxRGBDifference": 0.0,
+    "meanRGBDifference": 0.0,
+    "p90FlowScreenPx": 0,
+    "measurement": "identical pixels"
+  },
+  "rock": {
+    "maxRGBDifference": 0.0,
+    "meanRGBDifference": 0.0,
+    "p90FlowScreenPx": 0,
+    "measurement": "identical pixels"
+  },
+  "steps": {
+    "maxRGBDifference": 0.0,
+    "meanRGBDifference": 0.0,
+    "p90FlowScreenPx": 0,
+    "measurement": "identical pixels"
+  },
+  "canopy": {
+    "maxRGBDifference": 185.0,
+    "meanRGBDifference": 13.931119739811496,
+    "p90FlowScreenPx": 6.7193403244018555,
+    "measurement": "optical flow on foliage crop"
+  },
+  "grasses": {
+    "maxRGBDifference": 158.0,
+    "meanRGBDifference": 21.81688929366525,
+    "p90FlowScreenPx": 3.942080020904541,
+    "measurement": "optical flow on foliage crop"
+  },
+  "bush": {
+    "maxRGBDifference": 153.0,
+    "meanRGBDifference": 20.84141494435612,
+    "p90FlowScreenPx": 2.52557635307312,
+    "measurement": "optical flow on foliage crop"
+  }
+}

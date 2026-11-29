@@ -3,9 +3,13 @@ from pathlib import Path
 import cv2, numpy as np, runpy, subprocess, imageio_ffmpeg, json, sys
 ROOM=sys.argv[1] if len(sys.argv)>1 else "Kitchen"
 SLUG=ROOM.lower()
+VISIBLE=len(sys.argv)>2 and sys.argv[2]=="visible"
+GAIN=4.0 if VISIBLE and ROOM=="Master" else 1.0
+VERSION="v6" if VISIBLE and ROOM=="Master" else "v5"
 ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'public/showcases/villa-stark/assets'
 PROOF=ROOT/'docs/verification'/({'Kitchen':'2026-11-29-cuisine-vegetation','Dining':'2026-11-29-salle-manger-vegetation','Master':'2026-11-29-suite-vegetation'}[ROOM])
+if VISIBLE:PROOF=ROOT/"docs/verification/2026-11-29-suite-brise-visible"
 PROOF.mkdir(parents=True,exist_ok=True)
 W,H,FPS,N=1280,720,24,1152
 cv2.setNumThreads(2)
@@ -64,7 +68,7 @@ if ROOM=='Master':clusters=[(920,310,100,170),(1110,250,185,200),(1570,230,180,2
 for cx,cy,rx,ry in clusters:
  fields.append(np.exp(-((x-cx*W/1672)/(rx*W/1672))**2-((y-cy*H/941)/(ry*H/941))**2))
 weights=np.stack(fields);weights/=np.maximum(.001,weights.sum(axis=0))
-target=ASSETS/f'video/landscape-{SLUG}-loop-v5.mp4'
+target=ASSETS/f'video/landscape-{SLUG}-loop-{VERSION}.mp4'
 p=subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(),'-hide_banner','-loglevel','error','-y','-f','rawvideo','-pixel_format','bgr24','-video_size',f'{W}x{H}','-framerate',str(FPS),'-i','pipe:0','-an','-c:v','libx264','-threads','2','-preset','medium','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',str(target)],stdin=subprocess.PIPE)
 anchor=np.ones((H,W),np.float32)
 if ROOM=='Master':
@@ -87,7 +91,7 @@ for n in range(N):
   gust=(.74*shared[(n-j*7)%N]+.26*local[j%3][n]) if ROOM=="Kitchen" else (.88*shared[(n-j*4)%N]+.12*local[j%3][n])
   dx+=w*(3.6 if j<3 else 2.8)*gust
   dy+=w*.55*(local[(j+1)%3][(n-5)%N] if ROOM=="Kitchen" else .85*shared[(n-j*4-8)%N]+.15*local[(j+1)%3][n])
- dx*=support*anchor;dy*=support*anchor*(.65 if ROOM=="Master" else 1)
+ dx*=support*anchor*GAIN;dy*=support*anchor*GAIN*(.65 if ROOM=="Master" else 1)
  result=cv2.remap(photo,x+dx,y+dy,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101)
  result[region==0]=photo[region==0]
  rigid_max=max(rigid_max,int(np.max(np.abs(result[locked>0].astype(np.int16)-photo[locked>0].astype(np.int16)))))
@@ -95,5 +99,5 @@ for n in range(N):
  if n%240==0:print(ROOM,'frame',n,flush=True)
 p.stdin.close()
 if p.wait():raise RuntimeError('Encoding failed')
-(PROOF/'generation.json').write_text(json.dumps({'frames':N,'fps':FPS,'duration':N/FPS,'seed':20261129,'method':'anchored foliage clusters with correlated cubic gusts','maxHorizontalPx720':3.6,'maxVerticalPx720':.55,'rigidPixelDifferenceBeforeEncoding':rigid_max,'browserMaskExcludesRigidPixels':True,'bytes':target.stat().st_size},indent=2))
+(PROOF/'generation.json').write_text(json.dumps({'frames':N,'fps':FPS,'duration':N/FPS,'seed':20261129,'method':'anchored foliage clusters with correlated cubic gusts','gain':GAIN,'maxHorizontalPx720':3.6*GAIN,'maxVerticalPx720':.55*GAIN,'rigidPixelDifferenceBeforeEncoding':rigid_max,'browserMaskExcludesRigidPixels':True,'bytes':target.stat().st_size},indent=2))
 print(target,flush=True)

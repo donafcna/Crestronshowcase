@@ -1,0 +1,13 @@
+{
+  "frames": 1152,
+  "fps": 24,
+  "duration": 48.0,
+  "seed": 20261129,
+  "method": "anchored foliage clusters with correlated cubic gusts",
+  "gain": 4.0,
+  "maxHorizontalPx720": 14.4,
+  "maxVerticalPx720": 2.2,
+  "rigidPixelDifferenceBeforeEncoding": 0,
+  "browserMaskExcludesRigidPixels": true,
+  "bytes": 5624038
+}

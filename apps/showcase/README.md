@@ -916,3 +916,8 @@ Suite parentale : remplacement du vent sinusoïdal v4 par des rafales corrélée
 ## 2.3.52 — 29 novembre 2026 — M/Y Jewel : arrondis du bureau capitaine
 
 Les occultations du bureau sont contenues dans un contour de vitrage à courbes cubiques, relevé sur les joints de la photo. Les angles haut gauche et bas gauche laissent désormais visibles les arrondis du cadre ; la barre basse suit le même clip. Le contour fixe utilisé pour le carré est réutilisé comme composant commun sans changer ses coordonnées. Les déplacements, les réglages électriques et la variation de lumière naturelle sont conservés. Preuves : docs/verification/2026-11-29-my-jewel-office-fit/. Aucun changement matériel.
+
+
+## 29/11/2026 — Villa Stark 2.3.53 : brise visible dans la suite
+
+Amplitude de la suite parentale multipliée par quatre : le mouvement doit rester observable à l’échelle de la page, sans accélérer la brise. Ancrages, masque alpha et éléments rigides conservés. Nouveau média Master v6. Preuves : `docs/verification/2026-11-29-suite-brise-visible`.
