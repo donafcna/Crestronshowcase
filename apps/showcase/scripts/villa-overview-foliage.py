@@ -85,6 +85,10 @@ for poly in [[(213,153),(376,151),(378,194),(210,198)],
              [(1171,268),(1273,259),(1280,309),(1173,310)],
              [(1430,276),(1562,267),(1574,307),(1420,312)]]:
     cv2.fillPoly(locked,[np.array(poly,np.int32)],255)
+# Conservative terrace guard: keep only the upper crowns behind the right wing.
+# Includes glass railing, concrete slab and a wide sampling margin. Color alone
+# cannot distinguish green reflections in glass from actual foliage.
+cv2.rectangle(locked, (890, 260), (1135, 465), 255, -1)
 clearance=np.clip(cv2.distanceTransform(255-locked,cv2.DIST_L2,5)/10.,0,1)
 foliage *= clearance*clearance*(3-2*clearance)
 grass *= clearance*clearance*(3-2*clearance)

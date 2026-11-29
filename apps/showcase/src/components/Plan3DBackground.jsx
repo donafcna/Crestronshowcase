@@ -10,7 +10,7 @@ import { VenueBackground } from '../venues/VenueBackground';
 import { VENUE_PROJECTS } from '../venues/state';
 
 // A deployment changes the module URL, including its dependent assets.
-const PLAN3D_VERSION = "2026-11-29-villa-foliage-1";
+const PLAN3D_VERSION = "2026-11-29-villa-photo-hover-1";
 
 // Fond de page 3D (Three.js) à la place de la vidéo, pour les projets qui ont un plan 3D
 // (public/plan3d/<id>.json). Le GUI tourne dans son iframe et n'est pas modifié : le module
@@ -179,7 +179,21 @@ const VillaPlan3DBackground = ({ projectId, stageRef, guiFrameRef, tourSessionRe
       if (sign > 0) apiRef.current.overview(); else apiRef.current.focusSelected();
     };
     const stage = stageRef?.current;
+    const hoverFrame=document.createElement('div');
+    hoverFrame.dataset.villaWindowHover='';
+    hoverFrame.style.cssText='position:fixed;pointer-events:none;z-index:3;box-shadow:0 0 0 2px #E6CC94;opacity:0;transition:opacity .25s;';
+    if(projectId==='villa-gemini-frequencetv')document.body.append(hoverFrame);
+    const hideHover=()=>{hoverFrame.style.opacity='0';};
+    const hover=(e)=>{
+      const canvas=canvasRef.current;
+      if(!canvas||e.target.closest('iframe,button,a,input,select,textarea,.workspace-device-sidebar,.phone-device-frame,.projects-strip')){hideHover();return;}
+      const rect=canvas.getBoundingClientRect(),hit=apiRef.current?.hover?.(e.clientX-rect.left,e.clientY-rect.top);
+      if(!hit){hideHover();return;}
+      Object.assign(hoverFrame.style,{left:rect.left+hit.x+'px',top:rect.top+hit.y+'px',width:hit.w+'px',height:hit.h+'px',opacity:'1'});
+      hoverFrame.dataset.room=String(hit.id);
+    };
     const click = (e) => {
+      hideHover();
       if (e.ctrlKey || e.metaKey || e.button !== 0 || e.target.closest("iframe,button,a,input,select,textarea,.workspace-device-sidebar,.phone-device-frame,.projects-strip")) return;
       const canvas = canvasRef.current;
       if (!canvas || !apiRef.current) return;
@@ -188,9 +202,10 @@ const VillaPlan3DBackground = ({ projectId, stageRef, guiFrameRef, tourSessionRe
     };
     stage?.addEventListener('wheel', wheel, { passive: false });
     stage?.addEventListener('click', click);
+    stage?.addEventListener('pointermove',hover);stage?.addEventListener('pointerleave',hideHover);
     window.addEventListener('resize', tick);
     window.addEventListener('plan3d-ready', tick);
-    return () => { feedbackWindow?.removeEventListener('a10-feedback',onFeedback);cancelAnimationFrame(feedbackRaf);clearInterval(id); window.removeEventListener('resize', tick); window.removeEventListener('plan3d-ready', tick); stage?.removeEventListener('wheel', wheel); stage?.removeEventListener('click', click); };
+    return () => { feedbackWindow?.removeEventListener('a10-feedback',onFeedback);cancelAnimationFrame(feedbackRaf);clearInterval(id); window.removeEventListener('resize', tick); window.removeEventListener('plan3d-ready', tick); stage?.removeEventListener('wheel', wheel); stage?.removeEventListener('click', click);stage?.removeEventListener('pointermove',hover);stage?.removeEventListener('pointerleave',hideHover);hoverFrame.remove(); };
   }, [projectId, stageRef, guiFrameRef, tourSessionRef]);
 
   if (failed) return <BackgroundVideo />;

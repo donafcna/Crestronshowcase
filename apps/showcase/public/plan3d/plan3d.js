@@ -1,3 +1,4 @@
+import { photoHit, photoWindow } from './villa-photo-navigation.js';
 /* ===========================================================================
  * Plan3D — fond de page 3D du SITE VITRINE (crestrongui.vercel.app), à la place de la vidéo.
  * Vue d'ensemble de la villa en écorché puis zoom sur la pièce affichée par le GUI, qui tourne
@@ -810,7 +811,17 @@ export function createPlan3D(opts) {
         hits.sort(function (a,b) { return a.distance - b.distance; }); return hits[0] && hits[0].id;
     }
     function clickPlan(x, y) {
-        if (villaPhoto) { if (!activeRoom && selectedRoom) focusRoom(selectedRoom); return true; }
+        if (villaPhoto) {
+            if(activeRoom)return false;
+            const hit=photoHit(x,y,canvas.clientWidth,canvas.clientHeight);
+            if(!hit||!ROOMS[hit.id]||!boundWin)return false;
+            const select=boundWin.changeRoomIphone||boundWin.selectRoomFromConfig;
+            if(typeof select!=='function')return false;
+            villaPhoto.setClickTarget(hit.id,hit.point);
+            select.call(boundWin,String(hit.id));
+            selectedRoom=ROOMS[hit.id];focusRoom(selectedRoom);
+            return true;
+        }
         if (!win || x < win.x || x > win.x + win.w || y < win.y || y > win.y + win.h) return false;
         if (phase === 'overview-closed') { openOverview(); return true; }
         if (phase !== 'overview-open') return false;
@@ -1010,6 +1021,7 @@ export function createPlan3D(opts) {
         },
         overview: overview,
         click: clickPlan,
+        hover: function(x,y){return villaPhoto&&!activeRoom&&villaPhoto.metrics().transition===1?photoWindow(x,y,canvas.clientWidth,canvas.clientHeight):null;},
         focusSelected: function () { if (!selectedRoom || activeRoom === selectedRoom) return; focusRoom(selectedRoom); },
         navigation: function () { return { phase: phase, walls: envelope.opacity, explosion: explosion, camera: camState.pos.toArray(), target: camState.tgt.toArray(), moving: !!tween, lamps: roomLights.map(function (l) { return l.intensity; }), day: dayCur, presentationFill: { hemi:hemi.intensity, fill:fill.intensity } }; },
         roomPoint: function (id) { var R = ROOMS[id]; if (!R) return null; var v = R.group.localToWorld(new THREE.Vector3(R.cfg.w * .6, .1, R.cfg.d * .8)).project(camera); return { x: (v.x + 1) * canvas.clientWidth / 2, y: (1 - v.y) * canvas.clientHeight / 2 }; },

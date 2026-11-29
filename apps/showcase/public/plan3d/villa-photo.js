@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import { PHOTO_ROOMS } from './villa-photo-layouts.js';
+import { navigationFrame, navigationDuration, navigationOpacity } from './villa-photo-navigation.js';
 
 // One shared renderer, two visible photograph layers during a dissolve, at most
 // four decoded pairs retained. No second animation loop or duplicated GUI state.
@@ -8,6 +9,23 @@ export function createVillaPhoto(renderer) {
   const camera = new T.OrthographicCamera(0, 1, 0, 1, -1, 1);
   const geometry = new T.PlaneGeometry(1, 1);
   const cache = new Map(), pending = new Map(), failures = new Set();
+  const clickTargets=new Map();let lastOverviewFrame=null;
+  const uploads=[];let preparedTextures=0,lastUploadMs=0,maxUploadMs=0;
+  // Decode before upload; spread uploads across existing render frames, then
+  // reveal the room only when all its textures are ready on the GPU.
+  async function prepare(texture){
+    if(texture.image?.decode)await texture.image.decode();
+    if(disposed)throw new Error('Photo renderer disposed');
+    await new Promise((resolve,reject)=>uploads.push({texture,resolve,reject}));
+    return texture;
+  }
+  function uploadOne(){
+    const job=uploads.shift();if(!job)return;
+    const start=performance.now();
+    try{renderer.initTexture(job.texture);preparedTextures++;job.resolve();}
+    catch(error){job.reject(error);}
+    lastUploadMs=performance.now()-start;maxUploadMs=Math.max(maxUploadMs,lastUploadMs);
+  }
   // One small, shared data texture. Geometry and photographs remain unchanged.
   const emptyWind = new T.DataTexture(new Uint8Array([0,0,0,255]),1,1);
   emptyWind.needsUpdate=true;
@@ -20,7 +38,7 @@ export function createVillaPhoto(renderer) {
   const vertexShader = 'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}';
   const fragmentShader = `
     uniform sampler2D dayMap, offMap, foliageMap;
-    uniform float windStrength;
+    uniform float windStrength, detailStrength;
     uniform float opacity, lightLevel, time, naturalLight, overview, audioLevel, hvac, heating, steam, heat;
     uniform vec3 motors;
     uniform vec4 windowRect, steamRect;
@@ -37,7 +55,7 @@ export function createVillaPhoto(renderer) {
     }
     void main(){
       vec2 p=vec2(vUv.x,1.-vUv.y),uv=vUv;
-      if(overview>.5 && windStrength>0.){
+      if(windStrength>0.){
         vec2 vegetation=texture2D(foliageMap,vUv).rg;
         // Slow shared gust, independent leaf clusters and tiny grass ripples.
         // Pixel amplitudes are calibrated to the 1672x941 source photograph.
@@ -57,6 +75,16 @@ export function createVillaPhoto(renderer) {
       uv.x+=wet*.0007*sin(p.y*170.+time*1.3);uv.y+=wet*.0005*sin(p.x*140.+time*.9);
       vec3 onColor=texture2D(dayMap,uv).rgb,offColor=texture2D(offMap,uv).rgb;
       vec3 color=mix(offColor,onColor,overview>.5?naturalLight:lightLevel);
+      if(detailStrength>0.){
+        vec2 d=vec2(1./1672.,1./941.);
+        vec3 neighbours=vec3(0.);
+        for(int i=0;i<4;i++){
+          vec2 o=i==0?vec2(d.x,0.):i==1?vec2(-d.x,0.):i==2?vec2(0.,d.y):vec2(0.,-d.y);
+          neighbours+=mix(texture2D(offMap,uv+o).rgb,texture2D(dayMap,uv+o).rgb,naturalLight);
+        }
+        // Mild, bounded sharpening only during magnification, no invented detail.
+        color+=clamp(color-neighbours*.25,vec3(-.04),vec3(.04))*detailStrength;
+      }
       if(overview<.5){
         float closed=1.-(1.-motors.x)*(1.-motors.y*.75)*(1.-motors.z*.7);
         color*=1.-closed*(.28+(1.-lightLevel)*.42);
@@ -94,6 +122,7 @@ export function createVillaPhoto(renderer) {
   for(const l of layers){
     l.uniforms.foliageMap={value:emptyWind};
     l.uniforms.windStrength={value:0};
+    l.uniforms.detailStrength={value:0};
   }
   new T.TextureLoader().load(new URL('./villa-photo/overview-foliage-mask.png',import.meta.url).href,texture=>{
     if(disposed){texture.dispose();return;}
@@ -110,20 +139,27 @@ export function createVillaPhoto(renderer) {
     if(pending.has(id))return pending.get(id);
     if(failures.has(id))return Promise.resolve(null);
     const loader=new T.TextureLoader();
-    const promise=Promise.allSettled(['on','off'].map(async suffix=>{
+    const hasWindowWind=id!==0&&id!==8&&id!==16;
+    const maskPromise=hasWindowWind?loader.loadAsync(new URL(`./villa-photo/${PHOTO_ROOMS[id].key}-foliage-mask.png`,import.meta.url).href).then(texture=>{
+      texture.generateMipmaps=false;texture.minFilter=T.LinearFilter;texture.colorSpace=T.NoColorSpace;return texture;
+    }).catch(()=>{console.warn('[Villa photo] feuillage fixe, masque indisponible',id);return null;}):Promise.resolve(null);
+    const promise=Promise.all([Promise.allSettled(['on','off'].map(async suffix=>{
       const texture=await loader.loadAsync(url(id,suffix));texture.colorSpace=T.SRGBColorSpace;
       texture.generateMipmaps=false;texture.minFilter=T.LinearFilter;return texture;
-    })).then(results=>{
+    })),maskPromise]).then(async ([results,foliage])=>{
       const textures=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
-      if(disposed||textures.length!==2){textures.forEach(t=>t.dispose());if(!disposed){failures.add(id);console.warn('[Villa photo] décor indisponible',id);}return null;}
-      const entry={id,on:textures[0],off:textures[1],used:++serial};cache.set(id,entry);trim();return entry;
+      if(disposed||textures.length!==2){textures.forEach(t=>t.dispose());foliage?.dispose();if(!disposed){failures.add(id);console.warn('[Villa photo] décor indisponible',id);}return null;}
+      try{await Promise.all([...textures,...(foliage?[foliage]:[])].map(prepare));}
+      catch(error){textures.forEach(t=>t.dispose());foliage?.dispose();if(!disposed)failures.add(id);return null;}
+      if(disposed){textures.forEach(t=>t.dispose());foliage?.dispose();return null;}
+      const entry={id,on:textures[0],off:textures[1],foliage,used:++serial};cache.set(id,entry);trim();return entry;
     }).finally(()=>pending.delete(id));pending.set(id,promise);return promise;
   }
   function trim() {
     const protectedIds=new Set([current?.id,previous?.id,wanted]);
     for(const entry of [...cache.values()].sort((a,b)=>a.used-b.used)){
       if(cache.size<=4)break;if(protectedIds.has(entry.id))continue;
-      entry.on.dispose();entry.off.dispose();cache.delete(entry.id);
+      entry.on.dispose();entry.off.dispose();entry.foliage?.dispose();cache.delete(entry.id);
     }
   }
   function request(id) {
@@ -140,11 +176,16 @@ export function createVillaPhoto(renderer) {
     place(layer.background,0,0,width,height);layer.backgroundMaterial.opacity=alpha;layer.background.renderOrder=order;
     const def=PHOTO_ROOMS[entry.id],R=rooms[entry.id],u=layer.uniforms;
     const coverW=Math.max(width,height*1672/941),coverH=coverW*941/1672;
-    const {x,y,w,h}=entry.id===0?{x:(width-coverW)/2,y:(height-coverH)/2,w:coverW,h:coverH}:rect;
+    const baseFrame=entry.id===0?{x:(width-coverW)/2,y:(height-coverH)/2,w:coverW,h:coverH}:rect;
+    const frame=navigationFrame(baseFrame,entry.id,previous?.id,current?.id,mix,windEnabled,clickTargets.get(current?.id===0?previous?.id:current?.id));
+    const {x,y,w,h,zoom}=frame;
+    if(entry.id===0)lastOverviewFrame={...frame,target:clickTargets.get(current?.id===0?previous?.id:current?.id)||null};
+    u.detailStrength.value=entry.id===0?Math.min(.4,Math.max(0,zoom-1)*.3):0;
     place(layer.mesh,x,y,w,h);layer.mesh.renderOrder=order+1;
     u.dayMap.value=entry.on;u.offMap.value=entry.off;u.opacity.value=alpha;u.time.value=time;
     u.naturalLight.value=day;u.overview.value=entry.id===0?1:0;
-    u.windStrength.value=entry.id===0&&windReady&&windEnabled?1:0;
+    u.foliageMap.value=entry.id===0?windMap:(entry.foliage||emptyWind);
+    u.windStrength.value=windEnabled&&(entry.id===0?windReady:!!entry.foliage)?1:0;
     const level=R?R.renderLevels.reduce((a,v)=>a+v,0)/Math.max(1,R.renderLevels.length):1;
     u.lightLevel.value=level;
     u.motors.value.set(clamp(R?.shades?.volet?.pos),clamp(R?.shades?.store?.pos),clamp(R?.shades?.rideau?.pos));
@@ -162,22 +203,26 @@ export function createVillaPhoto(renderer) {
       layer.tv.visible=true;layer.tv.renderOrder=order+2;layer.tvMaterial.opacity=alpha;
       if(layer.tvMaterial.map!==R.tv.on.map){layer.tvMaterial.map=R.tv.on.map;layer.tvMaterial.needsUpdate=true;}
     }
-    if(entry===current)lastState={room:entry.id,name:def.name,level,motors:u.motors.value.toArray(),source:R?.tv?.source||0,paused:!!R?.tv?.screen.st.paused,hvac:u.hvac.value,steam:u.steam.value,heat:u.heat.value};
+    if(entry===current)lastState={camera:{moving:frame.moving,zoom,x,y,w,h},room:entry.id,name:def.name,level,motors:u.motors.value.toArray(),source:R?.tv?.source||0,paused:!!R?.tv?.screen.st.paused,hvac:u.hvac.value,steam:u.steam.value,heat:u.heat.value};
   }
   request(0);
   return {
+    setClickTarget(id,point){clickTargets.set(id,[...point]);},
     render(rooms,id,rect,width,height,dt,time,day){
       if(id!==wanted)request(id);
-      if(!current){request(wanted);return;}
-      mix=Math.min(1,mix+dt/.55);if(mix===1&&previous){previous=null;trim();}
+      if(!current){request(wanted);uploadOne();return;}
+      mix=Math.min(1,mix+dt/(windEnabled?navigationDuration(previous?.id,current?.id):.25));if(mix===1&&previous){previous=null;trim();}
       camera.left=0;camera.right=width;camera.top=0;camera.bottom=height;camera.updateProjectionMatrix();
       const z=rect||{x:0,y:0,w:width,h:height},w=Math.min(z.w,z.h*1672/941),h=w*941/1672;
       lastRect={x:z.x+(z.w-w)/2,y:z.y+(z.h-h)/2,w,h};
       paint(layers[0],previous,1,0,rooms,lastRect,time,day,width,height);
-      paint(layers[1],current,mix,3,rooms,lastRect,time,day,width,height);
+      // Keep the overview visible during the first part of the approach.
+      const fade=navigationOpacity(previous?.id,current?.id,mix,windEnabled,clickTargets.get(current?.id===0?previous?.id:current?.id));
+      paint(layers[1],current,fade,3,rooms,lastRect,time,day,width,height);
       renderer.render(scene,camera);
+      uploadOne();
     },
-    metrics(){return {ready:!!current,room:current?.id,wanted,transition:mix,cacheSize:cache.size,pending:pending.size,failed:[...failures],foliage:{ready:windReady,enabled:windEnabled,active:current?.id===0&&windReady&&windEnabled},state:lastState,rect:lastRect};},
-    dispose(){disposed=true;reducedMotion.removeEventListener('change',updateMotion);if(windMap!==emptyWind)windMap.dispose();emptyWind.dispose();cache.forEach(e=>{e.on.dispose();e.off.dispose();});cache.clear();layers.forEach(l=>{l.material.dispose();l.tvMaterial.dispose();l.backgroundMaterial.dispose();});geometry.dispose();},
+    metrics(){const foliageReady=current?.id===0?windReady:!!current?.foliage;return {overviewFrame:lastOverviewFrame,preparation:{queued:uploads.length,preparedTextures,lastUploadMs,maxUploadMs},ready:!!current,room:current?.id,wanted,transition:mix,cacheSize:cache.size,pending:pending.size,failed:[...failures],foliage:{ready:foliageReady,enabled:windEnabled,active:foliageReady&&windEnabled},state:lastState,rect:lastRect};},
+    dispose(){disposed=true;uploads.splice(0).forEach(job=>job.reject(new Error('Photo renderer disposed')));reducedMotion.removeEventListener('change',updateMotion);if(windMap!==emptyWind)windMap.dispose();emptyWind.dispose();cache.forEach(e=>{e.on.dispose();e.off.dispose();e.foliage?.dispose();});cache.clear();layers.forEach(l=>{l.material.dispose();l.tvMaterial.dispose();l.backgroundMaterial.dispose();});geometry.dispose();},
   };
 }
