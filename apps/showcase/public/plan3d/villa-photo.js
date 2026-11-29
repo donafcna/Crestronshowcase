@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import { PHOTO_ROOMS } from './villa-photo-layouts.js';
-import { navigationFrame, navigationDuration, navigationOpacity } from './villa-photo-navigation.js';
+import { navigationFrame, navigationDuration, navigationOpacity } from './villa-photo-navigation.js?v=2026-11-29-fullscreen-2';
 
 // One shared renderer, two visible photograph layers during a dissolve, at most
 // four decoded pairs retained. No second animation loop or duplicated GUI state.
