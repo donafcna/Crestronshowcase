@@ -26,8 +26,9 @@
 .home-bg{background-image:url(assets/hero.png)!important}.home-bg::after{background:linear-gradient(180deg,#06152170,#061521dd)!important}
 .jewel-camera{background:url(assets/room-Entry-hd.png) center/100% 100% no-repeat!important}
 /* Same aspect and composition as the host background; water sampling shares its coordinates. */
-html[data-mode=background] .house-wrap{width:max(100vw,calc(100vh * 16 / 9));aspect-ratio:16/9}
+html[data-mode=background] .house-wrap{width:100vw;height:100vh;aspect-ratio:auto}
 html[data-mode=background] .house-stage,html[data-mode=background] .house-box{aspect-ratio:16/9}
+.house-stage[data-scene=night]::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse 9% 9% at 22% 65%,#58f7ffb8,transparent 75%),radial-gradient(ellipse 11% 11% at 35% 66%,#29dff9b8,transparent 75%),radial-gradient(ellipse 11% 11% at 49% 66%,#36edffbd,transparent 75%),radial-gradient(ellipse 11% 11% at 63% 66%,#39ebffb8,transparent 75%),radial-gradient(ellipse 10% 10% at 77% 66%,#32e6ffb5,transparent 75%),radial-gradient(ellipse 8% 8% at 86% 65%,#65f9ffa8,transparent 75%),radial-gradient(ellipse 25% 4% at 55% 51%,#ffd48455,transparent 75%),radial-gradient(ellipse 25% 4% at 53% 40%,#ffcc7e66,transparent 75%),radial-gradient(ellipse 22% 4% at 53% 30%,#ffe2aa66,transparent 75%);mix-blend-mode:screen}
 @media(max-width:600px){.jewel-zones{left:5%;right:5%;grid-template-columns:repeat(5,minmax(0,1fr));bottom:3%}.jewel-zone{font-size:9px;min-height:40px}.jewel-sign{top:8%}.jewel-sign small{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.jewel-evening,.jewel-light-plane{transition:none}}
 .jewel-sign{right:calc((100% - 100vw)/2 + 230px);font-size:42px}
