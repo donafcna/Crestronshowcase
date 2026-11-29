@@ -1,0 +1,530 @@
+{
+  "checks": [
+    {
+      "id": "Living",
+      "case": "closing-stop",
+      "positions": {
+        "roman": 18.1,
+        "blackout": 18.2
+      },
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "opening-stop",
+      "positions": {
+        "roman": 11.7,
+        "blackout": 11.8
+      },
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "position-37",
+      "positions": {
+        "roman": 37,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "independence",
+      "positions": {
+        "roman": 100,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "closed",
+      "geometry": {
+        "panes": 4,
+        "width": 842.68798828125,
+        "height": 333.1139831542969,
+        "viewBox": "0 0 1672 941"
+      },
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "open",
+      "pass": true
+    },
+    {
+      "id": "Dining",
+      "case": "closing-stop",
+      "positions": {
+        "roman": 17.5,
+        "blackout": 17.4
+      },
+      "pass": true
+    },
+    {
+      "id": "Dining",
+      "case": "opening-stop",
+      "positions": {
+        "roman": 10.8,
+        "blackout": 10.7
+      },
+      "pass": true
+    },
+    {
+      "id": "Dining",
+      "case": "position-37",
+      "positions": {
+        "roman": 37,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Dining",
+      "case": "independence",
+      "positions": {
+        "roman": 100,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Dining",
+      "case": "closed",
+      "geometry": {
+        "panes": 3,
+        "width": 605.2640380859375,
+        "height": 515.66796875,
+        "viewBox": "0 0 1672 941"
+      },
+      "pass": true
+    },
+    {
+      "id": "Dining",
+      "case": "open",
+      "pass": true
+    },
+    {
+      "id": "Kitchen",
+      "case": "closing-stop",
+      "positions": {
+        "roman": 17.4,
+        "blackout": 17.4
+      },
+      "pass": true
+    },
+    {
+      "id": "Kitchen",
+      "case": "opening-stop",
+      "positions": {
+        "roman": 11,
+        "blackout": 11
+      },
+      "pass": true
+    },
+    {
+      "id": "Kitchen",
+      "case": "position-37",
+      "positions": {
+        "roman": 37,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Kitchen",
+      "case": "independence",
+      "positions": {
+        "roman": 100,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Kitchen",
+      "case": "closed",
+      "geometry": {
+        "panes": 2,
+        "width": 568.47998046875,
+        "height": 479.9100036621094,
+        "viewBox": "0 0 1672 941"
+      },
+      "pass": true
+    },
+    {
+      "id": "Kitchen",
+      "case": "open",
+      "pass": true
+    },
+    {
+      "id": "Office",
+      "case": "closing-stop",
+      "positions": {
+        "roman": 17.5,
+        "blackout": 17.5
+      },
+      "pass": true
+    },
+    {
+      "id": "Office",
+      "case": "opening-stop",
+      "positions": {
+        "roman": 10.8,
+        "blackout": 10.8
+      },
+      "pass": true
+    },
+    {
+      "id": "Office",
+      "case": "position-37",
+      "positions": {
+        "roman": 37,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Office",
+      "case": "independence",
+      "positions": {
+        "roman": 100,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Office",
+      "case": "closed",
+      "geometry": {
+        "panes": 1,
+        "width": 1105.192138671875,
+        "height": 310.5299987792969,
+        "viewBox": "0 0 1672 941"
+      },
+      "pass": true
+    },
+    {
+      "id": "Office",
+      "case": "open",
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "case": "closing-stop",
+      "positions": {
+        "roman": 17.4,
+        "blackout": 17.5
+      },
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "case": "opening-stop",
+      "positions": {
+        "roman": 11,
+        "blackout": 11.1
+      },
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "case": "position-37",
+      "positions": {
+        "roman": 37,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "case": "independence",
+      "positions": {
+        "roman": 100,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "case": "closed",
+      "geometry": {
+        "panes": 1,
+        "width": 484.8799743652344,
+        "height": 208.90199279785156,
+        "viewBox": "0 0 1672 941"
+      },
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "case": "open",
+      "pass": true
+    },
+    {
+      "id": "Fitness",
+      "case": "closing-stop",
+      "positions": {
+        "roman": 17.2,
+        "blackout": 17.2
+      },
+      "pass": true
+    },
+    {
+      "id": "Fitness",
+      "case": "opening-stop",
+      "positions": {
+        "roman": 10.7,
+        "blackout": 10.5
+      },
+      "pass": true
+    },
+    {
+      "id": "Fitness",
+      "case": "position-37",
+      "positions": {
+        "roman": 37,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Fitness",
+      "case": "independence",
+      "positions": {
+        "roman": 100,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Fitness",
+      "case": "closed",
+      "geometry": {
+        "panes": 5,
+        "width": 981.4639892578125,
+        "height": 597.5349731445312,
+        "viewBox": "0 0 1672 941"
+      },
+      "pass": true
+    },
+    {
+      "id": "Fitness",
+      "case": "open",
+      "pass": true
+    },
+    {
+      "id": "Entry",
+      "case": "closing-stop",
+      "positions": {
+        "roman": 17.5,
+        "blackout": 17.7
+      },
+      "pass": true
+    },
+    {
+      "id": "Entry",
+      "case": "opening-stop",
+      "positions": {
+        "roman": 10.8,
+        "blackout": 11
+      },
+      "pass": true
+    },
+    {
+      "id": "Entry",
+      "case": "position-37",
+      "positions": {
+        "roman": 37,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Entry",
+      "case": "independence",
+      "positions": {
+        "roman": 100,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Entry",
+      "case": "closed",
+      "geometry": {
+        "panes": 1,
+        "width": 1374.384033203125,
+        "height": 319.9399719238281,
+        "viewBox": "0 0 1672 941"
+      },
+      "pass": true
+    },
+    {
+      "id": "Entry",
+      "case": "open",
+      "pass": true
+    },
+    {
+      "id": "Master",
+      "case": "closing-stop",
+      "positions": {
+        "roman": 17.7,
+        "blackout": 17.7
+      },
+      "pass": true
+    },
+    {
+      "id": "Master",
+      "case": "opening-stop",
+      "positions": {
+        "roman": 11,
+        "blackout": 10.7
+      },
+      "pass": true
+    },
+    {
+      "id": "Master",
+      "case": "position-37",
+      "positions": {
+        "roman": 37,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Master",
+      "case": "independence",
+      "positions": {
+        "roman": 100,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Master",
+      "case": "closed",
+      "geometry": {
+        "panes": 1,
+        "width": 712.27197265625,
+        "height": 348.1700134277344,
+        "viewBox": "0 0 1672 941"
+      },
+      "pass": true
+    },
+    {
+      "id": "Master",
+      "case": "open",
+      "pass": true
+    },
+    {
+      "id": "Bedroom",
+      "case": "closing-stop",
+      "positions": {
+        "roman": 17.9,
+        "blackout": 17.9
+      },
+      "pass": true
+    },
+    {
+      "id": "Bedroom",
+      "case": "opening-stop",
+      "positions": {
+        "roman": 11.2,
+        "blackout": 11.2
+      },
+      "pass": true
+    },
+    {
+      "id": "Bedroom",
+      "case": "position-37",
+      "positions": {
+        "roman": 37,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Bedroom",
+      "case": "independence",
+      "positions": {
+        "roman": 100,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Bedroom",
+      "case": "closed",
+      "geometry": {
+        "panes": 1,
+        "width": 657.0960083007812,
+        "height": 437.56500244140625,
+        "viewBox": "0 0 1672 941"
+      },
+      "pass": true
+    },
+    {
+      "id": "Bedroom",
+      "case": "open",
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "closing-stop",
+      "positions": {
+        "roman": 17.2,
+        "blackout": 17.3
+      },
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "opening-stop",
+      "positions": {
+        "roman": 10.5,
+        "blackout": 10.6
+      },
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "position-37",
+      "positions": {
+        "roman": 37,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "independence",
+      "positions": {
+        "roman": 100,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "closed",
+      "geometry": {
+        "panes": 2,
+        "width": 172.21600341796875,
+        "height": 504.3759765625,
+        "viewBox": "0 0 1672 941"
+      },
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "open",
+      "pass": true
+    },
+    {
+      "case": "global-travel",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "noSound": true
+}

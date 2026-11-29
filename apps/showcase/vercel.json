@@ -42,5 +42,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/interfaces/yacht2/:path*",
+      "destination": "/interfaces/yacht/:path*",
+      "permanent": true
+    }
   ]
 }

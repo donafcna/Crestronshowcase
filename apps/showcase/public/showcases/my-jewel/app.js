@@ -32,9 +32,9 @@ const ROOMS = [
   { id: "Master",  name: "SUITE ARMATEUR", floor: 0, i: 3, shade: true,  plan: [544, 272, 216, 256] },
   { id: "Bedroom", name: "CABINE INVITÉS",   floor: 0, i: 4, shade: true,  plan: [764, 272, 136, 256] },
   // extérieur
-  { id: "Pool",    name: "BEACH CLUB",         pool: true, plan: [930, 30, 160, 498] },
+  { id: "Pool",    name: "BEACH CLUB",         pool: true, shade: true, plan: [930, 30, 160, 498] },
 ];
-const SHADE_ROOMS = ["Living", "Dining", "Kitchen", "Office", "Cinema", "Fitness", "Entry", "Master", "Bedroom"];
+const SHADE_ROOMS = ["Living", "Dining", "Kitchen", "Office", "Cinema", "Fitness", "Entry", "Master", "Bedroom", "Pool"];
 const SOURCES = ["Spotify", "Radio", "TV", "AirPlay"];
 const ZONES = ["PORTE D’PONT ARRIÈRE", "PORTE DU SOUTE ANNEXE", "BAIES SALON", "DÉTECTION SALON", "DÉTECTION BUREAU CAPITAINE", "PÉRIMÈTRE BEACH CLUB"];
 const NAV = [["home", "ACCUEIL"], ["lights", "LUMIÈRES"], ["shades", "STORES"], ["climate", "CLIMAT"], ["tv", "TV"], ["music", "MUSIQUE"], ["security", "SÉCURITÉ"], ["intercom", "INTERPHONE"]];
@@ -78,7 +78,7 @@ const H={rooms:{},thumbs:{}};
 function div(cls,style=''){const d=document.createElement('div');d.className=cls;d.style.cssText=style;return d;}
 function circuits(id){const l=S.lights[id];return Object.fromEntries(['strip','spots','rgbw'].map(k=>[k,l[k]!=='off'?{color:COLORS[l[k]]||rgbwColor(l),level:l.lv[k]}:null]));}
 window.STARK_LIGHTING={label:(_id,k)=>k==='strip'?'Rubans LED':'Spots'};
-window.STARK_SHADES={hasCurtain:id=>['Living','Dining','Master','Bedroom'].includes(id),curtainSide:()=> 'right'};
+
 function photo(el,id){el.style.backgroundImage=`url(${INT[id].image})`;el.style.backgroundSize='100% 100%';el.style.backgroundPosition='center';}
 function buildHouse(){
  const stage=$('#houseStage');stage.innerHTML='<div class="jewel-hero"></div><canvas class="jewel-water"></canvas><div class="jewel-evening"></div><div class="jewel-deck-light"></div><div class="jewel-sign"><span>M/Y</span> JEWEL<small>RIVIERA · MOTOR YACHT</small></div><div class="jewel-zones"></div>';
@@ -103,8 +103,7 @@ function leaveRoom(keepPage=false){if(backgroundOnly&&!applyingSnapshot){syncBus
 function renderRoomView(){
  if(!roomView)return;const id=roomView,r=roomById[id],i=INT[id],v=$('#roomView'),l=S.lights[id],c=S.climate[id],m=S.music[id];v.dataset.scene=S.scene||'day';
  $('.jewel-light-plane',v).style.display='none';window.JEWEL_LIGHTING.render(v,id,l);
- const shade=$('.rv-shade',v);shade.style.display=i.win?'block':'none';
- if(i.win){shade.style.clipPath=i.winClip||'none';shade.dataset.curtain=String(window.STARK_SHADES.hasCurtain(id));Object.assign(shade.style,{left:i.win[0]+'%',top:i.win[1]+'%',width:i.win[2]+'%',height:i.win[3]+'%'});for(const type of ['roman','blackout']){const p=shadeState(id,type).pos;const el=shade.querySelector('[data-shade='+type+']');el.style.clipPath=type==='blackout'&&window.STARK_SHADES.hasCurtain(id)?`inset(0 0 0 ${100-p}%)`:`inset(0 0 ${100-p}% 0)`;el.style.transform='none';}}
+ const shade=$('.rv-shade',v);window.STARK_SHADES.render(shade,id,{roman:shadeState(id),blackout:shadeState(id,'blackout')});
  const tv=$('.rv-tv',v);tv.style.display=i.tv?'block':'none';if(i.tv){tv.style.clipPath=i.tvQuad?'polygon('+i.tvQuad.map(([x,y])=>`${x*100}% ${y*100}%`).join(',')+')':'none';Object.assign(tv.style,{left:i.tv[0]+'%',top:i.tv[1]+'%',width:i.tv[2]+'%',height:i.tv[3]+'%'});paintTVScreen(tv,tvSourceForRoom(r));}
  $('.rv-climate',v).innerHTML=`<b>${fmt(c.temp)}</b> ${hvacIco(c)} ${c.heat?'chauffage '+fmt(c.heatSP):c.ac?'clim '+fmt(c.acSP):'climat en veille'}`;
  $('.rv-lights',v).textContent=anyLight(id)?['strip','spots','rgbw'].filter(k=>l[k]!=='off').map(k=>(k==='rgbw'?'RGBW':window.STARK_LIGHTING.label(id,k))+' · '+l.lv[k]+' %').join(' · '):'ÉCLAIRAGE ÉTEINT';
@@ -291,29 +290,41 @@ function renderRoomLights(pg, id) {
 }
 
 /* ---------------- stores ---------------- */
-let shadeTimers = {};
-function shadeState(id,type='roman'){if(type==='roman')return S.shades[id];return S.shades[id].blackout||=( {pos:0} );}
-function setRoomShades(id,pos){for(const type of ['roman','blackout']){const state=shadeState(id,type);state.pos=pos;delete state.target;}}
-function stopAllShadeMotion(){Object.values(shadeTimers).forEach(clearInterval);shadeTimers={};for(const id of SHADE_ROOMS)for(const type of ['roman','blackout'])delete shadeState(id,type).target;}
-function moveShade(id,dir,type='roman'){
- const state=shadeState(id,type),key=id+':'+type;clearInterval(shadeTimers[key]);
- if(dir==='stop'){delete state.target;renderHouse();refreshShadeVis();return;}
- const target=dir==='down'?100:0,from=state.pos,started=performance.now(),duration=Math.max(350,6500*Math.abs(target-from)/100);state.target=target;
- shadeTimers[key]=setInterval(()=>{const progress=Math.min(1,(performance.now()-started)/duration),travel=progress*progress*(3-2*progress);state.pos=Math.round((from+(target-from)*travel)*10)/10;if(progress===1){clearInterval(shadeTimers[key]);delete state.target;}renderHouse();refreshShadeVis();},16);
+const shadeMotions=new Map();let shadeTimer=0;
+function shadeState(id,type='roman'){S.shades[id]||={pos:0,blackout:{pos:0}};return type==='roman'?S.shades[id]:(S.shades[id].blackout||={pos:0});}
+function updateShadeMotion(now=performance.now()){
+ for(const [key,m]of shadeMotions){const t=Math.min(1,(now-m.started)/m.duration);m.state.pos=Math.round((m.from+(m.target-m.from)*t)*10)/10;if(t===1){delete m.state.target;shadeMotions.delete(key);}}
+ if(!shadeMotions.size){clearInterval(shadeTimer);shadeTimer=0;}
 }
-function refreshShadeVis(){document.querySelectorAll('.shade-card[data-type]').forEach(c=>{const state=shadeState(c.dataset.id,c.dataset.type),pos=Math.round(state.pos);c.dataset.position=state.pos;const blind=c.querySelector('.blind');if(c.classList.contains('is-curtain')){blind.style.clipPath='none';blind.style.width=(12+state.pos*.88)+'%';}else blind.style.clipPath='inset(0 0 '+(100-pos)+'% 0)';c.querySelector('.pos').textContent=state.target!=null?(state.target>pos?'FERMETURE':'OUVERTURE')+' · '+pos+' %':pos===0?'OUVERT':pos===100?'FERMÉ':pos+' %';});}
+function stopAllShadeMotion(){updateShadeMotion();shadeMotions.clear();clearInterval(shadeTimer);shadeTimer=0;for(const id of SHADE_ROOMS)for(const type of ['roman','blackout'])delete shadeState(id,type).target;}
+function moveShadeTo(id,target,type='roman'){
+ updateShadeMotion();target=Math.max(0,Math.min(100,Number(target)));if(!Number.isFinite(target))return;
+ const state=shadeState(id,type),key=id+':'+type;shadeMotions.delete(key);
+ if(state.pos===target)delete state.target;
+ else{state.target=target;shadeMotions.set(key,{state,from:state.pos,target,started:performance.now(),duration:6500*Math.abs(target-state.pos)/100});}
+ if(shadeMotions.size&&!shadeTimer)shadeTimer=setInterval(()=>{updateShadeMotion();renderHouse();refreshShadeVis();},32);
+ renderHouse();refreshShadeVis();
+}
+function setRoomShades(id,pos){for(const type of ['roman','blackout'])moveShadeTo(id,pos,type);}
+function moveShade(id,dir,type='roman'){
+ if(dir!=='stop'){moveShadeTo(id,dir==='down'?100:0,type);return;}
+ updateShadeMotion();shadeMotions.delete(id+':'+type);delete shadeState(id,type).target;
+ if(!shadeMotions.size){clearInterval(shadeTimer);shadeTimer=0;}
+ renderHouse();refreshShadeVis();
+}
+function refreshShadeVis(){document.querySelectorAll('.shade-card[data-type]').forEach(c=>{const state=shadeState(c.dataset.id,c.dataset.type),pos=Math.round(state.pos);c.dataset.position=state.pos;const input=c.querySelector('input[type=range]');if(input){input.value=state.target??state.pos;input.setAttribute('aria-valuetext',pos+' %'+(state.target!=null?' — cible '+state.target+' %':''));}const blind=c.querySelector('.blind');if(c.classList.contains('is-curtain')){blind.style.clipPath='none';blind.style.width=(12+state.pos*.88)+'%';}else blind.style.clipPath='inset(0 0 '+(100-pos)+'% 0)';c.querySelector('.pos').textContent=state.target!=null?(state.target>pos?'FERMETURE':'OUVERTURE')+' · '+pos+' %':pos===0?'OUVERT':pos===100?'FERMÉ':pos+' %';});}
 function renderShades(pg){
  const id=S.shadeRoom||roomView||'Living',wrap=document.createElement('section');wrap.className='room-shades';wrap.setAttribute('aria-label','Stores de la pièce sélectionnée');
  const label=document.createElement('label');label.className='shade-room-select';label.textContent='PIÈCE';const select=document.createElement('select');select.setAttribute('aria-label','Pièce des stores');
- SHADE_ROOMS.forEach(rid=>{const o=document.createElement('option');o.value=rid;o.textContent=roomById[rid].name+(INT[rid].win?'':' · SANS BAIE VISIBLE');o.selected=rid===id;select.appendChild(o);});
+ SHADE_ROOMS.forEach(rid=>{const o=document.createElement('option');o.value=rid;o.textContent=roomById[rid].name+'';o.selected=rid===id;select.appendChild(o);});
  select.onchange=()=>{S.shadeRoom=select.value;enterRoom(select.value,false);};label.appendChild(select);wrap.appendChild(label);
  const grid=document.createElement('div');grid.className='shade-grid';wrap.appendChild(grid);pg.appendChild(wrap);
- if(!INT[id].win){grid.innerHTML='<p class="shade-empty">Aucun store sur la photo de cette pièce. Sélectionnez une pièce avec une baie vitrée.</p>';return;}
- [['roman','STORE BATEAU'],['blackout',window.STARK_SHADES.hasCurtain(id)?'RIDEAU':'BLACKOUT']].forEach(([type,name])=>{
+ ['roman','blackout'].map(type=>[type,window.STARK_SHADES.label(id,type)]).forEach(([type,name])=>{
   const isCurtain=type==='blackout'&&window.STARK_SHADES.hasCurtain(id);
   const c=document.createElement('div');c.className='card shade-card';c.dataset.id=id;c.dataset.type=type;if(isCurtain){c.classList.add('is-curtain');c.dataset.side=window.STARK_SHADES.curtainSide(id);}c.setAttribute('aria-label',name+' · '+roomById[id].name);
   c.innerHTML=`<div class="card-title">${name}</div><div class="col"></div><div class="shade-vis"><div class="blind ${type}"></div></div><div class="pos"></div>`;
   for(const [lab,dir,shape] of [['OUVRIR','up','<path d="m12 4 9 15H3Z"/>'],['ARRÊTER','stop','<rect x="5" y="5" width="14" height="14"/>'],['FERMER','down','<path d="m12 20 9-15H3Z"/>']]){const button=document.createElement('button');button.className='btn';button.setAttribute('aria-label',lab+' · '+name+' · '+roomById[id].name);const icon=isCurtain&&dir!=='stop'?((dir==='up')===(window.STARK_SHADES.curtainSide(id)==='left')?'<path d="m15 4-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3"/>':'<path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/>'):shape;button.innerHTML=`<svg class="shade-command-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icon}</svg><span>${lab}</span>`;button.onclick=()=>moveShade(id,dir,type);c.querySelector('.col').appendChild(button);}
+  const position=document.createElement('input');position.type='range';position.min='0';position.max='100';position.step='1';position.className='shade-position';position.setAttribute('aria-label','Position · '+name+' · '+roomById[id].name);position.oninput=()=>moveShadeTo(id,position.value,type);c.appendChild(position);
   grid.appendChild(c);
  });refreshShadeVis();
 }
@@ -560,7 +571,7 @@ function intrusion() {
   else setTimeout(() => { z.open = false; render(); }, 6000);
   render();
 }
-function resetAll() { clearInterval(gateMotionTimer); clearTimeout(gateCloseTimer); lastRoomView = null; Object.values(shadeTimers).forEach(clearInterval); clearTimeout(announce.timer); $("#feedback").classList.remove("visible"); $("#feedback").textContent = ""; defaults(); S.house = { gate: false, garage: false, pool: false }; S.security = { mode: "disarmed", alarm: false, zones: ZONES.map(n => ({ name: n, open: false })) }; hangup(); S.tv.dev = null; S.tv.routes = {}; S.tv.swisscom.power = S.tv.apple.power = false; S.scene = null; S.page = "home"; render(); }
+function resetAll() { clearInterval(gateMotionTimer); clearTimeout(gateCloseTimer); lastRoomView = null; stopAllShadeMotion(); clearTimeout(announce.timer); $("#feedback").classList.remove("visible"); $("#feedback").textContent = ""; defaults(); S.house = { gate: false, garage: false, pool: false }; S.security = { mode: "disarmed", alarm: false, zones: ZONES.map(n => ({ name: n, open: false })) }; hangup(); S.tv.dev = null; S.tv.routes = {}; S.tv.swisscom.power = S.tv.apple.power = false; S.scene = null; S.page = "home"; render(); }
 
 /* ---------------- horloge & simulation thermique ---------------- */
 function tickClock() {
@@ -578,7 +589,7 @@ if (!backgroundOnly) setInterval(() => {
 
 /* ---------------- mise à l'échelle de la dalle ---------------- */
 function scale() { const sc = $(".tsw-screen"); $("#tsw").style.transform = `scale(${sc.clientWidth / 1280}, ${sc.clientHeight / 800})`; }
-window.addEventListener("resize", scale);
+window.addEventListener("resize",()=>{scale();requestAnimationFrame(()=>{if(roomView)fitTVPerspective(document.querySelector(".rv-tv"));});});
 // Only the photograph consumes the wheel; GUI scrolling stays native.
 let wheelLockUntil = 0, wheelTravel = 0;
 document.addEventListener("wheel", e => {
@@ -604,6 +615,7 @@ function applySnapshot(snapshot) {
   if (!snapshot?.state?.lights?.Living || !snapshot.state.shades?.Living) return;
   applyingSnapshot = true;
   Object.assign(S, snapshot.state);
+  SHADE_ROOMS.forEach(id=>shadeState(id));
   lastRoomView = snapshot.lastRoom || snapshot.room || lastRoomView;
   if (snapshot.room && roomById[snapshot.room] && snapshot.room !== roomView) enterRoom(snapshot.room, false);
   else if (!snapshot.room && roomView) leaveRoom(true);
@@ -631,11 +643,12 @@ if (syncBus) {
     else if (data.action === "zoom-out") leaveRoom(true);
     else if (data.action === "zoom-in" && lastRoomView) enterRoom(lastRoomView, false);
     else if (data.action === "room" && roomById[data.value]) { if(S.page==="shades"&&roomById[data.value].shade){S.shadeRoom=data.value;enterRoom(data.value,false);}else enterRoom(data.value); }
+    else if(data.action === "shade-stop"&&roomView)moveShade(roomView,"stop",data.value==="blackout"?"blackout":"roman");
     else if (data.action === "shade" && roomView && S.shades[roomView]) { const type=data.value==="blackout"?"blackout":"roman";moveShade(roomView,shadeState(roomView,type).pos?"up":"down",type); }
     else if (data.action === "theme" && THEMES.some(([key]) => key === data.value)) { S.theme = data.value; try { localStorage.setItem("my-jewel-theme-v2", data.value); } catch {} render(); }
   };
 }
-window.addEventListener("pagehide", () => { syncBus?.close(); clearInterval(gateMotionTimer); clearTimeout(gateCloseTimer); Object.values(shadeTimers).forEach(clearInterval); });
+window.addEventListener("pagehide", () => { syncBus?.close(); clearInterval(gateMotionTimer); clearTimeout(gateCloseTimer); stopAllShadeMotion(); });
 
 /* ---------------- démarrage ---------------- */
 buildHouse();
@@ -646,11 +659,11 @@ document.querySelectorAll(".win,.thumb").forEach((el, i) => { el.tabIndex = 0; e
 $("#evVisitor").onclick = visitorRings;
 $("#evReset").onclick = () => { if (roomView) leaveRoom(); resetAll(); };
 $("#rvBack").onclick = () => leaveRoom();
-$("#roomView").addEventListener('click',e=>{const cover=e.target.closest('[data-shade]');if(!cover||!roomById[roomView]?.shade)return;const type=cover.dataset.shade;if(backgroundOnly)syncBus?.postMessage({type:'command',action:'shade',value:type});else moveShade(roomView,shadeState(roomView,type).pos?'up':'down',type);});
+$("#roomView").addEventListener('click',e=>{const cover=e.target.closest('[data-shade]');if(!cover||!roomById[roomView]?.shade)return;const type=cover.dataset.shade;if(shadeState(roomView,type).target!=null){if(backgroundOnly)syncBus?.postMessage({type:'command',action:'shade-stop',value:type});else moveShade(roomView,'stop',type);return;}if(backgroundOnly)syncBus?.postMessage({type:'command',action:'shade',value:type});else moveShade(roomView,shadeState(roomView,type).pos?'up':'down',type);});
 // état de départ : une ambiance de soirée pour que la villa ne soit pas éteinte
 ROOMS.forEach(r => setLight(r.id, "off", "3000", 100)); S.climate.Living.heat = true; S.climate.Living.temp = 21.5;
 if (stateKey) { try { const saved = JSON.parse(sessionStorage.getItem(stateKey)); if (saved) applySnapshot(saved); } catch {} }
-if(!backgroundOnly)for(const id of SHADE_ROOMS)for(const type of ["roman","blackout"]){const shade=shadeState(id,type);if(shade.target!=null&&shade.target!==shade.pos)moveShade(id,shade.target>shade.pos?"down":"up",type);}
+if(!backgroundOnly)for(const id of SHADE_ROOMS)for(const type of ["roman","blackout"]){const shade=shadeState(id,type);if(shade.target!=null&&shade.target!==shade.pos)moveShadeTo(id,shade.target,type);}
 render(); scale();
 if (backgroundOnly) syncBus?.postMessage({ type: "request-state" });
 })();

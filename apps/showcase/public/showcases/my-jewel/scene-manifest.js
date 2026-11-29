@@ -12,3 +12,9 @@ window.JEWEL_SCENES = {
  Pool:{horizon:.494,probe:[.6,.65],water:[[[24.8,49.8],[99.9,49.8],[99.9,54.7],[24.8,54.7]],[[32.1,56],[47.1,56],[47.1,66.2],[32.1,66.2]],[[48.1,56],[62.5,56],[62.5,72.7],[48.1,72.7]],[[63.4,56],[76.8,56],[76.8,72.4],[63.4,72.4]],[[77.7,56],[84.5,56],[84.5,76.7],[83,76.3],[77.7,73.3]],[[86.2,56],[99.9,56],[99.9,59],[86.2,59]]]}
 };
 for(const [id,scene] of Object.entries(window.JEWEL_SCENES))scene.image=`assets/room-${id}-hd.png`;
+
+// Active TV glass corners in photo pixels; preserve the photographed bezel.
+for(const [id,p]of Object.entries({Cinema:[[1225,182],[1635,10],[1635,562],[1225,466]],Living:[[1423,247],[1651,127],[1651,538],[1423,474]]})){
+ const xs=p.map(v=>v[0]),ys=p.map(v=>v[1]),x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;
+ window.JEWEL_SCENES[id].tv=[x/16.72,y/9.41,w/16.72,h/9.41];window.JEWEL_SCENES[id].tvQuad=p.map(([a,b])=>[(a-x)/w,(b-y)/h]);
+}

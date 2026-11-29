@@ -1,0 +1,69 @@
+{
+  "checks": [
+    {
+      "case": "continues-across-rooms",
+      "a": 7.9,
+      "z": 17.9,
+      "pass": true
+    },
+    {
+      "case": "stopped-position-survives-reload",
+      "stopped": 19.6,
+      "restored": 19.6,
+      "pass": true
+    },
+    {
+      "case": "TOUT FERMER",
+      "positions": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "pass": true
+    },
+    {
+      "case": "TOUT OUVRIR",
+      "positions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pass": true
+    }
+  ],
+  "errors": []
+}
