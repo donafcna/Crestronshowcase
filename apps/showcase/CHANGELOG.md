@@ -53,3 +53,9 @@ Les occultations du bureau sont contenues dans un contour de vitrage à courbes 
 ## 2.3.54 — 29 novembre 2026 — M/Y Asteria : 38 vues photographiques
 
 Publication autorisée par Donatien après validation de l’aperçu. Le yacht entier et les 37 espaces utilisent exclusivement des images photoréalistes, avec fondus et zoom par recadrage. Canvas 2D à la demande, cache limité à trois vues, bitmaps évincés fermés et chargements obsolètes annulés. GUI, scènes, couleurs et 40 circuits extérieurs conservés ; éclairage de démonstration par couches 2D. Aucun modèle 3D ou WebGL chargé pour Asteria. Les autres projets sont préservés. Prépublication : 13 contrôles fonctionnels, 342 cadrages et trois mesures locales à 59,888 i/s ; résultats historiques de la recette approuvée, vérifications de publication consignées séparément dans docs/verification/2026-11-29-yacht-photo-only/RELEASE.md. Showcase uniquement ; aucun CH5Z, CPZ slot 1, LPZ slot 2 ou matériel modifié.
+
+## 2.3.55 — 29 novembre 2026 — M/Y Jewel : textile Riviera ivoire perle
+
+Matière native SVG inspirée d'un lin-soie ivoire perle : micrograin déterministe, trame irrégulière discrète, reflet satiné léger, plis bateau à ombres douces. Les rideaux reçoivent des plis plus amples proportionnés à la largeur de chaque vitrage ; le blackout conserve une finition mate coordonnée. Les aperçus du GUI reprennent cette matière. Trois propositions comparées : ivoire perle (retenu par défaut), champagne plus brillant, pierre plus mat. Les variantes sont des captures de conception, sans ajout de sélecteur dans le GUI.
+
+Géométries et fonction de déplacement identiques aux sources validées, contours de vitrages conservés, variation de lumière et réglages électriques inchangés. Grain fixe sans animation ; stabilité et fluidité vérifiées. Preuves : docs/verification/2026-11-29-my-jewel-textile/. Aucun média externe ni changement matériel.

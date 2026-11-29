@@ -1,0 +1,8 @@
+{
+  checks: [
+    { id: 'Office', fps: 57.1, stable: true, pass: true },
+    { id: 'Dining', fps: 56.5, stable: true, pass: true },
+    { id: 'Master', fps: 59.6, stable: true, pass: true }
+  ],
+  errors: []
+}

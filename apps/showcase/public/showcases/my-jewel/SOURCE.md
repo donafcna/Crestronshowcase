@@ -44,3 +44,8 @@ La référence OFF et les champs de circuits distinguent une composante d'ambian
 ## Bureau capitaine — 2.3.52
 
 Le vitrage du bureau possède un contour cubique arrondi en pixels photo, dans `GLASS_OUTLINES.Office`. La projection reste quadrilatérale ; ce contour fixe contient la toile et la barre basse. Le joint noir reste visible dans les coins haut et bas gauche. Les mêmes coordonnées de baie alimentent le masque de lumière naturelle.
+
+
+## Textile Riviera — 2.3.55
+
+Rendu inspiré d'un lin-soie ivoire perle, réalisé dans le SVG natif : micrograin `feTurbulence` à graine fixe 17, fibre fine irrégulière et gradient satiné discret. Les coutures sombres et le quadrillage visible sont remplacés par des plis bateau à relief doux. Les plis de rideaux sont proportionnés aux baies, environ un pli pour 23 pixels de photo. Le blackout est coordonné en ivoire mat ; les aperçus GUI suivent les mêmes teintes. L'ivoire perle est le choix de conception retenu par l'assistant ; champagne et pierre sont documentés comme variantes visuelles. Il ne s'agit pas d'une référence fournisseur ni d'un choix de tissu physique certifié. Aucun nouveau bitmap de production ou média externe n'est ajouté. La géométrie et le moteur de mouvement sont inchangés.

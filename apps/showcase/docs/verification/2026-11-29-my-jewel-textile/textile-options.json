@@ -1,0 +1,45 @@
+{
+  "selected": "pearl",
+  "options": [
+    {
+      "id": "pearl",
+      "label": "Ivoire perle · recommandé",
+      "detail": "Grain fin, reflet soyeux discret",
+      "colors": [
+        "#c9b99f",
+        "#e5d7c0",
+        "#f5ecdc",
+        "#ebdfc9",
+        "#cfbea4"
+      ],
+      "grain": 0.1
+    },
+    {
+      "id": "champagne",
+      "label": "Champagne",
+      "detail": "Plus doré et plus brillant",
+      "colors": [
+        "#bd9d77",
+        "#e6cdab",
+        "#fff0d6",
+        "#ecd5b4",
+        "#c8a985"
+      ],
+      "grain": 0.045
+    },
+    {
+      "id": "stone",
+      "label": "Pierre",
+      "detail": "Plus mat, légèrement plus minéral",
+      "colors": [
+        "#b9b2a6",
+        "#d8d3c9",
+        "#e9e5dc",
+        "#ddd7cb",
+        "#bfb6a7"
+      ],
+      "grain": 0.16
+    }
+  ],
+  "method": "Variantes de couleur et de grain appliquées uniquement dans le navigateur de comparaison."
+}

@@ -85,3 +85,8 @@ html[data-mode=panel] #page>.room-shades .shade-card .pos{grid-row:4!important}
  html[data-mode=panel] #page>.room-shades .shade-card .pos{grid-row:5!important}
  html[data-mode=panel] #page>.room-shades .shade-vis{height:100%!important;max-height:none!important;align-self:stretch}
 }
+
+/* Riviera lin-soie ivoire perle: satin discret, trame fine et plis souples. */
+.room-shades .shade-vis .blind.roman{background:repeating-linear-gradient(180deg,transparent 0 16%,#8c77591a 17%,#fff8e929 18%,transparent 20%),repeating-linear-gradient(135deg,#ffffff0c 0 .6px,transparent .6px 2px),linear-gradient(105deg,#d8cbb4,#f3eadb 46%,#e4d7c3);box-shadow:inset 0 -2px 4px #8e7a5844}
+.room-shades .shade-vis .blind.blackout{background:repeating-linear-gradient(135deg,#ffffff0c 0 .6px,transparent .6px 2px),linear-gradient(105deg,#c3b69f,#ede3d2 60%,#ccbea7);box-shadow:inset 0 -2px 4px #8e7a5844}
+.room-shades .is-curtain .shade-vis .blind.blackout{background:repeating-linear-gradient(90deg,#b1a28c 0,#d6c8b0 5px,#f1e6d3 10px,#e4d7c2 15px,#c0b29c 20px,#b1a28c 24px)}
