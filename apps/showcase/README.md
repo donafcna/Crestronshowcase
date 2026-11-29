@@ -926,3 +926,9 @@ Amplitude de la suite parentale multipliée par quatre : le mouvement doit reste
 ## 2.3.54 — 29 novembre 2026 — M/Y Asteria : 38 vues photographiques
 
 Publication autorisée par Donatien après validation de l’aperçu. Le yacht entier et les 37 espaces utilisent exclusivement des images photoréalistes, avec fondus et zoom par recadrage. Canvas 2D à la demande, cache limité à trois vues, bitmaps évincés fermés et chargements obsolètes annulés. GUI, scènes, couleurs et 40 circuits extérieurs conservés ; éclairage de démonstration par couches 2D. Aucun modèle 3D ou WebGL chargé pour Asteria. Les autres projets sont préservés. Prépublication : 13 contrôles fonctionnels, 342 cadrages et trois mesures locales à 59,888 i/s ; résultats historiques de la recette approuvée, vérifications de publication consignées séparément dans docs/verification/2026-11-29-yacht-photo-only/RELEASE.md. Showcase uniquement ; aucun CH5Z, CPZ slot 1, LPZ slot 2 ou matériel modifié.
+
+
+## 29/11/2026 — M/Y Asteria 2.3.54 publié et vérifié
+
+Commit applicatif 6d623aa publié par main → Vercel crestrongui, état READY. 38 vues sélectionnées sur le site public, GUI intérieure/extérieure et trois thèmes vérifiés ; 235 fichiers HTTP 200 avec SHA-256 conformes, console vide. Mesure locale du candidat : 59,854 i/s. Preuves : apps/showcase/docs/verification/2026-11-29-yacht-photo-only/RELEASE.md. Aucun déploiement matériel.
+

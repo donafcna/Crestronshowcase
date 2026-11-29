@@ -1,0 +1,192 @@
+[
+  {
+    "id": "all",
+    "label": "M/Y Asteria · vue globale",
+    "passed": true
+  },
+  {
+    "id": "0",
+    "label": "Beach club",
+    "passed": true
+  },
+  {
+    "id": "1",
+    "label": "Spa & massage",
+    "passed": true
+  },
+  {
+    "id": "2",
+    "label": "Fitness",
+    "passed": true
+  },
+  {
+    "id": "3",
+    "label": "Cinéma",
+    "passed": true
+  },
+  {
+    "id": "4",
+    "label": "Machines",
+    "passed": true
+  },
+  {
+    "id": "5",
+    "label": "Mess équipage",
+    "passed": true
+  },
+  {
+    "id": "6",
+    "label": "Buanderie",
+    "passed": true
+  },
+  {
+    "id": "7",
+    "label": "Cabines équipage",
+    "passed": true
+  },
+  {
+    "id": "8",
+    "label": "Réserve & racks AV",
+    "passed": true
+  },
+  {
+    "id": "9",
+    "label": "Équipage avant",
+    "passed": true
+  },
+  {
+    "id": "10",
+    "label": "Terrasse arrière & bassin",
+    "passed": true
+  },
+  {
+    "id": "11",
+    "label": "Grand salon",
+    "passed": true
+  },
+  {
+    "id": "12",
+    "label": "Salle à manger",
+    "passed": true
+  },
+  {
+    "id": "13",
+    "label": "Atrium & escalier",
+    "passed": true
+  },
+  {
+    "id": "14",
+    "label": "Cuisine principale",
+    "passed": true
+  },
+  {
+    "id": "15",
+    "label": "Suite VIP",
+    "passed": true
+  },
+  {
+    "id": "16",
+    "label": "Suite invités bâbord",
+    "passed": true
+  },
+  {
+    "id": "17",
+    "label": "Suite invités tribord",
+    "passed": true
+  },
+  {
+    "id": "18",
+    "label": "Salon avant",
+    "passed": true
+  },
+  {
+    "id": "19",
+    "label": "Dîner extérieur",
+    "passed": true
+  },
+  {
+    "id": "20",
+    "label": "Sky lounge",
+    "passed": true
+  },
+  {
+    "id": "21",
+    "label": "Galerie centrale",
+    "passed": true
+  },
+  {
+    "id": "22",
+    "label": "Suite propriétaire",
+    "passed": true
+  },
+  {
+    "id": "23",
+    "label": "Salle de bain propriétaire",
+    "passed": true
+  },
+  {
+    "id": "24",
+    "label": "Dressing propriétaire",
+    "passed": true
+  },
+  {
+    "id": "25",
+    "label": "Suite familiale",
+    "passed": true
+  },
+  {
+    "id": "26",
+    "label": "Terrasse privée & jacuzzi",
+    "passed": true
+  },
+  {
+    "id": "27",
+    "label": "Terrasse panoramique",
+    "passed": true
+  },
+  {
+    "id": "28",
+    "label": "Salon observation",
+    "passed": true
+  },
+  {
+    "id": "29",
+    "label": "Lobby supérieur",
+    "passed": true
+  },
+  {
+    "id": "30",
+    "label": "Cabine capitaine",
+    "passed": true
+  },
+  {
+    "id": "31",
+    "label": "Bureau navigation",
+    "passed": true
+  },
+  {
+    "id": "32",
+    "label": "Passerelle",
+    "passed": true
+  },
+  {
+    "id": "33",
+    "label": "Solarium",
+    "passed": true
+  },
+  {
+    "id": "34",
+    "label": "Bar & cuisine extérieure",
+    "passed": true
+  },
+  {
+    "id": "35",
+    "label": "Lounge couvert",
+    "passed": true
+  },
+  {
+    "id": "36",
+    "label": "Piscine du sun deck",
+    "passed": true
+  }
+]
