@@ -839,3 +839,8 @@ Profilage GUI : frame longue 64,5 ms, dont 40,3 ms dans le rendu intérieur avec
 ## 28/11/2026 — Publication Villa FTV photoréaliste 2.3.42
 
 Version validée par Donatien : 18 décors, commandes et animations conservées. Intégration avec les autres évolutions de main ; preuves locales dans apps/showcase/docs/verification/2026-11-28-villa-photo/. Publication GitHub/Vercel autorisée, aucun déploiement matériel.
+
+
+## 29/11/2026 — Végétation de la vue générale Villa FTV, candidat 2.3.43
+
+Vent local dans le shader photo existant : arbres, haies, massifs, pots et gazon, protection du bâti et des troncs. Masque 86 Ko ; aucun appel de rendu supplémentaire, préférence de mouvement réduit respectée. Comparaison locale ~60 i/s avant/après, cinq zones rigides témoins identiques jour/nuit. GUI et transitions vérifiées ; preuves dans apps/showcase/docs/verification/2026-11-29-villa-foliage/. Non publié, aucun changement matériel.

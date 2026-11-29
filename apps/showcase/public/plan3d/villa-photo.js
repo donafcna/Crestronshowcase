@@ -8,10 +8,19 @@ export function createVillaPhoto(renderer) {
   const camera = new T.OrthographicCamera(0, 1, 0, 1, -1, 1);
   const geometry = new T.PlaneGeometry(1, 1);
   const cache = new Map(), pending = new Map(), failures = new Set();
+  // One small, shared data texture. Geometry and photographs remain unchanged.
+  const emptyWind = new T.DataTexture(new Uint8Array([0,0,0,255]),1,1);
+  emptyWind.needsUpdate=true;
+  let windMap=emptyWind,windReady=false;
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  let windEnabled=!reducedMotion.matches;
+  const updateMotion=()=>{windEnabled=!reducedMotion.matches;};
+  reducedMotion.addEventListener('change',updateMotion);
   let disposed = false, current = null, previous = null, wanted = 0, mix = 1, serial = 0, lastState = null, lastRect = null;
   const vertexShader = 'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}';
   const fragmentShader = `
-    uniform sampler2D dayMap, offMap;
+    uniform sampler2D dayMap, offMap, foliageMap;
+    uniform float windStrength;
     uniform float opacity, lightLevel, time, naturalLight, overview, audioLevel, hvac, heating, steam, heat;
     uniform vec3 motors;
     uniform vec4 windowRect, steamRect;
@@ -28,6 +37,22 @@ export function createVillaPhoto(renderer) {
     }
     void main(){
       vec2 p=vec2(vUv.x,1.-vUv.y),uv=vUv;
+      if(overview>.5 && windStrength>0.){
+        vec2 vegetation=texture2D(foliageMap,vUv).rg;
+        // Slow shared gust, independent leaf clusters and tiny grass ripples.
+        // Pixel amplitudes are calibrated to the 1672x941 source photograph.
+        float gust=.68*sin(time*.78+p.x*7.+p.y*5.)
+                  +.23*sin(time*1.17+p.x*10.)+.09*sin(time*1.95+p.y*8.);
+        float tips=sin(time*2.73+p.x*37.-p.y*19.);
+        vec2 shift=vec2(4.4*gust+.65*tips, .85*sin(time*.78+p.x*9.+p.y*6.))
+                   *vegetation.r;
+        shift+=vec2(.32*sin(time*1.3+p.x*45.+p.y*29.),.09*tips)*vegetation.g;
+        vec2 candidate=vUv+shift/vec2(1672.,941.);
+        // Also guard the sampled position: never pull masonry across a mask edge.
+        vec2 destination=texture2D(foliageMap,candidate).rg;
+        float guard=smoothstep(0.,.04,max(destination.r,destination.g));
+        uv=mix(vUv,candidate,guard*windStrength);
+      }
       float wet=waterMask(p);
       uv.x+=wet*.0007*sin(p.y*170.+time*1.3);uv.y+=wet*.0005*sin(p.x*140.+time*.9);
       vec3 onColor=texture2D(dayMap,uv).rgb,offColor=texture2D(offMap,uv).rgb;
@@ -66,6 +91,16 @@ export function createVillaPhoto(renderer) {
     return {mesh,tv,material,tvMaterial,uniforms,background,backgroundMaterial};
   }
   const layers=[layer(),layer()];
+  for(const l of layers){
+    l.uniforms.foliageMap={value:emptyWind};
+    l.uniforms.windStrength={value:0};
+  }
+  new T.TextureLoader().load(new URL('./villa-photo/overview-foliage-mask.png',import.meta.url).href,texture=>{
+    if(disposed){texture.dispose();return;}
+    texture.generateMipmaps=false;texture.minFilter=T.LinearFilter;
+    texture.colorSpace=T.NoColorSpace;windMap=texture;windReady=true;
+    layers.forEach(l=>{l.uniforms.foliageMap.value=texture;});
+  },undefined,()=>{console.warn('[Villa photo] masque végétation indisponible, décor fixe conservé');});
   function url(id,suffix) {
     if(id===1)return new URL(`./salon-photo/salon-${suffix==='off'?'off':'on'}.png`,import.meta.url).href;
     return new URL(`./villa-photo/${PHOTO_ROOMS[id].key}${suffix==='off'?'-off':''}.jpg`,import.meta.url).href;
@@ -109,6 +144,7 @@ export function createVillaPhoto(renderer) {
     place(layer.mesh,x,y,w,h);layer.mesh.renderOrder=order+1;
     u.dayMap.value=entry.on;u.offMap.value=entry.off;u.opacity.value=alpha;u.time.value=time;
     u.naturalLight.value=day;u.overview.value=entry.id===0?1:0;
+    u.windStrength.value=entry.id===0&&windReady&&windEnabled?1:0;
     const level=R?R.renderLevels.reduce((a,v)=>a+v,0)/Math.max(1,R.renderLevels.length):1;
     u.lightLevel.value=level;
     u.motors.value.set(clamp(R?.shades?.volet?.pos),clamp(R?.shades?.store?.pos),clamp(R?.shades?.rideau?.pos));
@@ -141,7 +177,7 @@ export function createVillaPhoto(renderer) {
       paint(layers[1],current,mix,3,rooms,lastRect,time,day,width,height);
       renderer.render(scene,camera);
     },
-    metrics(){return {ready:!!current,room:current?.id,wanted,transition:mix,cacheSize:cache.size,pending:pending.size,failed:[...failures],state:lastState,rect:lastRect};},
-    dispose(){disposed=true;cache.forEach(e=>{e.on.dispose();e.off.dispose();});cache.clear();layers.forEach(l=>{l.material.dispose();l.tvMaterial.dispose();l.backgroundMaterial.dispose();});geometry.dispose();},
+    metrics(){return {ready:!!current,room:current?.id,wanted,transition:mix,cacheSize:cache.size,pending:pending.size,failed:[...failures],foliage:{ready:windReady,enabled:windEnabled,active:current?.id===0&&windReady&&windEnabled},state:lastState,rect:lastRect};},
+    dispose(){disposed=true;reducedMotion.removeEventListener('change',updateMotion);if(windMap!==emptyWind)windMap.dispose();emptyWind.dispose();cache.forEach(e=>{e.on.dispose();e.off.dispose();});cache.clear();layers.forEach(l=>{l.material.dispose();l.tvMaterial.dispose();l.backgroundMaterial.dispose();});geometry.dispose();},
   };
 }

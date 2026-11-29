@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Villa FTV — vent avant/après</title>
+<style>body{margin:0;background:#101719;color:#fff;font:14px system-ui}header{display:flex;gap:12px;padding:12px;align-items:center}button{padding:10px}canvas{width:100%;height:auto}pre{white-space:pre-wrap}#frames img{width:48%}</style>
+<header><button id="before">Avant : fixe</button><button id="after">Après : vent</button><button id="night">Jour / nuit</button><button id="test">Vérifier pixels + cadence</button><span id="status">Chargement</span></header><canvas id="view"></canvas><pre id="state"></pre><pre id="results"></pre><div id="frames"></div>
+<script type="module">
+import * as T from '/plan3d/vendor/three.module.min.js';
+import {createVillaPhoto} from '/plan3d/villa-photo.js';
+import {createVillaPhoto as createBefore} from '/plan3d/villa-photo-before-wind.js';
+const $=id=>document.getElementById(id),errors=[];
+addEventListener('error',e=>errors.push(e.message));
+const canvas=$('view'),renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});renderer.setSize(1280,720,false);renderer.outputColorSpace=T.SRGBColorSpace;
+const before=createBefore(renderer),after=createVillaPhoto(renderer);let api=after,day=1,busy=false,last=0,count=0;
+const rect={x:0,y:0,w:1280,h:720};
+function draw(a,t){renderer.clear();a.render({},0,rect,1280,720,1/60,t,day);}
+function loop(t){if(!busy){draw(api,t/1000);count++;}last=t;requestAnimationFrame(loop);}requestAnimationFrame(loop);
+$('before').onclick=()=>api=before;$('after').onclick=()=>api=after;$('night').onclick=()=>day=1-day;
+setInterval(()=>$('state').textContent=JSON.stringify({variant:api===after?'animated':'fixed',day,...api.metrics(),errors}),300);
+async function ready(a){for(let n=0;n<300;n++){draw(a,0);if(a.metrics().ready&&(a!==after||a.metrics().foliage.ready))return;await new Promise(r=>setTimeout(r,30));}throw Error('Délai de chargement');}
+function pixels(a,t){draw(a,t);const gl=renderer.getContext(),out=new Uint8Array(1280*720*4);gl.readPixels(0,0,1280,720,gl.RGBA,gl.UNSIGNED_BYTE,out);return out;}
+const zones={roof:[430,198,450,18],facade:[614,665,300,84],poolHouse:[1230,404,165,14],fence:[1210,793,350,72],trunk:[1038,182,10,118],trees:[20,50,55,160],hedge:[225,580,180,40],flowers:[1103,740,65,35],lawn:[1250,685,100,50],potted:[489,515,38,38]};
+function diff(a,b,r){let sum=0,max=0,n=0,changed=0;const [x,y,w,h]=r.map((v,i)=>Math.round(v*(i%2===0?1280/1672:720/941)));for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++){let d=0;for(let k=0;k<3;k++)d+=Math.abs(a[((719-yy)*1280+xx)*4+k]-b[((719-yy)*1280+xx)*4+k]);sum+=d;max=Math.max(max,d);if(d)changed++;n++;}return{mean:sum/n/3,max,changedPercent:changed/n*100};}
+async function sample(a){api=a;busy=false;const start=performance.now(),first=count,intervals=[];let prev=start;await new Promise(resolve=>{function tick(t){intervals.push(t-prev);prev=t;if(t-start<4000)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});busy=true;intervals.sort((a,b)=>a-b);return{fps:(count-first)*1000/(prev-start),p95:intervals[Math.floor(intervals.length*.95)],max:intervals.at(-1),calls:renderer.info.render.calls};}
+$('status').textContent='Prêt';
+$('test').onclick=async()=>{busy=true;$('status').textContent='Mesure';try{await ready(before);await ready(after);const cases=[];for(const light of [1,0]){day=light;const a=pixels(after,0),b=pixels(after,3);cases.push({day:light,zones:Object.fromEntries(Object.entries(zones).map(([name,r])=>[name,diff(a,b,r)]))});}day=1;const perf=[];for(const a of [before,after,before,after])perf.push({variant:a===after?'after':'before',...await sample(a)});$('results').textContent=JSON.stringify({cases,perf,errors},null,2);$('status').textContent='Terminé';}catch(e){$('results').textContent=e.stack;}finally{busy=false;api=after;}};
+</script>
