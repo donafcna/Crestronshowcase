@@ -35,8 +35,10 @@ html[data-mode=background] .jewel-zone[data-room=Bedroom]{left:60%;top:56%;width
 .rv-camera-outgoing.is-leaving{opacity:0}
 @keyframes rv-camera-dolly{from{transform:translate3d(var(--camera-x0,-.55%),var(--camera-y0,.35%),0) scale(var(--camera-s0,1.03))}to{transform:translate3d(var(--camera-x1,.65%),var(--camera-y1,-.3%),0) scale(var(--camera-s1,1.065))}}
 .house-stage[data-camera-motion=true]>.house-base,.house-stage[data-camera-motion=true]>.jewel-hero,.house-stage[data-camera-motion=true]>.jewel-water,.house-stage[data-camera-motion=true]>.jewel-evening,.house-stage[data-camera-motion=true]>.jewel-deck-light{transform-origin:50% 50%;will-change:transform;animation:jewel-exterior-dolly 34s cubic-bezier(.42,0,.2,1) infinite alternate}
-@keyframes jewel-exterior-dolly{from{transform:translate3d(-.32%,.18%,0) scale(1.02)}to{transform:translate3d(.38%,-.2%,0) scale(1.045)}}
+@keyframes jewel-exterior-dolly{from{transform:translate3d(-.32%,.18%,0) scale(1.10)}to{transform:translate3d(.38%,-.2%,0) scale(1.12)}}
+.house-stage[data-camera-motion=true][data-scene=night]::before{animation:jewel-exterior-dolly 34s cubic-bezier(.42,0,.2,1) infinite alternate}
 @media(prefers-reduced-motion:reduce){.rv-camera.is-moving,.house-stage[data-camera-motion=true]>.house-base,.house-stage[data-camera-motion=true]>.jewel-hero,.house-stage[data-camera-motion=true]>.jewel-water,.house-stage[data-camera-motion=true]>.jewel-evening,.house-stage[data-camera-motion=true]>.jewel-deck-light{animation:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.house-stage>.jewel-hero,.house-stage>.jewel-water,.house-stage>.jewel-evening,.house-stage>.jewel-deck-light,.house-stage[data-scene=night]::before{animation:none!important;transform:scale(1.10)!important}}
 .home-bg{background-image:url(assets/hero.png)!important}.home-bg::after{background:linear-gradient(180deg,#06152170,#061521dd)!important}
 .jewel-camera{background:url(assets/room-Entry-hd.png) center/100% 100% no-repeat!important}
 /* Same aspect and composition as the host background; water sampling shares its coordinates. */
