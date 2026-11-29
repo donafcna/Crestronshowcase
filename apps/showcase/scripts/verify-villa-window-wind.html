@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Villa FTV — fenêtres animées</title>
+<style>body{margin:0;background:#101719;color:white;font:14px system-ui}header{display:flex;gap:8px;padding:10px}canvas{width:100%;height:auto}pre{white-space:pre-wrap}button,select{padding:9px}</style>
+<header><select id="room"></select><button id="before">Avant</button><button id="after">Après</button><button id="off">OFF / TOTAL</button><button id="test">Vérifier les 17 pièces</button><button id="warm">Comparer à chaud</button><span id="status">Prêt</span></header><canvas id="view"></canvas><pre id="state"></pre><pre id="results"></pre>
+<script type="module">
+import * as T from '/plan3d/vendor/three.module.min.js';
+import {PHOTO_ROOMS} from '/plan3d/villa-photo-layouts.js';
+import {createVillaPhoto} from '/plan3d/villa-photo.js';
+import {createVillaPhoto as createBefore} from '/plan3d/villa-photo-before-room-wind.js';
+const zones=await (await fetch('/window-wind-zones.json')).json(),$=id=>document.getElementById(id),errors=[];
+addEventListener('error',e=>errors.push(e.message));
+const renderer=new T.WebGLRenderer({canvas:$('view'),antialias:true,preserveDrawingBuffer:true});renderer.setSize(1280,720,false);renderer.outputColorSpace=T.SRGBColorSpace;
+const before=createBefore(renderer),after=createVillaPhoto(renderer);let api=after,id=1,busy=false,level=1,count=0;
+let rooms=Object.fromEntries(Object.keys(PHOTO_ROOMS).map(i=>[i,{renderLevels:[1,1,1,1,1],shades:{volet:{pos:0},store:{pos:0},rideau:{pos:0}}}]));
+for(const [key,def] of Object.entries(PHOTO_ROOMS))if(+key)$('room').add(new Option(def.name,key));
+$('room').onchange=()=>id=+$('room').value;$('before').onclick=()=>api=before;$('after').onclick=()=>api=after;$('off').onclick=()=>level=1-level;
+function draw(a,t){rooms[id].renderLevels.fill(level);renderer.clear();a.render(rooms,id,{x:0,y:0,w:1280,h:720},1280,720,1,t,1);}
+function loop(t){if(!busy){draw(api,t/1000);count++;}requestAnimationFrame(loop);}requestAnimationFrame(loop);
+setInterval(()=>$('state').textContent=JSON.stringify({id,variant:api===after?'after':'before',...api.metrics(),errors}),250);
+async function ready(a){for(let i=0;i<600;i++){draw(a,0);if(a.metrics().room===id&&a.metrics().transition===1)return;await new Promise(r=>setTimeout(r,20));}throw Error('Load '+id);}
+function pixels(a,t){draw(a,t);const gl=renderer.getContext(),b=new Uint8Array(1280*720*4);gl.readPixels(0,0,1280,720,gl.RGBA,gl.UNSIGNED_BYTE,b);return b;}
+function delta(a,b,rect){const[x,y,w,h]=rect;let max=0,sum=0,n=0;for(let yy=Math.round(y*720);yy<Math.round((y+h)*720);yy++)for(let xx=Math.round(x*1280);xx<Math.round((x+w)*1280);xx++){const at=((719-yy)*1280+xx)*4;for(let c=0;c<3;c++){const d=Math.abs(a[at+c]-b[at+c]);sum+=d;max=Math.max(max,d);n++;}}return{max,mean:n?sum/n:0};}
+async function sample(a){api=a;busy=false;const start=performance.now(),first=count,intervals=[];let last=start;await new Promise(resolve=>{function tick(t){intervals.push(t-last);last=t;if(t-start<1800)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});busy=true;intervals.sort((a,b)=>a-b);return{fps:(count-first)*1000/(last-start),p95:intervals[Math.floor(intervals.length*.95)],max:intervals.at(-1),calls:renderer.info.render.calls};}
+$('test').onclick=async()=>{busy=true;const rows=[];try{for(id=1;id<=17;id++){$('status').textContent='Pièce '+id;level=1;await ready(before);await ready(after);const def=PHOTO_ROOMS[id],a=pixels(after,0),b=pixels(after,3);const lines=zones.lines[def.key]||[];const trunks=lines.map(line=>{const q=line[Math.floor(line.length/2)];return delta(a,b,[q[0]-.001,q[1]-.001,.002,.002]);});const interior=delta(a,b,id===12?[.02,.20,.04,.10]:[.55,.75,.15,.15]);let windowFrame=null;if(def.window){const[x,y,w,h]=def.window;windowFrame=delta(a,b,[x+w+.006,y,.004,h]);}
+const vegetation=delta(a,b,[0,0,1,1]);const perfBefore=await sample(before),perfAfter=await sample(after);level=0;const offA=pixels(after,0),offB=pixels(after,3);let closed=[];if(def.window){for(const family of ['volet','store','rideau']){rooms[id].shades[family].pos=1;const ca=pixels(after,0),cb=pixels(after,3);const[x,y,w,h]=def.window;closed.push({family,...delta(ca,cb,[x+.01,y+.01,w-.02,h-.02])});rooms[id].shades[family].pos=0;}}
+rows.push({id,name:def.name,active:after.metrics().foliage.active,cacheSize:after.metrics().cacheSize,interior,windowFrame,trunks,vegetation,offVegetation:delta(offA,offB,[0,0,1,1]),closed,perfBefore,perfAfter,failed:after.metrics().failed});$('results').textContent=JSON.stringify({rows,errors});}id=1;level=1;$('status').textContent='Terminé';}catch(e){$('status').textContent=e.message;}finally{busy=false;api=after;}};
+
+$('warm').onclick=async()=>{busy=true;const runs=[];try{for(const room of [1,6,17]){id=room;level=1;await ready(before);await ready(after);for(const a of [before,after,after,before]){for(let i=0;i<5;i++){draw(a,i);await new Promise(r=>requestAnimationFrame(r));}runs.push({room,variant:a===after?'after':'before',...await sample(a)});}}$('results').textContent=JSON.stringify({warm:runs,errors});$('status').textContent='Comparaison terminée';}finally{busy=false;api=after;}};
+</script>

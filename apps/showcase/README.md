@@ -876,6 +876,98 @@ Vent local dans le shader photo existant : arbres, haies, massifs, pots et gazon
 Version visuelle validée par Donatien, commit/push autorisés. Fusion des évolutions publiées des autres interfaces, animation et masques approuvés conservés. Aucun déploiement matériel.
 
 
+## 29/11/2026 — Villa FTV : feuillages des pièces, candidat local 2.3.47
+
+Animation sans Runway des végétations visibles dans 15 vues : salon, cuisine, repas, suite, trois chambres, bureau, invités, Pool House, piscine, sauna, bar, garage et local technique. Home cinéma et golf ne présentent pas de végétation extérieure. Masques locaux protégeant les troncs, les cadres et les intérieurs ; shader existant, aucun passage de rendu supplémentaire, cache limité à quatre décors. Occultations conservées au-dessus du décor animé. Aucun changement GUI ou matériel.
+
+Build et lint réussis. Vérification GPU des 17 vues : zones fixes témoins inchangées, masques actifs sur les 15 vues attendues, 33 contrôles d'occultation réussis. Comparaison répétée à chaud sur salon, chambre 2 et local technique : environ 46–50 i/s avant comme après dans ce navigateur, trois appels de rendu dans les deux cas ; pas de baisse systématique observée, sans garantie de 60 i/s sur tout matériel. GUI locale : sélection salon/local technique, TOTAL, fermeture/réouverture des rideaux vérifiées. Preuves : apps/showcase/docs/verification/2026-11-29-villa-window-wind/. Aperçu localhost:4351 ; non publié, aucun commit/push, aucun crédit Runway.
+
+
+## 29/11/2026 — Correctif terrasse Villa FTV, candidat local 2.3.48
+
+Retour utilisateur : mouvement parasite sur la terrasse supérieure droite. Exclusion conservative du masque de vent, rectangle source (890,260)-(1135,465), avec marge adoucie : garde-corps, dalle et végétation basse derrière restent fixes ; seules les cimes au-dessus continuent. Aucun coût shader ajouté. Masque régénéré, photographies intactes.
+
+Build et lint réussis (avertissements existants). Banc WebGL local : écarts de pixels nuls à t=0/t=3 sur garde-corps et dalle, jour et nuit ; cimes toujours animées. Autres témoins toit/façade/tronc/clôture inchangés, aucune erreur. Trois appels de rendu conservés. Comparaison de cadence variable (avant 51,7/49,4 i/s, après 45,0/49,7), sans garantie de cadence constante. Aperçu localhost:4351 actualisé, aucun commit/push/publication.
+
+
+## 29/11/2026 — Caméra vue générale Villa FTV, candidat local 2.3.49
+
+Zoom cyclique 1,02–1,05 et déplacement lent (0,6 % horizontal, 0,4 % vertical), période 90 s. Transformation du plan photo complet : masques de végétation et protections terrasse suivent exactement le décor. Pièces inchangées ; préférence système de mouvement réduit respectée. Aucun shader, texture ou appel de rendu supplémentaire.
+
+Build/lint réussis (avertissements existants). Banc WebGL local : caméra générale change à 0/22,5/45/67,5/90 s, boucle revient à son cadrage initial ; salon, bureau et local technique restent strictement identiques aux cinq instants. Trois appels de rendu, aucune ressource échouée. La cadence réelle n'a pas été remesurée sur cette révision ; le coût ajouté est limité à la transformation CPU du plan photo existant. Aperçu localhost:4351 actualisé. Aucun commit/push/publication.
+
+
+## 29/11/2026 — Caméra plus perceptible, candidat local 2.3.50
+
+Retour utilisateur : mouvement invisible. Amplitude revue : zoom 1,03–1,11, déplacement horizontal 1,2 % et vertical 0,6 %, boucle 40 s. Pièces inchangées, préférence mouvement réduit conservée. Build/lint réussis. Vérification dans la GUI réelle phone : après Vue générale, métrique moving=true ; zoom observé 1,10815 puis 1,09570, largeur photo 1417,68 puis 1401,75, aucune erreur. Aperçu laissé sur Vue générale. Aucun test de cadence complet sur cette révision, aucun ajout de passe GPU. Non publié.
+
+
+## 29/11/2026 — Navigation photo, candidat 2.3.51
+
+Clarification utilisateur : vues fixes, mouvements uniquement pendant navigation. Suppression de la dérive permanente. Nouveau villa-photo-navigation.js : approche vers une ancre approximative sur la façade, zoom/fondu vers l'intérieur ; translation orientée entre pièces ; retour inverse. Durée 1,35 s, easing doux, mouvement réduit : fondu seul 0,25 s. Photo, masque et TV utilisent le même cadrage. Deux couches existantes réutilisées, pas de rendu 3D supplémentaire. Il s'agit d'une transition entre photographies, pas d'une reconstruction de volumes cachés.
+
+Build/lint réussis. 324 paires source/destination contrôlées : cadrage final identique, mouvement réduit fixe. GUI locale instrumentée : transition générale vers pièce enregistrée, bureau vers salon avec zoom décroissant jusqu'à 1 et moving=false à l'arrivée. Mesure de 3 s : 59,81 i/s, P95 16,8 ms, maximum 33,3 ms, aucune erreur. Retour général implémenté mais le dernier clic de vérification n'a pas changé la pièce : à recontrôler visuellement, ne pas présenter comme recette exhaustive. Aperçu local actualisé, non publié.
+
+
+## 29/11/2026 — Destinations de caméra, candidat 2.3.52
+
+Positions photographiques explicites pour 17 pièces (PHOTO_DESTINATIONS). Piscine à droite (0,84 ; 0,61), cinéma bas centre (0,50 ; 0,75). Approche générale renforcée jusqu'à zoom 2,2, déplacement borné pour ne pas découvrir les bords ; fondu retardé jusqu'à 30 % de la transition (durée 1,65 s). Arrivée de la photo intérieure orientée selon la même destination. Entre pièces, direction relative conservée. Arrêt fixe maintenu.
+
+Build/lint réussis. Calculs à 60 % : piscine centre image déplacé à gauche, donc caméra vers droite ; cinéma centre image vers haut sans déplacement horizontal, donc caméra bas centre. 324 paires contrôlées stables à l'arrivée. Aperçu navigateur actualisé et Vue générale activée ; pas de nouvelle mesure de cadence ni de recette visuelle exhaustive des trajectoires. Non publié.
+
+
+## 29/11/2026 — Recette GUI navigation photo 2.3.52
+
+17 destinations et 20 passages directs conformes aux ancres ; cadrages fixes à l'arrivée, retours généraux fonctionnels, aucune erreur console. Mesures habituellement 57–60 i/s, mais un premier passage cuisine a subi 1001,9 ms de pause ; non reproduit sur trois retests (56,86–59,89 i/s). Réserve de fluidité au premier chargement maintenue. Rapport : apps/showcase/docs/verification/2026-11-29-villa-window-wind/navigation-gui-audit.md. Aucun code produit changé, non publié.
+
+
+## 29/11/2026 — Préparation GPU et trajets spécifiques, candidat 2.3.54
+
+Textures décodées explicitement puis transférées avec renderer.initTexture, un transfert par frame de la boucle existante, avant de changer de décor. Cache 4 conservé, résolution inchangée, file rejetée à la destruction. Mesures GPU exposées dans metrics.preparation. La cause exacte de la pause historique n'est pas prouvée ; suppression du travail de premier upload pendant la transition.
+
+Recette premier passage des 17 pièces en nouvelle instance GUI : cuisine d'abord, puis 1,3..17. Mesure depuis le changement du menu, incluant préparation et 800 ms après arrivée. 59,50–59,90 i/s, max 33,5 ms (bureau), cuisine 59,89 i/s/max17,2 ms ; tous les cadrages fixes. Aucun crédit Runway ni modification des photographies.
+
+Chaque pièce dispose maintenant de PHOTO_SHOTS (point, zoom, seconds). Durées 4,2–4,8 s ; suite étage supérieur point .395/.28, zoom3,6. Vue extérieure visible seule durant les premiers 60 %, intérieur dévoilé sur les derniers 40 %. Retour construit avec u=1-q : même trajet et fondu inverses. 17 trajets ×99 échantillons : symétrie numérique des cadrages et opacités vérifiée. Build/lint réussis.
+
+Recette GUI de la version prolongée : suite 59,71 i/s/max33,4 ms ; piscine et cinéma 59,89 i/s/max17,4 ms. Retour terminé : overview-closed, transition1, moving=false, zoom1, cache4, aucune erreur. Résultats locaux, pas une garantie matérielle TSW. Aperçu actualisé, aucun commit/push/publication.
+
+
+## 29/11/2026 — Trajets accélérés et netteté, candidat 2.3.55
+
+Durées réduites à 56 % : 2,35–2,69 s. Grossissements réduits de 18 % (suite 2,95), trajectoires spécifiques conservées. Dévoilement sur les derniers 22 % pour réduire la double exposition de la façade et de l'intérieur. Accentuation modérée et bornée uniquement pendant le zoom extérieur ; aucune modification des photographies. Limite explicite : la source reste 1672×941, aucune véritable augmentation de résolution ou invention de détails. Une source plus définie reste nécessaire pour des gros plans réellement HD.
+
+Build/lint réussis. 17 allers-retours complets via GUI smartphone mode Scène, démo suspendue, attente de chaque arrivée et retour stable. Derniers 34 trajets mesurés : 59,48–59,90 i/s ; intervalle maximal 33,5 ms (bureau), autres ≤17,3 ms. 34 arrivées moving=false/zoom1, dérive x/y=0 sur les échantillons. Aucune erreur console. 17 inverses cadrages/fondus ×99 échantillons conformes. L'accentuation ne rajoute aucune passe de rendu mais des lectures de texture pendant le zoom ; cadence mesurée satisfaisante sur ce navigateur, pas une garantie matérielle universelle.
+
+Aperçu local actualisé. Aucun commit/push/publication. Amélioration de netteté et réduction du grossissement, pas remplacement par une source haute résolution.
+
+
+## 29/11/2026 — Essais haute résolution, non retenus
+
+Deux retouches via image_gen avec référence overview.jpg et demande explicite 4K. Les deux fichiers reçus font 1672×941 : objectif haute résolution NON atteint. Premier essai réinterprète le béton en pierre ; second plus fidèle mais détails reconstruits. Aucun remplacement des assets GUI, aucune modification de version (reste 2.3.55), aucune nouvelle mesure de performance HD possible. Candidat second copié dans docs/verification/2026-11-29-villa-window-wind/hd-candidates/. Comparatif local : http://127.0.0.1:4351/hd-comparison.html. Aucun Runway, aucune publication. Une sortie effective en super-résolution ou une source supérieure reste nécessaire avant intégration et test GPU.
+
+
+## 29/11/2026 — Clic ciblé et intérieur fixe, candidat 2.3.56
+
+Le clic photo ouvrait jusque-là selectedRoom sans utiliser x/y. photoHit convertit maintenant le point écran selon le cadrage cover et choisit la pièce à l'ancre la plus proche (zone maison, seuil200 pixels source). Coordonnées exactes mémorisées par pièce dans le moteur photo pour l'aller/retour. GUI synchronisée via changeRoomIphone/selectRoomFromConfig, aucune édition GUI générée. Les pièces cachées restent des associations approximatives, pas une segmentation architecturale précise.
+
+Toutes les photos intérieures restent désormais au cadrage final pendant leur révélation : pas de translation/zoom, uniquement fondu. Le zoom extérieur termine avant le fondu (75 % contre début78 %), vue fixe ensuite. Tests numériques des 17 intérieurs pendant toute la transition. Build/lint réussis.
+
+Clic réel navigateur (510,208) sur chambre étage supérieur : GUI passée de Local technique à Suite parentale, puis intérieur fixe durant les 162 frames mesurées. 59,89 i/s, intervalle max17 ms, aucune erreur sonde. Source photographique validée conservée ; essais HD non intégrés. Aperçu local ouvert, aucun commit/push/publication.
+
+
+## 29/11/2026 — Recette clics précis, candidat 2.3.57
+
+Défaut découvert : le clamp du déplacement empêchait de centrer un point excentré (exemple piscine : erreur169 px sur1280). Correction : zoom minimal adapté au point exact pour conserver la couverture sans décaler la cible. Les points proches des bords peuvent nécessiter un grossissement supérieur ; limite de définition de la source inchangée. Suppression des branches mortes de mouvement intérieur.
+
+Clics réels dans la GUI 1280×720 : (510,208) suite parentale ; (735,300) chambre2 ; (520,415) salon ; (1030,450) piscine ; (570,540) garage. Pour les cinq, coordonnées normalisées mémorisées et point atteint au centre avant fondu : erreur numérique <1e-10 px. Intérieurs fixes sur toutes les frames de révélation. Cinq retours terminés avec cadrage stable, trajet/fondu inverse vérifié sur99 échantillons par cible. Correspondances basées sur les zones configurées les plus proches, pas une identification physique des pièces cachées.
+
+Cadence aller59,46–59,89 i/s, intervalle maximal33,6 ms ; retours max17,5 ms. Aucune erreur console. Build/lint réussis. Aperçu local actualisé, aucun commit/push/publication.
+
+
+## 29/11/2026 — Survol fenêtres Villa FTV, publication autorisée
+
+Cadre #E6CC94 2 px et fondu .25 s repris du style Villa Stark. Onze baies visibles délimitées ; même attribution de pièce au survol et au clic. Cadre masqué au clic et hors fenêtre. Publication du lot local Villa FTV autorisée par Donatien ; essais HD rejetés non intégrés.
+
 ## 2.3.47 — 29 novembre 2026 — M/Y Jewel : lumière naturelle et occultations
 
 Les positions des stores et rideaux réduisent progressivement la lumière du jour, sans modifier les réglages ni la contribution des circuits électriques. Le shader décompose la photo en ambiance naturelle et lumière électrique, atténue la première, puis conserve les émissions, intensités et couleurs des spots et LED. Les vitrages, la mer et les TV sont protégés ; leurs encadrements intérieurs sont atténués avec la pièce. Le textile s'assombrit aussi. Les positions intermédiaires et l'arrêt immobilisent immédiatement la luminosité. WebGL et repli Canvas suivent la même composition.
@@ -953,3 +1045,8 @@ Recette : dix médias décodés, mouvement P90 3,55–5,75 px à 720p, trente r�
 ## 29/11/2026 — Villa Stark : branches cohérentes (2.3.60)
 
 Les dix vues végétalisées utilisent des rotations de groupes de branches autour de points fixes, avec un vent partagé. La couleur sert au détourage uniquement, et ne déforme plus les feuilles. Amplitude conservée, raccord adouci, troncs et éléments minéraux protégés. Contrôles : `docs/verification/2026-11-29-branches-coherentes`.
+
+## 2.3.59 — M/Y Jewel : texture textile dans la scène photo
+
+Stores bateaux et rideaux ivoire perle : fils fins irréguliers, petites fibres et variation douce de lumière sur la hauteur. Les plis des rideaux ont des reflets moins répétitifs et des ombres plus douces. Modification du rendu photographique uniquement ; aperçus et commandes du GUI conservés.
+

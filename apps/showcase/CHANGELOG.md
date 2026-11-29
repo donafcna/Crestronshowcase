@@ -69,3 +69,8 @@ Les plis du tissu ivoire perle se compriment avec le déplacement vers la droite
 ## 2.3.60 — 29 novembre 2026 — Villa Stark : cohérence des branches
 
 Remplacement des déformations dépendantes de la couleur par des rotations de groupes de feuillage. Vent partagé, ancrages fixes et compositing du feuillage déplacé pour limiter les doubles contours. Dix vues, amplitude visible conservée et contrôles des références fixes.
+
+## 2.3.59 — M/Y Jewel : texture textile dans la scène photo
+
+Stores bateaux et rideaux ivoire perle : fils fins irréguliers, petites fibres et variation douce de lumière sur la hauteur. Les plis des rideaux ont des reflets moins répétitifs et des ombres plus douces. Modification du rendu photographique uniquement ; aperçus et commandes du GUI conservés.
+

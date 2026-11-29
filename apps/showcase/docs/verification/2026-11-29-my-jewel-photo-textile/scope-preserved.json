@@ -1,0 +1,18 @@
+[
+  {
+    "check": "geometry",
+    "identical": true
+  },
+  {
+    "check": "motion",
+    "identical": true
+  },
+  {
+    "check": "app.js GUI unchanged",
+    "identical": true
+  },
+  {
+    "check": "jewel.css GUI unchanged",
+    "identical": true
+  }
+]
