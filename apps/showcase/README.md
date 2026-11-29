@@ -864,3 +864,10 @@ Preuves : docs/verification/2026-11-29-my-jewel-shades/. Showcase uniquement ; C
 ## 29/11/2026 — Villa Stark : football au cinéma et feu extérieur
 
 Programme football Runway 5857db34-4fa2-4f0c-b744-add379e9611d, muet, converti en H.264 640×360. Boucle de 9,4 s : corps de 0,6 à 9,4 s, puis fondu de 0,6 s entre la fin et le début ; lecture toujours vers l’avant. Écran extérieur Cinema affecté au football ; Living conserve journal-tv. Même affectation sur la source Swisscom en vue intérieure, accueil Apple TV conservé. Cheminée extérieure : reprise locale du feu filmé existant, masque limité au foyer (522,424,64,20), pause hors vue, onglet masqué, scène OFF ou réduction des animations. Aucun crédit Runway supplémentaire pour le montage et le feu.
+
+
+## 29/11/2026 — Villa Stark 2.3.48 : brume, brise du salon et programmes TV
+
+La brume extérieure varie lentement en transmission sur un cycle de 80 secondes, dans un masque du relief qui exclut le toit. Le feuillage du salon reprend un flux irrégulier extrait du média existant, stabilisé spatialement et temporellement ; les troncs, pierres et montants sont verrouillés.
+
+Les écrans partagent leurs lecteurs entre vue globale et zoom : Swisscom TV diffuse le journal au salon, Apple TV le football au cinéma, en boucle par défaut. Le GUI indique la source, conserve la pause et l’arrêt explicites ; Menu retrouve la simulation tvOS. Recette locale : continuité au zoom, pause, arrêt, sources, réinitialisation, quatre supports et trois thèmes. Mesures et captures : `docs/verification/2026-11-29-brume-salon`. Build et lint validés.

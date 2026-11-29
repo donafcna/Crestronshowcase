@@ -1,0 +1,9 @@
+{
+  "source": "existing landscape-living-loop-v1.mp4",
+  "method": "smoothed observed optical flow on sharp original photo",
+  "gain": 5,
+  "sourceP90At720": 0.5176423192024231,
+  "maxDisplacementPx720": 4.2,
+  "frames": 383,
+  "bytes": 1467591
+}
