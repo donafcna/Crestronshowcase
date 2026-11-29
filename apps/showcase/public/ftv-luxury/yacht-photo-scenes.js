@@ -3667,16 +3667,16 @@ window.FTV_YACHT_PHOTO_SCENES = {
     "pool": true
   },
   "all": {
-    "horizon": 50,
+    "horizon": 62.7,
     "water": [
       [
         [
           0,
-          50
+          62.7
         ],
         [
           100,
-          50
+          62.7
         ],
         [
           100,

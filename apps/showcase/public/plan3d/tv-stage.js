@@ -2,10 +2,17 @@ import { buildRaceBroadcast } from './tv-race.js?v=2026-11-23-race-2';
 import * as T from './vendor/three.module.min.js';
 import { buildSportsVenue } from './tv-venues.js?v=2026-09-17-stadiums-1';
 
-// One small render target, shared by the visible television. No video downloads,
-// extra WebGL context, shadows or post-processing; 10–15 updates/second.
+// Shared silent video textures, loaded on demand; procedural fallback uses one small target.
 export function createTVStage(renderer,{realisticRace=true,detailedRaceMaterials=true}={}) {
   const target=new T.WebGLRenderTarget(640,360,{depthBuffer:true,stencilBuffer:false});
+  const clips=new Map();let activeClip=null;
+  function prepareClip(kind){
+    if(clips.has(kind))return clips.get(kind);
+    const video=document.createElement('video');video.muted=true;video.loop=true;video.playsInline=true;video.preload='auto';
+    video.src=new URL(({0:'./media/adventure-runway.mp4',1:'./media/f1-runway.mp4',3:'./media/tennis-two-angles.mp4'})[kind],import.meta.url).href;
+    const texture=new T.VideoTexture(video);texture.colorSpace=T.SRGBColorSpace;
+    const clip={video,texture,failed:false};video.addEventListener('error',()=>{clip.failed=true;});clips.set(kind,clip);return clip;
+  }
   target.samples=2;
   target.texture.name='Live 3D television';
   const boxGeo=new T.BoxGeometry(1,1,1),ballGeo=new T.SphereGeometry(1,12,8),coneGeo=new T.ConeGeometry(1,1,8);
@@ -57,8 +64,14 @@ export function createTVStage(renderer,{realisticRace=true,detailedRaceMaterials
     const item={scene,camera,objects,venue};scenes.set(kind,item);return item;
   }
   return {
-    texture:target.texture,
-    render(source,time,channel=0){
+    get texture(){return activeClip?.video.readyState>=2&&!activeClip.failed?activeClip.texture:target.texture;},
+    pause(){clips.forEach(c=>c.video.pause());},
+    render(source,time,channel=0,paused=false){
+      const programme=(source-1+channel)%4;
+      activeClip=programme!==2?prepareClip(programme):null;
+      clips.forEach(c=>{if(c!==activeClip||paused)c.video.pause();});
+      if(activeClip&&!paused&&activeClip.video.paused&&!activeClip.failed)activeClip.video.play().catch(()=>{});
+      if(activeClip?.video.readyState>=2&&!activeClip.failed){currentKind=['film','race','football','tennis'][programme];return currentKind;}
       const kind=(source-1+channel)%4,{scene,camera,objects,venue}=scenes.get(kind)||create(kind);currentKind=['film','race','football','tennis'][kind];
       if(kind===0){const x=(time*2.4)%70-35;objects.forEach((o,i)=>o.position.x=x-i*4.7);camera.position.x=12+Math.sin(time*.12)*5;camera.lookAt(x*.18,3,0);}
       else if(kind===1&&realisticRace)venue.update(time);
@@ -69,7 +82,7 @@ export function createTVStage(renderer,{realisticRace=true,detailedRaceMaterials
       renderer.setRenderTarget(target);renderer.clear();renderer.render(scene,camera);lastRender={drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles};renderer.setRenderTarget(previous);renderer.setClearColor(clearColor,alpha);draws++;
       return currentKind;
     },
-    metrics(){return {mode:'3d',version:'race-broadcast-1',...lastRender,width:640,height:360,programmes:scenes.size,draws,currentKind,venues:Object.fromEntries([...scenes].filter(([,v])=>v.venue).map(([k,v])=>[['film','race','football','tennis'][k],v.venue.metrics]))};},
-    dispose(){const geometries=new Set([boxGeo,ballGeo,coneGeo]);scenes.forEach(({scene,venue})=>{scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);});venue?.dispose();});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());target.dispose();}
+    metrics(){return {playback:activeClip?{time:activeClip.video.currentTime,duration:activeClip.video.duration,paused:activeClip.video.paused,ready:activeClip.video.readyState,failed:activeClip.failed,error:activeClip.video.error?.message,url:activeClip.video.currentSrc}:null,mode:activeClip?.video.readyState>=2&&!activeClip.failed?'video':'3d',version:'runway-films-1',...lastRender,width:activeClip?.video.videoWidth||640,height:activeClip?.video.videoHeight||360,programmes:scenes.size,draws,currentKind,venues:Object.fromEntries([...scenes].filter(([,v])=>v.venue).map(([k,v])=>[['film','race','football','tennis'][k],v.venue.metrics]))};},
+    dispose(){clips.forEach(c=>{c.video.pause();c.video.removeAttribute('src');c.video.load();c.texture.dispose();});const geometries=new Set([boxGeo,ballGeo,coneGeo]);scenes.forEach(({scene,venue})=>{scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);});venue?.dispose();});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());target.dispose();}
   };
 }
