@@ -35,7 +35,7 @@ export default {
       {
         "title": "Ambiances",
         "image": "/sheets/yacht-monaco/03-ambience.png",
-        "text": "Boutique : température de blanc, parfum simulé et horaires locaux. Yacht : teintes et transitions lentes.",
+        "text": "Teintes des bandeaux et bassins, effets de soirée et vitesse de transition douce, sans flash.",
         "buttons": []
       },
       {
@@ -60,6 +60,24 @@ export default {
         "title": "Dalle TSW : espaces et commandes",
         "text": "Les cartes HTML/CSS affichent les espaces et leurs niveaux moyens. Scènes, musique et ambiances restent pilotables. La visite photographique accompagne le smartphone et reste disponible dans la vue intégrée optionnelle.",
         "image": "/sheets/yacht-monaco/07-panel.png",
+        "buttons": []
+      },
+      {
+        "title": "Mer et reflets animés",
+        "text": "Dans les neuf vues extérieures, la mer, les bassins et les reflets photographiques ondulent doucement. Coque, mobilier, garde-corps et horizon restent fixes. Le réglage de mouvements réduits arrête cette animation.",
+        "image": "/sheets/yacht-monaco/10-photo-motion-preview.jpg",
+        "buttons": []
+      },
+      {
+        "title": "Télévision dans la photographie",
+        "text": "Les quatre espaces avec un écran visible disposent de commandes IPTV et Apple TV, journal ou sport, lecture/pause, volume, muet et télécommande. Les programmes ne sont décodés que pour la TV visible. Démonstration silencieuse.",
+        "image": "/sheets/yacht-monaco/11-photo-motion-preview.jpg",
+        "buttons": []
+      },
+      {
+        "title": "Stores par espace",
+        "text": "Les stores descendent progressivement dans les vitrages des 24 espaces équipés. Ouverture, mi-hauteur et fermeture sont mémorisées par pièce. Cliquez sur le vitrage pour ouvrir ses commandes.",
+        "image": "/sheets/yacht-monaco/12-photo-motion-preview.jpg",
         "buttons": []
       }
     ]
@@ -99,7 +117,7 @@ export default {
       {
         "title": "Ambience",
         "image": "/sheets/yacht-monaco/03-ambience.png",
-        "text": "Boutique: white temperature, simulated fragrance and local schedules. Yacht: colour choices and slow transitions.",
+        "text": "Strip and pool colours, evening effects and gentle transition speed, without flashing.",
         "buttons": []
       },
       {
@@ -124,6 +142,24 @@ export default {
         "title": "TSW panel: spaces and controls",
         "text": "HTML/CSS cards show spaces and their average lighting levels. Scenes, music and ambience remain available. The photographic tour accompanies the smartphone and remains available in the optional embedded view.",
         "image": "/sheets/yacht-monaco/07-panel.png",
+        "buttons": []
+      },
+      {
+        "title": "Animated sea and reflections",
+        "text": "In the nine exterior views, the sea, pools and photographic reflections ripple gently. The hull, furniture, railings and horizon remain fixed. Reduced motion stops this animation.",
+        "image": "/sheets/yacht-monaco/10-photo-motion-preview.jpg",
+        "buttons": []
+      },
+      {
+        "title": "TV within the photograph",
+        "text": "The four spaces with a visible screen offer IPTV and Apple TV controls, news or sport, play/pause, volume, mute and a remote. Only the visible TV programme is decoded. Silent demonstration.",
+        "image": "/sheets/yacht-monaco/11-photo-motion-preview.jpg",
+        "buttons": []
+      },
+      {
+        "title": "Shades by space",
+        "text": "Shades lower smoothly within the glazing of 24 equipped spaces. Open, half and closed positions are stored per room. Click the glazing to open its controls.",
+        "image": "/sheets/yacht-monaco/12-photo-motion-preview.jpg",
         "buttons": []
       }
     ]
@@ -163,7 +199,7 @@ export default {
       {
         "title": "Ambiente",
         "image": "/sheets/yacht-monaco/03-ambience.png",
-        "text": "Boutique: Weißtemperatur, simulierte Duftsteuerung und lokale Zeitpläne. Yacht: Farben und langsame Übergänge.",
+        "text": "Farben für Lichtbänder und Becken, Abendeffekte und sanfte Übergangsgeschwindigkeit, ohne Blinken.",
         "buttons": []
       },
       {
@@ -188,6 +224,24 @@ export default {
         "title": "TSW-Panel: Räume und Steuerung",
         "text": "HTML/CSS-Karten zeigen Räume und ihre mittleren Lichtwerte. Szenen, Musik und Ambiente bleiben bedienbar. Die fotografische Tour begleitet das Smartphone und ist in der optionalen eingebetteten Ansicht verfügbar.",
         "image": "/sheets/yacht-monaco/07-panel.png",
+        "buttons": []
+      },
+      {
+        "title": "Animiertes Meer und Reflexionen",
+        "text": "In den neun Außenansichten bewegen sich Meer, Becken und fotografische Reflexionen sanft. Rumpf, Möbel, Geländer und Horizont bleiben unverändert. Reduzierte Bewegung stoppt diese Animation.",
+        "image": "/sheets/yacht-monaco/10-photo-motion-preview.jpg",
+        "buttons": []
+      },
+      {
+        "title": "TV im Foto",
+        "text": "Die vier Bereiche mit sichtbarem Bildschirm bieten IPTV und Apple TV, Nachrichten oder Sport, Wiedergabe/Pause, Lautstärke, Stumm und Fernbedienung. Nur das sichtbare TV-Programm wird dekodiert. Lautlose Demonstration.",
+        "image": "/sheets/yacht-monaco/11-photo-motion-preview.jpg",
+        "buttons": []
+      },
+      {
+        "title": "Beschattung pro Raum",
+        "text": "Die Beschattung fährt in den Verglasungen der 24 ausgestatteten Bereiche weich herunter. Offen, halb und geschlossen werden pro Raum gespeichert. Ein Klick auf das Glas öffnet die Steuerung.",
+        "image": "/sheets/yacht-monaco/12-photo-motion-preview.jpg",
         "buttons": []
       }
     ]

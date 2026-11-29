@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import './background.css';
 import { LUXURY_MODELS } from './modelProjects';
 const channel = 'ftv-luxury/v1';
-const commands = new Set(['hello', 'select', 'level', 'overview', 'scene', 'lighting', 'color', 'capture', 'visibility', 'resize', 'exterior', 'zoom', 'blinds', 'all-lights']);
+const commands = new Set(['hello', 'select', 'level', 'overview', 'scene', 'lighting', 'color', 'capture', 'visibility', 'resize', 'exterior', 'zoom', 'blinds', 'all-lights', 'audio', 'video']);
 const controls = 'iframe,button,a,input,select,textarea,.workspace-device-sidebar,.phone-device-frame,.projects-strip';
 const ENTRY_VERSION = '2026-09-27-boutique-tour-5';
 
@@ -33,6 +33,15 @@ export function LuxuryBackground({ projectId, stageRef, tourSessionRef }) {
       const phone = stage.querySelector('.phone-device-frame')?.getBoundingClientRect();
       const side = stage.querySelector('.workspace-device-sidebar')?.getBoundingClientRect();
       if (!phone || !canvas.width || !canvas.height || !phone.width || !phone.height) return null;
+      // Asteria now uses the photograph as the complete stage. The hardware
+      // chassis and the device rail float above it, as they do over the Villa
+      // FTV camera tour; keeping a narrow slot beside the phone made the
+      // images look like a secondary card.
+      if (yacht) {
+        const viewport = { x: 0, y: 0, w: canvas.width, h: canvas.height };
+        const signature = [canvas.width, canvas.height, ...Object.values(viewport)].map(n => n.toFixed(1)).join(':');
+        return { viewport, signature };
+      }
       const x = phone.right - canvas.left + 4;
       const y = Math.max(90, phone.top - canvas.top + 12);
       const w = (side ? side.left - canvas.left - 4 : canvas.width - 24) - x;
@@ -91,7 +100,7 @@ export function LuxuryBackground({ projectId, stageRef, tourSessionRef }) {
             setReadyFor(instance);
           } else { pending = null; candidate = ''; layout(); }
         }
-        if (['model-ready', 'selection', 'model-error', 'user-activity', 'exterior-state'].includes(data.type)) relay(data);
+        if (['model-ready', 'selection', 'model-error', 'user-activity', 'exterior-state', 'control-focus'].includes(data.type)) relay(data);
       } else if (event.source === gui()?.contentWindow) {
         if (data.type === 'gui-ready') { guiReady = true; layout(); }
         if (data.type === 'background-command') {
@@ -147,7 +156,7 @@ export function LuxuryBackground({ projectId, stageRef, tourSessionRef }) {
     <div className={`plan3d-bg-container luxury-background${yacht ? ' yacht-background' : ''}`} data-ready={ready}>
       <iframe key={instance} ref={frameRef} className="luxury-background-frame"
         style={gated ? { opacity: ready ? 1 : 0 } : undefined}
-        src={yacht ? `/ftv-luxury/yacht-photo.html?background=1&entry=2026-11-29-photo-only-1&attempt=${attempt}` : `/ftv-luxury/models/${LUXURY_MODELS[projectId]}.html?background=1&entry=${ENTRY_VERSION}&attempt=${attempt}`}
+        src={yacht ? `/ftv-luxury/yacht-photo.html?background=1&entry=2026-11-29-photo-fullframe-2&attempt=${attempt}` : `/ftv-luxury/models/${LUXURY_MODELS[projectId]}.html?background=1&entry=${ENTRY_VERSION}&attempt=${attempt}`}
         title={yacht ? 'Asteria — vues photographiques' : 'Boutique Auralis — modèle 3D en arrière-plan'}
         tabIndex={-1} aria-hidden="true" />
       {!ready && <span className="luxury-background-loading" role="status" style={{ pointerEvents: 'auto' }}>

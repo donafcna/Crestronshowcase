@@ -100,6 +100,7 @@
   },true);
   window.addEventListener('ftv:control',e=>{
     if(e.detail?.project!==gui.config.project)return;
+    if(gui.panel2D&&e.detail.name==='allLights'){for(const circuit of core.circuits)simulation.setLevel(circuit.id,e.detail.value?100:0);current=simulation.state();refresh();}
     if(e.detail.name==='scene'&&userPreset===e.detail.value)command({action:'preset',key:e.detail.value});
     if((gui.state.tab!=='light'||e.detail.name==='selectRoom')&&opened)show(false);
   });
