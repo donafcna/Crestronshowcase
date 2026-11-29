@@ -1,0 +1,890 @@
+{
+  "views": [
+    {
+      "id": "all",
+      "image": "yacht-photo/all.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 1,
+      "passed": true
+    },
+    {
+      "id": "0",
+      "image": "yacht-photo/0.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 2,
+      "passed": true
+    },
+    {
+      "id": "1",
+      "image": "yacht-photo/1.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "2",
+      "image": "yacht-photo/2.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "3",
+      "image": "yacht-photo/3.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "4",
+      "image": "yacht-photo/4.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "5",
+      "image": "yacht-photo/5.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "6",
+      "image": "yacht-photo/6.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "7",
+      "image": "yacht-photo/7.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "8",
+      "image": "yacht-photo/8.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "9",
+      "image": "yacht-photo/9.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "10",
+      "image": "yacht-photo/10.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "11",
+      "image": "yacht-photo/11.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "12",
+      "image": "yacht-photo/12.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "13",
+      "image": "yacht-photo/13.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "14",
+      "image": "yacht-photo/14.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "15",
+      "image": "yacht-photo/15.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "16",
+      "image": "yacht-photo/16.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "17",
+      "image": "yacht-photo/17.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "18",
+      "image": "yacht-photo/18.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "19",
+      "image": "yacht-photo/19.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "20",
+      "image": "yacht-photo/20.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "21",
+      "image": "yacht-photo/21.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "22",
+      "image": "yacht-photo/22.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "23",
+      "image": "yacht-photo/23.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "24",
+      "image": "yacht-photo/24.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "25",
+      "image": "yacht-photo/25.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "26",
+      "image": "yacht-photo/26.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "27",
+      "image": "yacht-photo/27.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "28",
+      "image": "yacht-photo/28.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "29",
+      "image": "yacht-photo/29.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "30",
+      "image": "yacht-photo/30.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "31",
+      "image": "yacht-photo/31.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "32",
+      "image": "yacht-photo/32.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "33",
+      "image": "yacht-photo/33.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "34",
+      "image": "yacht-photo/34.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "35",
+      "image": "yacht-photo/35.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    },
+    {
+      "id": "36",
+      "image": "yacht-photo/36.webp",
+      "models": 0,
+      "renderer": "canvas2d",
+      "cache": 3,
+      "passed": true
+    }
+  ],
+  "lighting": [
+    {
+      "id": "11",
+      "key": "cove",
+      "off": [
+        124.4873930661864,
+        96.48795587573166,
+        73.14132147681225
+      ],
+      "on": [
+        125.53590724898694,
+        96.91991220171094,
+        73.21403647005853
+      ],
+      "difference": 1.5531855020261105,
+      "passed": true
+    },
+    {
+      "id": "11",
+      "key": "spot",
+      "off": [
+        124.47855695632597,
+        96.53759567762269,
+        73.11768347591175
+      ],
+      "on": [
+        126.60079918955425,
+        97.28607609185052,
+        73.29766996848267
+      ],
+      "difference": 3.050709140027024,
+      "passed": true
+    },
+    {
+      "id": "11",
+      "key": "accent",
+      "off": [
+        126.40893741557856,
+        97.20857721746961,
+        73.27391940567313
+      ],
+      "on": [
+        126.96201035569564,
+        97.42306393516434,
+        73.32642953624493
+      ],
+      "difference": 0.8200697883836057,
+      "passed": true
+    },
+    {
+      "id": "11",
+      "key": "night",
+      "off": [
+        126.92869203061684,
+        97.41377757766772,
+        73.32372805042773
+      ],
+      "on": [
+        127.26114362899595,
+        97.5200360198109,
+        73.35547050877983
+      ],
+      "difference": 0.4704524988743941,
+      "passed": true
+    },
+    {
+      "id": "30",
+      "key": "cove",
+      "off": [
+        140.87106033318324,
+        114.13563710040522,
+        90.68809095002251
+      ],
+      "on": [
+        148.32733003151733,
+        119.24043223773076,
+        93.53776452048626
+      ],
+      "difference": 15.410738406123386,
+      "passed": true
+    },
+    {
+      "id": "30",
+      "key": "spot",
+      "off": [
+        143.7851193156236,
+        116.08852994146781,
+        91.72112787032869
+      ],
+      "on": [
+        152.67717244484467,
+        122.36965330932013,
+        95.27251238180999
+      ],
+      "difference": 18.724561008554687,
+      "passed": true
+    },
+    {
+      "id": "30",
+      "key": "accent",
+      "off": [
+        150.38006528590725,
+        120.81539846915804,
+        94.34759117514633
+      ],
+      "on": [
+        156.7405447996398,
+        125.34612787032869,
+        96.86571364250338
+      ],
+      "difference": 13.409331382260234,
+      "passed": true
+    },
+    {
+      "id": "30",
+      "key": "night",
+      "off": [
+        156.18296938316072,
+        124.96988968932914,
+        96.65252138676271
+      ],
+      "on": [
+        161.7990769923458,
+        128.78641377757768,
+        98.76491445294913
+      ],
+      "difference": 11.54502476362002,
+      "passed": true
+    },
+    {
+      "id": "36",
+      "key": "cove",
+      "off": [
+        179.4585772174696,
+        163.3295249887438,
+        144.26767221972085
+      ],
+      "on": [
+        185.45593201260692,
+        168.49898694281856,
+        148.92756641152633
+      ],
+      "difference": 15.826710941017552,
+      "passed": true
+    },
+    {
+      "id": "36",
+      "key": "spot",
+      "off": [
+        181.5130571814498,
+        164.92762269248087,
+        146.24245835209365
+      ],
+      "on": [
+        189.10862224223322,
+        171.8466343989194,
+        151.32958126969834
+      ],
+      "difference": 19.601699684826656,
+      "passed": true
+    },
+    {
+      "id": "36",
+      "key": "accent",
+      "off": [
+        187.04947095902747,
+        169.97247861323729,
+        149.9639239081495
+      ],
+      "on": [
+        192.69715218370104,
+        175.2470733903647,
+        153.7197771274201
+      ],
+      "difference": 14.678129221071572,
+      "passed": true
+    },
+    {
+      "id": "36",
+      "key": "night",
+      "off": [
+        192.07648581719945,
+        174.83869878433137,
+        153.50624718595228
+      ],
+      "on": [
+        197.38833858622243,
+        178.77650832958128,
+        155.6290522287258
+      ],
+      "difference": 11.372467357046418,
+      "passed": true
+    },
+    {
+      "id": "36",
+      "key": "pool",
+      "off": [
+        197.34939216569114,
+        178.55256641152633,
+        155.3339711841513
+      ],
+      "on": [
+        197.467300765421,
+        179.2700360198109,
+        156.26744709590275
+      ],
+      "difference": 1.7688541197658765,
+      "passed": true
+    }
+  ],
+  "checks": {
+    "all38": true,
+    "uniqueImages": true,
+    "guiLighting": true,
+    "zoom": true,
+    "zoomOut": true,
+    "interruption": true,
+    "exteriorGui": true,
+    "exterior40": true,
+    "guiColor": true,
+    "idle": true,
+    "no3DResources": true,
+    "noWebGL": true,
+    "noMedia": true
+  },
+  "resources": [
+    "http://127.0.0.1:4340/ftv-luxury/catalog.js",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo-lighting.js",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo.js",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/manifest.json",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/all.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/all-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/all-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/all-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/all-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/all-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/all.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/0.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/0-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/0-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/0-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/0-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/0-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/0.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/1-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/1.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/1-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/1-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/1-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/1-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/1.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/2.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/2-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/2-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/2-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/2-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/2-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/2.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/3.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/3-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/3-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/3-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/3-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/3-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/3.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/4.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/4-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/4-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/4-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/4-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/4-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/4.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/5.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/5-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/5-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/5-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/5-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/5-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/5.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/6.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/6-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/6-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/6-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/6-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/6-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/6.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/7.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/7-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/7-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/7-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/7-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/7-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/7.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/8.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/8-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/8-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/8-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/8-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/8-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/8.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/9.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/9-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/9-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/9-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/9-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/9-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/9.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/10.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/10-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/10-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/10-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/10-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/10-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/10.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/11.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/11-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/11-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/11-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/11-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/11-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/11.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/12.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/12-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/12-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/12-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/12-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/12-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/12.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/13.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/13-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/13-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/13-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/13-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/13-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/13.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/14.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/14-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/14-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/14-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/14-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/14-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/14.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/15.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/15-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/15-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/15-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/15-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/15-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/15.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/16.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/16-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/16-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/16-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/16-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/16-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/16.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/17.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/17-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/17-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/17-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/17-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/17-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/17.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/18.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/18-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/18-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/18-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/18-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/18-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/18.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/19.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/19-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/19-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/19-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/19-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/19-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/19.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/20.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/20-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/20-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/20-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/20-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/20-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/20.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/21.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/21-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/21-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/21-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/21-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/21-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/21.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/22.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/22-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/22-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/22-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/22-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/22-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/22.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/23.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/23-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/23-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/23-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/23-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/23-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/23.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/24.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/24-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/24-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/24-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/24-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/24-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/24.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/25.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/25-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/25-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/25-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/25-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/25-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/25.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/26.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/26-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/26-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/26-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/26-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/26-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/26.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/27.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/27-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/27-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/27-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/27-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/27-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/27.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/28.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/28-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/28-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/28-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/28-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/28-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/28.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/29.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/29-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/29-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/29-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/29-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/29-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/29.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/30.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/30-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/30-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/30-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/30-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/30-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/30.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/31.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/31-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/31-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/31-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/31-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/31-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/31.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/32.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/32-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/32-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/32-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/32-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/32-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/32.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/33.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/33-cove.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/33-spot.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/33-accent.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/33-night.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/33-pool.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/33.webp",
+    "http://127.0.0.1:4340/ftv-luxury/yacht-photo/34-cove.webp"
+  ],
+  "metrics": {
+    "version": "2026-11-29-photo-only-1",
+    "mode": "photo",
+    "requested": "11",
+    "room": "11",
+    "loaded": true,
+    "error": null,
+    "frames": 2327,
+    "composites": 607,
+    "loads": 46,
+    "evictions": 45,
+    "zoom": 1,
+    "targetZoom": 1,
+    "ambient": 1,
+    "targetAmbient": 1,
+    "tint": "#ffd7a2",
+    "rect": {
+      "x": 362.9659843444824,
+      "y": 161.41171275228263,
+      "w": 689.0340156555176,
+      "h": 459.17657449543475
+    },
+    "settled": true,
+    "fade": 1,
+    "levels": [
+      1,
+      1,
+      1,
+      1,
+      0.5
+    ],
+    "wanted": [
+      1,
+      1,
+      1,
+      1,
+      0.5
+    ],
+    "image": "yacht-photo/11.webp",
+    "viewport": {
+      "x": 362.9659843444824,
+      "y": 90,
+      "w": 689.0340156555176,
+      "h": 602
+    },
+    "exterior": {
+      "automatic": false,
+      "seconds": 40.68970000000019,
+      "stage": "night",
+      "day": 0,
+      "night": 1,
+      "levels": {
+        "name_port": 0,
+        "name_starboard": 0,
+        "name_stern": 0,
+        "underwater_port": 0,
+        "underwater_starboard": 0,
+        "underwater_stern": 0,
+        "underwater_bow": 0,
+        "led_swim": 0,
+        "led_main": 0,
+        "led_owner": 0,
+        "led_bridge": 0,
+        "led_sundeck": 0,
+        "led_roof": 0,
+        "walk_main_port": 0,
+        "walk_main_starboard": 0,
+        "walk_owner_port": 0,
+        "walk_owner_starboard": 0,
+        "walk_bridge_port": 0,
+        "walk_bridge_starboard": 0,
+        "walk_sundeck_port": 0,
+        "walk_sundeck_starboard": 0,
+        "stairs_stern_port": 0,
+        "stairs_stern_starboard": 0,
+        "stairs_upper_port": 0,
+        "stairs_upper_starboard": 0,
+        "jacuzzi_water": 0,
+        "jacuzzi_rim": 0,
+        "pool_sundeck": 0,
+        "mast_uplight": 0,
+        "mast_crown": 0,
+        "foredeck_spots": 0,
+        "foredeck_perimeter": 0,
+        "upper_rail": 0,
+        "lounge_main": 0,
+        "lounge_owner": 0,
+        "lounge_bridge": 0,
+        "bar_sundeck": 0,
+        "party_beams": 0,
+        "party_wash": 0,
+        "party_pinspots": 0
+      }
+    },
+    "cache": [
+      "all",
+      "30",
+      "11"
+    ],
+    "renderer": "canvas2d",
+    "models": 0,
+    "webgl": false,
+    "views": 38
+  },
+  "status": "passed"
+}

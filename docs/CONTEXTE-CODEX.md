@@ -655,3 +655,8 @@ Relevé des bords intérieurs de la photo Dining en pixels 1672 × 941. Les troi
 ## 2.3.52 — 29 novembre 2026 — M/Y Jewel : arrondis du bureau capitaine
 
 Les occultations du bureau sont contenues dans un contour de vitrage à courbes cubiques, relevé sur les joints de la photo. Les angles haut gauche et bas gauche laissent désormais visibles les arrondis du cadre ; la barre basse suit le même clip. Le contour fixe utilisé pour le carré est réutilisé comme composant commun sans changer ses coordonnées. Les déplacements, les réglages électriques et la variation de lumière naturelle sont conservés. Preuves : apps/showcase/docs/verification/2026-11-29-my-jewel-office-fit/. Aucun changement matériel.
+
+
+## 2.3.54 — 29 novembre 2026 — M/Y Asteria : 38 vues photographiques
+
+Publication autorisée par Donatien après validation de l’aperçu. Le yacht entier et les 37 espaces utilisent exclusivement des images photoréalistes, avec fondus et zoom par recadrage. Canvas 2D à la demande, cache limité à trois vues, bitmaps évincés fermés et chargements obsolètes annulés. GUI, scènes, couleurs et 40 circuits extérieurs conservés ; éclairage de démonstration par couches 2D. Aucun modèle 3D ou WebGL chargé pour Asteria. Les autres projets sont préservés. Prépublication : 13 contrôles fonctionnels, 342 cadrages et trois mesures locales à 59,888 i/s ; résultats historiques de la recette approuvée, vérifications de publication consignées séparément dans docs/verification/2026-11-29-yacht-photo-only/RELEASE.md. Showcase uniquement ; aucun CH5Z, CPZ slot 1, LPZ slot 2 ou matériel modifié.

@@ -1,0 +1,33 @@
+{
+  "runs": [
+    {
+      "fps": 59.88832177725345,
+      "p95": 16.89999999999418,
+      "max": 17.300000000017462,
+      "over50": 0,
+      "zoomed": true,
+      "back": true,
+      "photoOnly": true
+    },
+    {
+      "fps": 59.88742364103535,
+      "p95": 16.89999999999418,
+      "max": 17.5,
+      "over50": 0,
+      "zoomed": true,
+      "back": true,
+      "photoOnly": true
+    },
+    {
+      "fps": 59.88921994041071,
+      "p95": 17.099999999976717,
+      "max": 17.79999999998836,
+      "over50": 0,
+      "zoomed": true,
+      "back": true,
+      "photoOnly": true
+    }
+  ],
+  "fps": 59.88832178623318,
+  "status": "passed"
+}

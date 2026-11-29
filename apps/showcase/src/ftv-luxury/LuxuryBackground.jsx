@@ -147,11 +147,11 @@ export function LuxuryBackground({ projectId, stageRef, tourSessionRef }) {
     <div className={`plan3d-bg-container luxury-background${yacht ? ' yacht-background' : ''}`} data-ready={ready}>
       <iframe key={instance} ref={frameRef} className="luxury-background-frame"
         style={gated ? { opacity: ready ? 1 : 0 } : undefined}
-        src={`/ftv-luxury/models/${LUXURY_MODELS[projectId]}.html?background=1&entry=${ENTRY_VERSION}&attempt=${attempt}`}
-        title={yacht ? 'Asteria — modèle 3D en arrière-plan' : 'Boutique Auralis — modèle 3D en arrière-plan'}
+        src={yacht ? `/ftv-luxury/yacht-photo.html?background=1&entry=2026-11-29-photo-only-1&attempt=${attempt}` : `/ftv-luxury/models/${LUXURY_MODELS[projectId]}.html?background=1&entry=${ENTRY_VERSION}&attempt=${attempt}`}
+        title={yacht ? 'Asteria — vues photographiques' : 'Boutique Auralis — modèle 3D en arrière-plan'}
         tabIndex={-1} aria-hidden="true" />
       {!ready && <span className="luxury-background-loading" role="status" style={{ pointerEvents: 'auto' }}>
-        {failure?.instance === instance ? <>{failure.text} <button type="button" onClick={() => setAttempt(n => n + 1)}>Réessayer</button></> : 'Chargement de la 3D…'}
+        {failure?.instance === instance ? <>{failure.text} <button type="button" onClick={() => setAttempt(n => n + 1)}>Réessayer</button></> : yacht ? 'Chargement des images…' : 'Chargement de la 3D…'}
       </span>}
     </div>
   );

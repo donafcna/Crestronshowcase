@@ -921,3 +921,8 @@ Les occultations du bureau sont contenues dans un contour de vitrage à courbes 
 ## 29/11/2026 — Villa Stark 2.3.53 : brise visible dans la suite
 
 Amplitude de la suite parentale multipliée par quatre : le mouvement doit rester observable à l’échelle de la page, sans accélérer la brise. Ancrages, masque alpha et éléments rigides conservés. Nouveau média Master v6. Preuves : `docs/verification/2026-11-29-suite-brise-visible`.
+
+
+## 2.3.54 — 29 novembre 2026 — M/Y Asteria : 38 vues photographiques
+
+Publication autorisée par Donatien après validation de l’aperçu. Le yacht entier et les 37 espaces utilisent exclusivement des images photoréalistes, avec fondus et zoom par recadrage. Canvas 2D à la demande, cache limité à trois vues, bitmaps évincés fermés et chargements obsolètes annulés. GUI, scènes, couleurs et 40 circuits extérieurs conservés ; éclairage de démonstration par couches 2D. Aucun modèle 3D ou WebGL chargé pour Asteria. Les autres projets sont préservés. Prépublication : 13 contrôles fonctionnels, 342 cadrages et trois mesures locales à 59,888 i/s ; résultats historiques de la recette approuvée, vérifications de publication consignées séparément dans docs/verification/2026-11-29-yacht-photo-only/RELEASE.md. Showcase uniquement ; aucun CH5Z, CPZ slot 1, LPZ slot 2 ou matériel modifié.

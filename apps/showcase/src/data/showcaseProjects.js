@@ -19,12 +19,12 @@ const concepts = [
       "ios_phone"
     ],
     "isInteractive": true,
-    "thumbnailUrl": "/sheets/yacht-monaco/04-3d.png",
+    "thumbnailUrl": "/ftv-luxury/yacht-photo/all.webp",
     "year": "2026",
     "text": {
       "fr": {
-        "description": "Superyacht fictif M/Y Asteria : cinq ponts et 37 espaces en 3D.",
-        "details": "Concept de superyacht avec silhouette extérieure affinée, salons, cabines et espaces de vie répartis sur cinq ponts. Les commandes d’éclairage par espace et les scènes globales modifient la 3D. Versions dalle, iPad, XPanel et iPhone ; simulation sans connexion à un yacht réel.",
+        "description": "Superyacht fictif M/Y Asteria : 38 vues photoréalistes sur cinq ponts.",
+        "details": "Le yacht entier, ses salons, cabines et espaces de vie sont présentés en images photoréalistes. Les commandes d’éclairage par espace, les scènes globales et les 40 circuits extérieurs modifient les couches lumineuses des images. Fondus et zooms photographiques ; versions dalle, iPad, XPanel et iPhone. Simulation sans connexion à un yacht réel.",
         "features": [
           "Extérieur et 37 espaces sur cinq ponts",
           "Corniches, spots, appliques, balisage et bassins",
@@ -34,8 +34,8 @@ const concepts = [
         ]
       },
       "en": {
-        "description": "Fictional superyacht M/Y Asteria: five decks and 37 spaces in 3D.",
-        "details": "Superyacht concept with a refined exterior silhouette, lounges, cabins and living spaces across five decks. Per-space lighting controls and global scenes update the 3D model. Wall panel, iPad, XPanel and iPhone layouts; simulation without a connection to a real yacht.",
+        "description": "Fictional superyacht M/Y Asteria: 38 photorealistic views across five decks.",
+        "details": "The whole yacht, lounges, cabins and living spaces are shown through photorealistic images. Per-space lighting, global scenes and 40 exterior circuits control the images’ lighting layers. Photographic crossfades and zoom; wall panel, iPad, XPanel and iPhone layouts. Simulation without a connection to a real yacht.",
         "features": [
           "Exterior and 37 spaces across five decks",
           "Coves, spots, sconces, path lighting and pools",
@@ -45,8 +45,8 @@ const concepts = [
         ]
       },
       "de": {
-        "description": "Fiktive Superyacht M/Y Asteria: fünf Decks und 37 Bereiche in 3D.",
-        "details": "Superyachtkonzept mit schlanker Außenansicht, Salons, Kabinen und Aufenthaltsbereichen auf fünf Decks. Raumweise Lichtsteuerung und globale Szenen aktualisieren das 3D-Modell. Ansichten für Wandpanel, iPad, XPanel und iPhone; Simulation ohne Verbindung zu einer realen Yacht.",
+        "description": "Fiktive Superyacht M/Y Asteria: 38 fotorealistische Ansichten auf fünf Decks.",
+        "details": "Die gesamte Yacht, Salons, Kabinen und Aufenthaltsbereiche werden mit fotorealistischen Bildern dargestellt. Raumweise Lichtsteuerung, globale Szenen und 40 Außenlichtkreise steuern die Lichtebenen der Bilder. Fotografische Überblendungen und Zoom; Ansichten für Wandpanel, iPad, XPanel und iPhone. Simulation ohne Verbindung zu einer realen Yacht.",
         "features": [
           "Außenansicht und 37 Bereiche auf fünf Decks",
           "Vouten, Spots, Wandleuchten, Orientierungslicht und Becken",
