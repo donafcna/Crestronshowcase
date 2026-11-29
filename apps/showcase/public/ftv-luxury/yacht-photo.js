@@ -42,7 +42,7 @@
       const files=manifest.views[id]?.files;if(!files)throw Error('Photographie non préparée : '+id);
       const bitmaps=await Promise.all(files.map(async file=>{const response=await fetch(new URL(file,location.href),{signal:controller.signal});if(!response.ok)throw Error('Image indisponible : '+file);const bitmap=await createImageBitmap(await response.blob());if(entry.cancelled){bitmap.close();throw new DOMException('Vue remplacée','AbortError');}entry.bitmaps.push(bitmap);return bitmap;}));
       entry.bitmaps=bitmaps;composite.width=1280;composite.height=Math.round(1280*bitmaps[0].height/bitmaps[0].width);entry.context=composite.getContext('2d',{alpha:false});entry.shade=media.get(id).shade/100;
-      if(scenes[id]?.water){const response=await fetch(`yacht-photo/masks/${id==='all'?'all-panorama':id}.png`,{signal:controller.signal});if(!response.ok)throw Error('Masque de mer indisponible');const mask=await createImageBitmap(await response.blob());if(entry.cancelled){mask.close();throw new DOMException('Vue remplacée','AbortError');}entry.mask=mask;entry.water=motion.water(scenes[id],composite.width,composite.height,mask);}
+      if(scenes[id]?.water){const response=await fetch(`yacht-photo/masks/${id==='all'?'all-profile':id}.png`,{signal:controller.signal});if(!response.ok)throw Error('Masque de mer indisponible');const mask=await createImageBitmap(await response.blob());if(entry.cancelled){mask.close();throw new DOMException('Vue remplacée','AbortError');}entry.mask=mask;entry.water=motion.water(scenes[id],composite.width,composite.height,mask);}
       return entry;
     })().catch(error=>{release(entry);throw error;});return entry.promise;
   }
@@ -67,7 +67,7 @@
     const values=controller.state().levels,anchors=manifest.exterior;
     // Additional soft underwater pools follow the hull in the overview.
     const underwater=Math.max(values.underwater_port||0,values.underwater_starboard||0,values.underwater_bow||0,values.underwater_stern||0)/100;
-    if(underwater>.001){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=underwater*.7;for(const [x,y] of [[.16,.575],[.28,.61],[.40,.64],[.52,.67],[.64,.70],[.76,.72],[.86,.73]])g.drawImage(stamp('#15cfff'),w*(.245+.55*x-.0385),h*(.215+.65*y-.012),w*.077,h*.024);g.restore();}
+    if(underwater>.001){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=underwater*.7;for(const [x,y] of [[.16,.575],[.28,.61],[.40,.64],[.52,.67],[.64,.70],[.76,.72],[.86,.73]])g.drawImage(stamp('#15cfff'),w*(1-(.245+.55*x)-.0385),h*(.258+.66*(.215+.65*y)-.008),w*.077,h*.016);g.restore();}
     for(const circuit of core.circuits){const a=anchors[circuit.id],amount=values[circuit.id]/100;if(!a||amount<.001)continue;g.save();g.globalAlpha=amount;g.globalCompositeOperation='lighter';
       const [x,y,radius,stretch=2]=a,color=state.displayTint!=='#ffd7a2'&&['signature','hospitality','party'].includes(circuit.group)?state.displayTint:circuit.color;g.drawImage(stamp(color),w*(x-radius*stretch),h*(y-radius),w*radius*stretch*2,h*radius*2);g.restore();
     }
