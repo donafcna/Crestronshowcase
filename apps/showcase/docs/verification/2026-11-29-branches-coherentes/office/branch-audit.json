@@ -1,0 +1,35 @@
+{
+  "room": "Office",
+  "baselineControlStrainP90": 0.41562734243446015,
+  "branchControlStrainP90": 0.06118907034397125,
+  "calibratedRotationGain": 1.2054648247732853,
+  "previewMotionP90Px720": 4.395252323150634,
+  "previousMotionP90Px720": 4.4089783191680905,
+  "method": "blended rigid branch rotations; colour used only for compositing",
+  "groups": [
+    {
+      "pivot": [
+        1213.5117323890186,
+        239.38509692814847
+      ],
+      "angle": 0.05232504208640732,
+      "plant": false
+    },
+    {
+      "pivot": [
+        1046.88995215311,
+        482.0403825717322
+      ],
+      "angle": 0.08616694136192012,
+      "plant": true
+    },
+    {
+      "pivot": [
+        1168.2296650717703,
+        549.3730074388948
+      ],
+      "angle": 0.069277319123016,
+      "plant": true
+    }
+  ]
+}

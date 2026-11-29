@@ -1,0 +1,179 @@
+{
+  "room": "Master",
+  "rigidMaxRGB": 0,
+  "motionP90Px720": 4.323452663421631,
+  "loopJoinP90Px": 0.1618131548166275,
+  "controlStrainP90": 0.12021450698375702,
+  "branchTracksBefore": [
+    {
+      "group": 0,
+      "frame": 48,
+      "points": 64,
+      "residualP90Px": 2.3121658668253513,
+      "travelP90Px": 2.6480746269226074
+    },
+    {
+      "group": 1,
+      "frame": 48,
+      "points": 290,
+      "residualP90Px": 4.261435024485449,
+      "travelP90Px": 4.823119163513184
+    },
+    {
+      "group": 2,
+      "frame": 48,
+      "points": 285,
+      "residualP90Px": 0.24374753658882703,
+      "travelP90Px": 1.1945106983184814
+    },
+    {
+      "group": 3,
+      "frame": 48,
+      "points": 222,
+      "residualP90Px": 0.6874203030518721,
+      "travelP90Px": 2.3045337200164795
+    },
+    {
+      "group": 4,
+      "frame": 48,
+      "points": 103,
+      "residualP90Px": 0.4815987257052192,
+      "travelP90Px": 1.339025616645813
+    },
+    {
+      "group": 5,
+      "frame": 48,
+      "points": 140,
+      "residualP90Px": 0.15290511423081612,
+      "travelP90Px": 0.5321072340011597
+    },
+    {
+      "group": 0,
+      "frame": 192,
+      "points": 64,
+      "residualP90Px": 3.080954205170294,
+      "travelP90Px": 3.4869508743286133
+    },
+    {
+      "group": 1,
+      "frame": 192,
+      "points": 289,
+      "residualP90Px": 5.966694231242022,
+      "travelP90Px": 6.537518501281738
+    },
+    {
+      "group": 2,
+      "frame": 192,
+      "points": 285,
+      "residualP90Px": 0.8392541550131284,
+      "travelP90Px": 4.5290656089782715
+    },
+    {
+      "group": 3,
+      "frame": 192,
+      "points": 222,
+      "residualP90Px": 0.8899905079639219,
+      "travelP90Px": 3.6274938583374023
+    },
+    {
+      "group": 4,
+      "frame": 192,
+      "points": 103,
+      "residualP90Px": 0.5761278271474439,
+      "travelP90Px": 2.219115734100342
+    },
+    {
+      "group": 5,
+      "frame": 192,
+      "points": 140,
+      "residualP90Px": 0.8105996913999827,
+      "travelP90Px": 3.3988096714019775
+    }
+  ],
+  "branchTracksAfter": [
+    {
+      "group": 0,
+      "frame": 48,
+      "points": 77,
+      "residualP90Px": 1.1855985565602296,
+      "travelP90Px": 2.857887029647827
+    },
+    {
+      "group": 1,
+      "frame": 48,
+      "points": 294,
+      "residualP90Px": 3.136801707327816,
+      "travelP90Px": 2.503065586090088
+    },
+    {
+      "group": 2,
+      "frame": 48,
+      "points": 294,
+      "residualP90Px": 0.7229197627332515,
+      "travelP90Px": 4.094475269317627
+    },
+    {
+      "group": 3,
+      "frame": 48,
+      "points": 217,
+      "residualP90Px": 0.7900059164881166,
+      "travelP90Px": 2.948101758956909
+    },
+    {
+      "group": 4,
+      "frame": 48,
+      "points": 111,
+      "residualP90Px": 0.5142460669096076,
+      "travelP90Px": 1.58014714717865
+    },
+    {
+      "group": 5,
+      "frame": 48,
+      "points": 155,
+      "residualP90Px": 0.5258617944537323,
+      "travelP90Px": 2.81905460357666
+    },
+    {
+      "group": 0,
+      "frame": 192,
+      "points": 77,
+      "residualP90Px": 2.107232429887724,
+      "travelP90Px": 4.526574611663818
+    },
+    {
+      "group": 1,
+      "frame": 192,
+      "points": 292,
+      "residualP90Px": 5.785967784900002,
+      "travelP90Px": 4.463865280151367
+    },
+    {
+      "group": 2,
+      "frame": 192,
+      "points": 293,
+      "residualP90Px": 1.5400632508825547,
+      "travelP90Px": 7.441629409790039
+    },
+    {
+      "group": 3,
+      "frame": 192,
+      "points": 217,
+      "residualP90Px": 1.3400597234749785,
+      "travelP90Px": 5.239978790283203
+    },
+    {
+      "group": 4,
+      "frame": 192,
+      "points": 111,
+      "residualP90Px": 0.8950244319560164,
+      "travelP90Px": 2.81441593170166
+    },
+    {
+      "group": 5,
+      "frame": 192,
+      "points": 153,
+      "residualP90Px": 0.8074566260810955,
+      "travelP90Px": 5.12108850479126
+    }
+  ]
+}

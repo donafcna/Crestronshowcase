@@ -1,0 +1,15 @@
+{
+  "room": "Entry",
+  "frames": 1152,
+  "fps": 24,
+  "duration": 48,
+  "file": "landscape-entry-foliage-v7.mp4",
+  "mask": "entry-foliage-mask-v7.png",
+  "bytes": 2324911,
+  "roi": [
+    1125,
+    0,
+    1280,
+    546
+  ]
+}

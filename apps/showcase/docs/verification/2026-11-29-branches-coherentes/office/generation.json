@@ -1,0 +1,15 @@
+{
+  "room": "Office",
+  "frames": 1152,
+  "fps": 24,
+  "duration": 48,
+  "file": "landscape-office-foliage-v7.mp4",
+  "mask": "office-foliage-mask-v7.png",
+  "bytes": 4793402,
+  "roi": [
+    1010,
+    0,
+    1280,
+    550
+  ]
+}

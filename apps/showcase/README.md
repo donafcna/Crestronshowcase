@@ -948,3 +948,8 @@ Les plis du tissu ivoire perle se compriment avec le déplacement vers la droite
 Nouvelles boucles de feuillage cohérent de 48 secondes pour les pièces donnant sur le jardin, la piscine et la vue générale. Suite parentale v6 conservée. Masques alpha propres à chaque photo : troncs, minéral, montants et mobilier fixes. La vue générale sépare désormais atmosphère/eau et feuillage ; la piscine reçoit son propre paysage animé.
 
 Recette : dix médias décodés, mouvement P90 3,55–5,75 px à 720p, trente références rigides identiques entre captures navigateur ; lecture effective dans chaque vue et pause des vues masquées. Quatre supports et trois thèmes parcourus. Build/lint passés. Voir `docs/verification/2026-11-29-toutes-vegetations`.
+
+
+## 29/11/2026 — Villa Stark : branches cohérentes (2.3.60)
+
+Les dix vues végétalisées utilisent des rotations de groupes de branches autour de points fixes, avec un vent partagé. La couleur sert au détourage uniquement, et ne déforme plus les feuilles. Amplitude conservée, raccord adouci, troncs et éléments minéraux protégés. Contrôles : `docs/verification/2026-11-29-branches-coherentes`.

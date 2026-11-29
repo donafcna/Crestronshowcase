@@ -1,0 +1,43 @@
+{
+  "room": "Kitchen",
+  "baselineControlStrainP90": 0.5502259178944445,
+  "branchControlStrainP90": 0.11984650790691376,
+  "calibratedRotationGain": 1.2786630436061068,
+  "previewMotionP90Px720": 3.7295228958129893,
+  "previousMotionP90Px720": 4.736490488052368,
+  "method": "blended rigid branch rotations; colour used only for compositing",
+  "groups": [
+    {
+      "pivot": [
+        942.3312399387748,
+        305.44666485034713
+      ],
+      "angle": 0.065,
+      "plant": false
+    },
+    {
+      "pivot": [
+        942.3587319518917,
+        305.72143890280717
+      ],
+      "angle": 0.065,
+      "plant": false
+    },
+    {
+      "pivot": [
+        1220.8066464383887,
+        272.9379425092644
+      ],
+      "angle": 0.06137363563591081,
+      "plant": false
+    },
+    {
+      "pivot": [
+        1114.641148325359,
+        438.4272051009564
+      ],
+      "angle": 0.07096884993241176,
+      "plant": true
+    }
+  ]
+}

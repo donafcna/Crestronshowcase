@@ -1,0 +1,51 @@
+{
+  "room": "Fitness",
+  "baselineControlStrainP90": 0.49490582841611647,
+  "branchControlStrainP90": 0.02843792922794819,
+  "calibratedRotationGain": 1.4599317454432024,
+  "previewMotionP90Px720": 4.509431552886963,
+  "previousMotionP90Px720": 4.506975173950195,
+  "method": "blended rigid branch rotations; colour used only for compositing",
+  "groups": [
+    {
+      "pivot": [
+        123.53571804250818,
+        202.13579592290284
+      ],
+      "angle": 0.049763089299063576,
+      "plant": false
+    },
+    {
+      "pivot": [
+        452.1233795993863,
+        274.86514876818416
+      ],
+      "angle": 0.065,
+      "plant": false
+    },
+    {
+      "pivot": [
+        572.2488038277512,
+        347.375132837407
+      ],
+      "angle": 0.08614679612039398,
+      "plant": true
+    },
+    {
+      "pivot": [
+        108.70813397129187,
+        453.7300743889479
+      ],
+      "angle": 0.09359302322178745,
+      "plant": true
+    },
+    {
+      "pivot": [
+        316.9377990430622,
+        420.8289054197662
+      ],
+      "angle": 0.1,
+      "plant": true
+    }
+  ]
+}

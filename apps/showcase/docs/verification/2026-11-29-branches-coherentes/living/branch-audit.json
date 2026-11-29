@@ -1,0 +1,43 @@
+{
+  "room": "Living",
+  "baselineControlStrainP90": 0.4713422048261574,
+  "branchControlStrainP90": 0.07217904925346375,
+  "calibratedRotationGain": 1.6860748046294691,
+  "previewMotionP90Px720": 4.667073822021485,
+  "previousMotionP90Px720": 4.697251510620117,
+  "method": "blended rigid branch rotations; colour used only for compositing",
+  "groups": [
+    {
+      "pivot": [
+        130.56457302510333,
+        261.8546044135128
+      ],
+      "angle": 0.052055286702524,
+      "plant": false
+    },
+    {
+      "pivot": [
+        532.9344375348377,
+        299.7004121470183
+      ],
+      "angle": 0.065,
+      "plant": false
+    },
+    {
+      "pivot": [
+        143.54066985645932,
+        420.8289054197662
+      ],
+      "angle": 0.07938806605278872,
+      "plant": true
+    },
+    {
+      "pivot": [
+        378.9473684210526,
+        412.41232731137086
+      ],
+      "angle": 0.1,
+      "plant": true
+    }
+  ]
+}

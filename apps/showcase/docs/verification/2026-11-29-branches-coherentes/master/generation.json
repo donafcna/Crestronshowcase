@@ -1,0 +1,15 @@
+{
+  "room": "Master",
+  "frames": 1152,
+  "fps": 24,
+  "duration": 48,
+  "file": "landscape-master-foliage-v7.mp4",
+  "mask": "master-foliage-mask-v7.png",
+  "bytes": 5508811,
+  "roi": [
+    654,
+    40,
+    1280,
+    433
+  ]
+}

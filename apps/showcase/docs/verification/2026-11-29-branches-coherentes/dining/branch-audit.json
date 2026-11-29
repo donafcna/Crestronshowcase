@@ -1,0 +1,51 @@
+{
+  "room": "Dining",
+  "baselineControlStrainP90": 0.5050463543855972,
+  "branchControlStrainP90": 0.12001319974660873,
+  "calibratedRotationGain": 1.5655533957823604,
+  "previewMotionP90Px720": 4.9294002532959,
+  "previousMotionP90Px720": 5.122300481796265,
+  "method": "blended rigid branch rotations; colour used only for compositing",
+  "groups": [
+    {
+      "pivot": [
+        735.4879441546794,
+        303.74296399745486
+      ],
+      "angle": 0.065,
+      "plant": false
+    },
+    {
+      "pivot": [
+        766.6450623677741,
+        291.1044561365064
+      ],
+      "angle": 0.05243141182769189,
+      "plant": false
+    },
+    {
+      "pivot": [
+        1193.88482468555,
+        279.74983859057124
+      ],
+      "angle": 0.045550047837871935,
+      "plant": false
+    },
+    {
+      "pivot": [
+        870.8133971291866,
+        399.4048884165781
+      ],
+      "angle": 0.1,
+      "plant": true
+    },
+    {
+      "pivot": [
+        1085.5502392344497,
+        484.33581296493094
+      ],
+      "angle": 0.09839759072414388,
+      "plant": true
+    }
+  ]
+}
