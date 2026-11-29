@@ -181,15 +181,15 @@ const VillaPlan3DBackground = ({ projectId, stageRef, guiFrameRef, tourSessionRe
     const stage = stageRef?.current;
     const hoverFrame=document.createElement('div');
     hoverFrame.dataset.villaWindowHover='';
-    hoverFrame.style.cssText='position:fixed;pointer-events:none;z-index:3;box-shadow:0 0 0 2px #E6CC94;opacity:0;transition:opacity .25s;';
-    if(projectId==='villa-gemini-frequencetv')document.body.append(hoverFrame);
+    hoverFrame.style.cssText='position:absolute;pointer-events:none;z-index:3;box-shadow:0 0 0 2px #E6CC94;opacity:0;transition:opacity .25s;';
+    if(projectId==='villa-gemini-frequencetv')canvasRef.current?.parentElement?.append(hoverFrame);
     const hideHover=()=>{hoverFrame.style.opacity='0';};
     const hover=(e)=>{
       const canvas=canvasRef.current;
       if(!canvas||e.target.closest('iframe,button,a,input,select,textarea,.workspace-device-sidebar,.phone-device-frame,.projects-strip')){hideHover();return;}
       const rect=canvas.getBoundingClientRect(),hit=apiRef.current?.hover?.(e.clientX-rect.left,e.clientY-rect.top);
       if(!hit){hideHover();return;}
-      Object.assign(hoverFrame.style,{left:rect.left+hit.x+'px',top:rect.top+hit.y+'px',width:hit.w+'px',height:hit.h+'px',opacity:'1'});
+      Object.assign(hoverFrame.style,{left:hit.x+'px',top:hit.y+'px',width:hit.w+'px',height:hit.h+'px',opacity:'1'});
       hoverFrame.dataset.room=String(hit.id);
     };
     const click = (e) => {
