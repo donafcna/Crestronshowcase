@@ -10,3 +10,5 @@ Le nombre de plis matériels reste constant dans chaque vitrage. Leurs sommets s
 - Captures des quatre pièces à 0, 25, 50 et 100 %.
 
 Build et lint passent ; avertissements historiques conservés dans les logs. Les coordonnées et contours des vitrages, les stores bateaux et les moteurs existants sont conservés. Aucun matériel, CH5Z, CPZ slot 1 ou LPZ slot 2 modifié. Réalisation SVG/CSS native, aucun média externe.
+
+Production vérifiée : 2.3.56, commit 8eaa4a14, déploiement dpl_CDVdg1iZ7H8LcL8cTzTYoF2FyKsC READY. Les quatre sources publiques correspondent aux objets Git par SHA-256. Le contrôle Dining en ligne passe aux neuf positions aller-retour ainsi que l’arrêt intermédiaire, sans erreur console.
