@@ -861,3 +861,6 @@ Coins de la dalle recalibrés sur les photos du cinéma et du salon, projection 
 M/Y Jewel rejoint le secteur Yacht aux côtés de M/Y Asteria. Suppression du secteur Yacht2 et de ses libellés ; redirection permanente des anciennes adresses `/interfaces/yacht2/...` vers `/interfaces/yacht/...`, requêtes conservées. Nouvelle adresse : https://crestrongui.vercel.app/interfaces/yacht/my-jewel/phone.
 
 Preuves : docs/verification/2026-11-29-my-jewel-shades/. Showcase uniquement ; CH5Z, CPZ slot 1 et LPZ slot 2 non modifiés, aucun déploiement matériel.
+## 29/11/2026 — Villa Stark : football au cinéma et feu extérieur
+
+Programme football Runway 5857db34-4fa2-4f0c-b744-add379e9611d, muet, converti en H.264 640×360. Boucle de 9,4 s : corps de 0,6 à 9,4 s, puis fondu de 0,6 s entre la fin et le début ; lecture toujours vers l’avant. Écran extérieur Cinema affecté au football ; Living conserve journal-tv. Même affectation sur la source Swisscom en vue intérieure, accueil Apple TV conservé. Cheminée extérieure : reprise locale du feu filmé existant, masque limité au foyer (522,424,64,20), pause hors vue, onglet masqué, scène OFF ou réduction des animations. Aucun crédit Runway supplémentaire pour le montage et le feu.
