@@ -1,0 +1,47 @@
+{
+  "commit": "981f15a3b3600f86d6a1110135405e95e9d00d7d",
+  "checks": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "sha256": "0d9a84ccc137a97a9c1d7fe040d8c2b532e6ab0ff2c6c7695b28460c57282627",
+      "pass": true
+    },
+    {
+      "file": "app.js",
+      "status": 200,
+      "sha256": "4784cf1ba19b2d774be233edf506b8332d740929f677897aafe15f5ad67dbf3e",
+      "pass": true
+    },
+    {
+      "file": "lighting-scene.js",
+      "status": 200,
+      "sha256": "94d80e56f589f3130ffb28b60707e5bb0f45624055616547c469b7e5c1d635fc",
+      "pass": true
+    },
+    {
+      "file": "shade-scene.js",
+      "status": 200,
+      "sha256": "556045cbc969c067b5a21dcda9a1a25612e843249b1f4bf0c2a1caa4583c2d28",
+      "pass": true
+    },
+    {
+      "file": "scene-manifest.js",
+      "status": 200,
+      "sha256": "e0704b679969334430677cacd861f0389736391cdc18abe2e1d057d296fcc2d5",
+      "pass": true
+    },
+    {
+      "file": "jewel.css",
+      "status": 200,
+      "sha256": "ada99fd94333c322a6ecda11e827d56ecc983a71ad9d1dc52c40cd6b5028b31b",
+      "pass": true
+    },
+    {
+      "file": "fixture-map.js",
+      "status": 200,
+      "sha256": "8318304abe973aaf89e3a2c93953f3b4c28fbfbf9738d91430d3b8e12da28064",
+      "pass": true
+    }
+  ]
+}

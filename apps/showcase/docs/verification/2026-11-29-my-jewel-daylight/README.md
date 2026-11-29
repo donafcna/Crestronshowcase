@@ -18,3 +18,8 @@
 La composante naturelle seule est atténuée. Les fenêtres, la mer et les TV restent protégées, les encadrements intérieurs s'assombrissent. Les textiles suivent aussi l'ambiance. La transmission des deux occultations se multiplie, avec un minimum de présentation : 24 % pour l'intérieur, 55 % au pont arrière, 82 % au Beach Club. Le rendu des ponts reste celui d'espaces ouverts. Ces valeurs sont des choix visuels, pas une mesure de lumière réelle. Le moteur d'occultation et les réglages d'éclairage sont conservés ; aucun matériel commandé.
 
 Build et lint passent ; les avertissements historiques sont conservés dans `lint.log`. CH5Z, CPZ slot 1 et LPZ slot 2 non modifiés.
+
+
+## Publication vérifiée — 2.3.47
+
+Commit applicatif `981f15a3`, déploiement Vercel `dpl_HpKSd6Evp7ws8TDfTBjKs2QTKVUo` READY. Sept fichiers servis correspondent octet pour octet aux blobs Git (`production-assets.json`). Dix contrôles publics sur salon, cinéma et Beach Club passent : progression, pixels extérieurs conservés, contribution électrique préservée, maintien à l'arrêt. Aucune erreur navigateur (`production-daylight.json`). Les 31 contrôles locaux couvrent les dix espaces ; les tests Canvas et chaud/froid avec occultations fermées passent également. Adresse : https://crestrongui.vercel.app/interfaces/yacht/my-jewel/phone.
