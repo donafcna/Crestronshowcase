@@ -64,3 +64,8 @@ Géométries et fonction de déplacement identiques aux sources validées, conto
 ## 2.3.56 — M/Y Jewel : plis des rideaux
 
 Les plis du tissu ivoire perle se compriment avec le déplacement vers la droite et se déploient à la fermeture. Le nombre de plis reste constant ; un paquet de 8 % reste visible à l’ouverture complète. Les aperçus du GUI suivent la même compression. Arrêt et reprise utilisent la position moteur existante. Les stores bateaux, masques des fenêtres et réglages des éclairages sont conservés.
+
+
+## 2.3.59 — M/Y Jewel : texture textile dans la scène photo
+
+Stores bateaux et rideaux ivoire perle : fils fins irréguliers, petites fibres et variation douce de lumière sur la hauteur. Les plis des rideaux ont des reflets moins répétitifs et des ombres plus douces. Modification du rendu photographique uniquement ; aperçus et commandes du GUI conservés.

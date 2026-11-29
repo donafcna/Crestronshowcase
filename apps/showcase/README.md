@@ -1040,3 +1040,8 @@ Les plis du tissu ivoire perle se compriment avec le déplacement vers la droite
 Nouvelles boucles de feuillage cohérent de 48 secondes pour les pièces donnant sur le jardin, la piscine et la vue générale. Suite parentale v6 conservée. Masques alpha propres à chaque photo : troncs, minéral, montants et mobilier fixes. La vue générale sépare désormais atmosphère/eau et feuillage ; la piscine reçoit son propre paysage animé.
 
 Recette : dix médias décodés, mouvement P90 3,55–5,75 px à 720p, trente références rigides identiques entre captures navigateur ; lecture effective dans chaque vue et pause des vues masquées. Quatre supports et trois thèmes parcourus. Build/lint passés. Voir `docs/verification/2026-11-29-toutes-vegetations`.
+
+
+## 2.3.59 — M/Y Jewel : texture textile dans la scène photo
+
+Stores bateaux et rideaux ivoire perle : fils fins irréguliers, petites fibres et variation douce de lumière sur la hauteur. Les plis des rideaux ont des reflets moins répétitifs et des ombres plus douces. Modification du rendu photographique uniquement ; aperçus et commandes du GUI conservés.
