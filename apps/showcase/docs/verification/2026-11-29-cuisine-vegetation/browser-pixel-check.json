@@ -1,0 +1,14 @@
+{
+  "stonePier": {
+    "maxRGBDifference": 0.0,
+    "meanRGBDifference": 0.0
+  },
+  "woodPanel": {
+    "maxRGBDifference": 0.0,
+    "meanRGBDifference": 0.0
+  },
+  "foliage": {
+    "maxRGBDifference": 86.0,
+    "meanRGBDifference": 4.872215320910973
+  }
+}

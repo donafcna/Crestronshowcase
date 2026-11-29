@@ -1,0 +1,30 @@
+[
+  {
+    "format": "Dalle TSW",
+    "active": {
+      "active": "true",
+      "paused": false
+    }
+  },
+  {
+    "format": "PC / Xpanel",
+    "active": {
+      "active": "true",
+      "paused": false
+    }
+  },
+  {
+    "format": "Tablette",
+    "active": {
+      "active": "true",
+      "paused": false
+    }
+  },
+  {
+    "format": "Smartphone",
+    "active": {
+      "active": "true",
+      "paused": false
+    }
+  }
+]

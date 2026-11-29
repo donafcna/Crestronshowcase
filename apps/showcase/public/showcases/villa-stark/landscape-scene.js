@@ -4,7 +4,7 @@
  const W=1672,H=941,records=new Map(),reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const panel=new URLSearchParams(location.search).get('mode')==='panel';
  let selected=null;
- const rooms=new Set(['Living','Dining','Master','Kitchen','Office','Fitness','Entry','Bedroom']);
+ const rooms=new Set(['Living','Dining','Master','Kitchen','Office','Fitness','Entry','Bedroom','Pool']);
  const polygon=p=>`<polygon points="${p.map(v=>v.join(',')).join(' ')}" fill="white"/>`;
  const exterior=[
   // Ciel, relief lointain et feuillages au-dessus de la silhouette du toit.
@@ -26,20 +26,29 @@
  }
  function create(id,parent,geometry){
   const video=document.createElement('video');video.className='stark-landscape';video.dataset.landscape=id;
-  video.src=`assets/video/landscape-${id.toLowerCase()}-loop-v4.mp4?v=2.3.43`;
-  video.poster=id==='Exterior'?'assets/original/hero-off.webp':`assets/original/room-${id}.webp`;
+  const slug=id==='ExteriorFoliage'?'exterior':id.toLowerCase();
+  const file=id==='Exterior'?'landscape-exterior-loop-v4.mp4':id==='Master'?'landscape-master-loop-v6.mp4':`landscape-${slug}-foliage-v6.mp4`;
+  video.src=`assets/video/${file}?v=2.3.57`;
+  video.poster=id.startsWith('Exterior')?'assets/original/hero-on.webp':`assets/original/room-${id}.webp`;
   video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;video.preload='metadata';
   video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('aria-hidden','true');
   video.addEventListener('error',playback);
-  Object.assign(video.style,{position:'absolute',pointerEvents:'none',zIndex:'0',objectFit:'fill',maskImage:maskUrl(id,geometry),maskSize:'100% 100%',maskRepeat:'no-repeat'});
-  if(id==='Exterior'){Object.assign(video.style,{inset:'0',width:'100%',height:'100%'});parent.insertBefore(video,parent.querySelector('.win'));}
+  // Foliage-only alpha mattes: the pier, trunks and window frames never
+  // enter the video layer, including compression noise around moving leaves.
+  const maskFile=id==='Exterior'?'exterior-atmosphere-mask-v6.png':`${slug}-foliage-mask-${id==='Master'?'v5':'v6'}.png`;
+  const foliageMask=`url("assets/video/${maskFile}")`;
+  const glazed=!id.startsWith('Exterior')&&id!=='Pool';
+  const mask=glazed?`${maskUrl(id,geometry)},${foliageMask}`:foliageMask;
+  Object.assign(video.style,{position:'absolute',pointerEvents:'none',zIndex:'0',objectFit:'fill',maskImage:mask,maskComposite:glazed?'intersect':'add',maskSize:'100% 100%',maskRepeat:'no-repeat'});
+  if(id.startsWith('Exterior')){Object.assign(video.style,{inset:'0',width:'100%',height:'100%'});parent.insertBefore(video,parent.querySelector('.win'));}
   else parent.appendChild(video);
   const r={id,video};records.set(id,r);return r;
  }
  function playback(){
   for(const r of records.values()){
-   const active=r.id===selected&&!document.hidden&&!reduced.matches&&!r.video.error;
-   r.video.style.display=r.id===selected&&!reduced.matches&&!r.video.error?'block':'none';
+   const shown=r.id===selected||(r.id==='ExteriorFoliage'&&selected==='Exterior');
+   const active=shown&&!document.hidden&&!reduced.matches&&!r.video.error;
+   r.video.style.display=shown&&!reduced.matches&&!r.video.error?'block':'none';
    r.video.dataset.active=String(active);
    if(active&&r.video.paused)r.video.play().catch(()=>{r.video.dataset.autoplay='blocked';});
    else if(!active&&!r.video.paused)r.video.pause();
@@ -51,7 +60,7 @@
  window.STARK_LANDSCAPE={
   exterior(stage,visible){
    if(panel)return;
-   if(visible){selected='Exterior';if(!reduced.matches&&!records.has(selected))create(selected,stage);}
+   if(visible){selected='Exterior';if(!reduced.matches){if(!records.has(selected))create(selected,stage);if(!records.has('ExteriorFoliage'))create('ExteriorFoliage',stage);}}
    else if(selected==='Exterior')selected=null;
    playback();
   },
@@ -60,7 +69,7 @@
    const covered=states&&(states.roman.pos>=100||states.blackout.pos>=100);
    selected=rooms.has(id)&&!covered?id:null;
    if(selected&&!reduced.matches&&!records.has(id)){
-    const geometry=window.STARK_SHADES.landscapeGeometry(shadeRoot);
+    const geometry=id==='Pool'?{panes:[[[0,0],[W,0],[W,H],[0,H]]]}:window.STARK_SHADES.landscapeGeometry(shadeRoot);
     if(geometry.panes.length)create(id,view,geometry);
    }
    const r=records.get(id);

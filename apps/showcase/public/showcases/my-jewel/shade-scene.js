@@ -5,9 +5,9 @@
   const NS='http://www.w3.org/2000/svg';
   const PANES={
     Living:[[[0,20.8],[11.1,24.2],[11.1,53.1],[0,56.2]],[[15.7,25.1],[33.4,30.6],[33.4,50.1],[15.7,53.4]],[[36.4,31.5],[43,33.7],[43,48.2],[36.4,50]],[[47.5,35],[50.4,35.9],[50.4,46.6],[47.5,47.5]]],
-    Dining:[[[63.8,25.8],[68.2,23],[68.2,45.8],[63.8,44.5]],[[71.6,21.4],[79.5,16.4],[79.5,50.4],[71.6,47.4]],[[85.2,12.7],[100,3.4],[100,58.2],[85.2,52.5]]],
+    Dining:[],
     Kitchen:[[[66,25.6],[100,9.2],[100,58.7],[66,48.7]]],
-    Office:[[[27.4,18.3],[93.5,18.3],[93.5,51.3],[27.4,51.3]]],
+    Office:[],
     Cinema:[[[19.8,24.5],[48.8,24.5],[48.8,46.7],[19.8,46.7]]],
     Fitness:[[[0,3.4],[24.6,14.2],[24.6,58.8],[0,65.1]],[[31.9,17.6],[48.9,25.3],[48.9,53.1],[31.9,56.5]],[[55.9,28.6],[58.7,30.1],[58.7,50],[55.9,51.1]],[[61.8,31.2],[64.7,32.6],[64.7,46.5],[61.8,47.7]],[[67.5,34.1],[68.3,34.4],[68.3,45.5],[67.5,45.8]],[[70.5,35.9],[71.6,36.2],[71.6,44.5],[70.5,44.8]]],
     Entry:[[[9.1,31.5],[91.3,31.5],[91.3,65.5],[9.1,65.5]]],
@@ -15,6 +15,16 @@
     Bedroom:[[[60.7,22.6],[100,12.2],[100,58.7],[60.7,51.1]]],
     Pool:[[[0,26.7],[4.8,30],[4.8,77.7],[0,80.3]],[[5.6,30.6],[10.3,33.5],[10.3,75.8],[5.6,77.5]]]
   };
+  // Registered on the inner rubber seals, in source-photo pixels. Rounded
+  // glass clips also contain the hem, keeping fabric off the woodwork.
+  const DINING_GLASS=[
+    {quad:[[1066.7,254.4],[1140,237.7],[1140,440.4],[1066.7,430.5]],outline:'M1069 253.9L1140 237.7V440.4L1068.7 430.8Q1066.4 430.5 1066.4 427.8V257.5Q1066.4 254.6 1069 253.9Z'},
+    {quad:[[1199.3,227],[1333,190.4],[1333,476.3],[1199.3,451.3]],outline:'M1209 224.3L1333 190.4V476.3L1207 452.75Q1199.3 451.3 1199.3 442V242Q1199.3 228 1209 224.3Z'},
+    {quad:[[1422.8,172],[1672,104.8],[1672,548.4],[1422.8,494.4]],outline:'M1438 167.9L1672 104.8V548.4L1436 497.2Q1422.8 494.4 1422.8 479V193Q1422.8 172 1438 167.9Z'}
+  ];
+  PANES.Dining=DINING_GLASS.map(({quad})=>quad.map(([x,y])=>[x/16.72,y/9.41]));
+  PANES.Office=[[[460.5,176.5],[1558,176.5],[1558,482],[460.5,482]].map(([x,y])=>[x/16.72,y/9.41])];
+  const GLASS_OUTLINES={Dining:DINING_GLASS.map(p=>p.outline),Office:['M482 176.5H1537.5C1548.822 176.5 1558 185.678 1558 197V461.5C1558 472.822 1548.822 482 1537.5 482H482C470.126 482 460.5 472.374 460.5 460.5V198C460.5 186.126 470.126 176.5 482 176.5Z']};
   // Silhouettes in front of the glazing, not broad rectangles around objects.
   const FOREGROUND={
 
@@ -30,18 +40,23 @@
   function build(root,id){
     root.replaceChildren();root.dataset.sceneRoom=id;root.dataset.maskReady="true";root._shadeLayers={};
     const svg=nodes('svg',{viewBox:'0 0 1672 941',preserveAspectRatio:'none','aria-hidden':'true'}),prefix='jewel-shade-'+id;
-    svg.innerHTML=`<defs><mask id="${prefix}-foreground" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941"><rect width="1672" height="941" fill="white"/><path d="${FOREGROUND[id]||''}" transform="scale(16.72 9.41)" fill="black"/></mask><pattern id="${prefix}-weave" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 1H5M1 0V5" stroke="#fff" opacity=".12" stroke-width=".55"/><path d="M0 4H5" stroke="#665c4a" opacity=".16" stroke-width=".45"/></pattern><linearGradient id="${prefix}-roman"><stop stop-color="#d2c5aa"/><stop offset=".5" stop-color="#e1d5bd"/><stop offset="1" stop-color="#b9ab91"/></linearGradient><linearGradient id="${prefix}-blackout"><stop stop-color="#746d61"/><stop offset=".5" stop-color="#918676"/><stop offset="1" stop-color="#655d51"/></linearGradient><linearGradient id="${prefix}-fold"><stop stop-color="#8c7f69"/><stop offset=".22" stop-color="#c4b59a"/><stop offset=".5" stop-color="#eadcc2"/><stop offset=".75" stop-color="#d7c8ad"/><stop offset="1" stop-color="#9b8b72"/></linearGradient></defs>`;
+    svg.innerHTML=`<defs><mask id="${prefix}-foreground" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941"><rect width="1672" height="941" fill="white"/><path d="${FOREGROUND[id]||''}" transform="scale(16.72 9.41)" fill="black"/></mask><filter id="${prefix}-grain" filterUnits="userSpaceOnUse" x="0" y="0" width="80" height="80"><feTurbulence type="fractalNoise" baseFrequency=".88 .57" numOctaves="3" seed="17" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><pattern id="${prefix}-weave" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" filter="url(#${prefix}-grain)" opacity=".10"/><path d="M0 7Q24 6.6 49 7.1T80 7M0 23Q32 23.5 54 22.9T80 23M0 41Q29 40.5 53 41.2T80 41M0 61Q31 61.5 58 60.8T80 61" fill="none" stroke="#fff" stroke-opacity=".055" stroke-width=".65"/><path d="M11 0Q10.6 29 11.2 56T11 80M37 0Q37.5 28 36.8 57T37 80M66 0Q65.5 33 66.1 61T66 80" fill="none" stroke="#9b8a70" stroke-opacity=".045" stroke-width=".45"/></pattern><linearGradient id="${prefix}-roman"><stop stop-color="#c9b99f"/><stop offset=".18" stop-color="#e5d7c0"/><stop offset=".46" stop-color="#f5ecdc"/><stop offset=".7" stop-color="#ebdfc9"/><stop offset="1" stop-color="#cfbea4"/></linearGradient><linearGradient id="${prefix}-blackout"><stop stop-color="#c3b69f"/><stop offset=".35" stop-color="#e4d9c5"/><stop offset=".65" stop-color="#ede3d2"/><stop offset="1" stop-color="#ccbea7"/></linearGradient><linearGradient id="${prefix}-fold"><stop stop-color="#a79a86"/><stop offset=".18" stop-color="#c8baa2"/><stop offset=".42" stop-color="#f1e6d3"/><stop offset=".66" stop-color="#e4d7c2"/><stop offset=".86" stop-color="#c0b29c"/><stop offset="1" stop-color="#a79a86"/></linearGradient><linearGradient id="${prefix}-pleat" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#726049" stop-opacity="0"/><stop offset=".36" stop-color="#726049" stop-opacity=".08"/><stop offset=".58" stop-color="#726049" stop-opacity=".14"/><stop offset=".75" stop-color="#fff8e9" stop-opacity=".18"/><stop offset="1" stop-color="#fff8e9" stop-opacity="0"/></linearGradient></defs>`;
     for(const type of ['roman','blackout']){
       const g=nodes('g',{'data-shade':type,mask:`url(#${prefix}-foreground)`});svg.append(g);root._shadeLayers[type]=[];
       PANES[id].forEach((q,i)=>{
         const clip=nodes('clipPath',{id:`${prefix}-${type}-${i}`}),edge=nodes('polygon');clip.append(edge);svg.querySelector('defs').append(clip);
-        const pane=nodes('g',{'clip-path':`url(#${prefix}-${type}-${i})`});
+        const pane=nodes('g',{'clip-path':`url(#${prefix}-${type}-${i})`}),pleats=[];
         pane.append(nodes('polygon',{points:points(q),fill:`url(#${prefix}-${type})`}));
         pane.append(nodes('polygon',{points:points(q),fill:`url(#${prefix}-weave)`}));
         if(type==='blackout'&&CURTAINS.has(id)){
-          for(let f=0;f<36;f++)pane.append(nodes('polygon',{points:points([project(q,f/36,0),project(q,(f+1)/36,0),project(q,(f+1)/36,1),project(q,f/36,1)]),fill:`url(#${prefix}-fold)`}));
-        }else if(type==='roman')for(let f=.16;f<1;f+=.16){const a=project(q,0,f),b=project(q,1,f);pane.append(nodes('path',{d:`M${a[0]*16.72},${a[1]*9.41}L${b[0]*16.72},${b[1]*9.41}`,stroke:'#796f5c','stroke-opacity':'.35','stroke-width':'2.5'}));}
-        const hem=nodes('path',{fill:'none',stroke:type==='roman'?'#99896e':'#5e5547','stroke-width':'3'});g.append(pane,hem);root._shadeLayers[type].push({q,edge,hem});
+          const span=Math.hypot((q[1][0]-q[0][0])*16.72,(q[1][1]-q[0][1])*9.41),folds=Math.max(3,Math.min(56,Math.round(span/23)));
+          for(let f=0;f<folds;f++){const fold=nodes('polygon',{'data-curtain-fold':f,fill:`url(#${prefix}-fold)`});pleats.push(fold);pane.append(fold);}
+          pane.append(nodes('polygon',{points:points(q),fill:`url(#${prefix}-weave)`}));
+        }else if(type==='roman')for(let f=.18;f<.94;f+=.18){
+          pane.append(nodes('polygon',{points:points([project(q,0,f-.018),project(q,1,f-.018),project(q,1,f+.028),project(q,0,f+.028)]),fill:`url(#${prefix}-pleat)`}));
+          const a=project(q,0,f),b=project(q,1,f);pane.append(nodes('path',{d:`M${a[0]*16.72},${a[1]*9.41}L${b[0]*16.72},${b[1]*9.41}`,stroke:'#ad9b80','stroke-opacity':'.10','stroke-width':'.7'}));
+        }
+        const hem=nodes('path',{fill:'none',stroke:type==='roman'?'#b3a187':'#b4a58f','stroke-width':'3'});if(GLASS_OUTLINES[id]){const outer=nodes('clipPath',{id:`${prefix}-${type}-${i}-glass`,clipPathUnits:'userSpaceOnUse'});outer.append(nodes('path',{d:GLASS_OUTLINES[id][i]}));svg.querySelector('defs').append(outer);const glass=nodes('g',{'clip-path':`url(#${prefix}-${type}-${i}-glass)`});glass.append(pane,hem);g.append(glass);}else g.append(pane,hem);root._shadeLayers[type].push({q,edge,hem,pleats});
       });
     }
     root.append(svg);
@@ -63,13 +78,25 @@
     if(root.dataset.sceneRoom!==id)build(root,id);
     for(const type of ['roman','blackout']){
       const p=Math.max(0,Math.min(1,(states[type]?.pos||0)/100)),g=root.querySelector(`[data-shade="${type}"]`),curtain=type==='blackout'&&CURTAINS.has(id);
-      g.dataset.position=String(states[type]?.pos||0);g.dataset.motor=curtain?'curtain':type;g.style.visibility=p===0?'hidden':'visible';
-      for(const {q,edge,hem}of root._shadeLayers[type]){
-        const a=curtain?project(q,1-p,0):project(q,0,p),b=curtain?project(q,1-p,1):project(q,1,p);
+      g.dataset.position=String(states[type]?.pos||0);g.dataset.motor=curtain?'curtain':type;g.style.visibility=p===0&&!curtain?'hidden':'visible';
+      for(const layer of root._shadeLayers[type]){
+        const {q,edge,hem,pleats}=layer;
+        // The same material folds travel together: no clipping of a stationary pattern.
+        // A compact 8% stack remains at the right jamb when fully open.
+        const width=curtain?.08+.92*p:p;
+        if(curtain&&layer.position!==p){
+          const count=pleats.length,seam=n=>n/count+.12/count*Math.sin(n*1.7)*Math.sin(Math.PI*n/count);
+          for(let f=0;f<count;f++){
+            const left=1-width+width*seam(f),right=1-width+width*seam(f+1);
+            pleats[f].setAttribute('points',points([project(q,left,0),project(q,right,0),project(q,right,1),project(q,left,1)]));
+          }
+          layer.position=p;
+        }
+        const a=curtain?project(q,1-width,0):project(q,0,p),b=curtain?project(q,1-width,1):project(q,1,p);
         edge.setAttribute('points',points(curtain?[a,q[1],q[2],b]:[q[0],q[1],b,a]));
-        hem.setAttribute('d',p===0?'':`M${a[0]*16.72},${a[1]*9.41}L${b[0]*16.72},${b[1]*9.41}`);
+        hem.setAttribute('d',p===0&&!curtain?'':`M${a[0]*16.72},${a[1]*9.41}L${b[0]*16.72},${b[1]*9.41}`);
       }
     }
   }
-  window.STARK_SHADES={render,panes:PANES,hasCurtain:id=>CURTAINS.has(id),curtainSide:()=> 'right',label:(id,type)=>type==='blackout'?(CURTAINS.has(id)?'RIDEAU':id==='Entry'?'SCREEN OCCULTANT':'BLACKOUT'):id==='Entry'?'SCREEN SOLAIRE':'STORE BATEAU'};
+  window.STARK_SHADES={render,panes:PANES,glassOutlines:GLASS_OUTLINES,hasCurtain:id=>CURTAINS.has(id),curtainSide:()=> 'right',label:(id,type)=>type==='blackout'?(CURTAINS.has(id)?'RIDEAU':id==='Entry'?'SCREEN OCCULTANT':'BLACKOUT'):id==='Entry'?'SCREEN SOLAIRE':'STORE BATEAU'};
 })();

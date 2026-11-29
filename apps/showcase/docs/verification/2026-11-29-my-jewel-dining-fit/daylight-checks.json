@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "id": "Dining",
+      "case": "progressive-daylight",
+      "samples": [
+        {
+          "position": 0,
+          "mean": 139.97,
+          "daylight": "1.00000",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 25,
+          "mean": 105.128,
+          "daylight": "0.71363",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 50,
+          "mean": 78.304,
+          "daylight": "0.49293",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 75,
+          "mean": 59.479,
+          "daylight": "0.33789",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 100,
+          "mean": 48.625,
+          "daylight": "0.24851",
+          "strip": "37",
+          "spots": "68"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Dining",
+      "case": "exterior-preserved",
+      "pass": true
+    },
+    {
+      "id": "Dining",
+      "case": "electric-light-preserved",
+      "emitterSamples": 12825,
+      "relativeError": 0.0094,
+      "offOpenMean": 138.46187751255735,
+      "offClosedMean": 47.10514742867499,
+      "renderer": "webgl",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

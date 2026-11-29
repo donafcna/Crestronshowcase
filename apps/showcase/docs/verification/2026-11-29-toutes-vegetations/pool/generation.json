@@ -1,0 +1,17 @@
+{
+  "room": "Pool",
+  "frames": 1152,
+  "fps": 24,
+  "duration": 48,
+  "amplitudePx720": 14.4,
+  "rigidMaskPixels": 414286,
+  "file": "landscape-pool-foliage-v6.mp4",
+  "mask": "pool-foliage-mask-v6.png",
+  "bytes": 7827875,
+  "roi": [
+    0,
+    0,
+    1280,
+    558
+  ]
+}

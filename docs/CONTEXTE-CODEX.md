@@ -729,3 +729,41 @@ Cadence aller59,46–59,89 i/s, intervalle maximal33,6 ms ; retours max17,5 ms. 
 ## 29/11/2026 — Survol fenêtres Villa FTV, publication autorisée
 
 Cadre #E6CC94 2 px et fondu .25 s repris du style Villa Stark. Onze baies visibles délimitées ; même attribution de pièce au survol et au clic. Cadre masqué au clic et hors fenêtre. Publication du lot local Villa FTV autorisée par Donatien ; essais HD rejetés non intégrés.
+
+## 2.3.47 — 29 novembre 2026 — M/Y Jewel : lumière naturelle et occultations
+
+Les positions des stores et rideaux réduisent progressivement la lumière du jour, sans modifier les réglages ni la contribution des circuits électriques. Le shader décompose la photo en ambiance naturelle et lumière électrique, atténue la première, puis conserve les émissions, intensités et couleurs des spots et LED. Les vitrages, la mer et les TV sont protégés ; leurs encadrements intérieurs sont atténués avec la pièce. Le textile s'assombrit aussi. Les positions intermédiaires et l'arrêt immobilisent immédiatement la luminosité. WebGL et repli Canvas suivent la même composition.
+
+Choix de démonstration : une toile bateau laisse passer davantage de jour qu'un blackout ou rideau ; la combinaison des deux multiplie leurs transmissions. Un remplissage de présentation maintient la lisibilité à fermeture complète : plancher de 24 % pour les intérieurs, 55 % au pont arrière, 82 % au Beach Club ouvert sur la mer. Ce sont des paramètres visuels, pas une étude photométrique. Aucun CH5Z, CPZ slot 1, LPZ slot 2 ou matériel modifié.
+
+Preuves : apps/showcase/docs/verification/2026-11-29-my-jewel-daylight/. Adresse : https://crestrongui.vercel.app/interfaces/yacht/my-jewel/phone.
+
+
+## 2.3.51 — 29 novembre 2026 — M/Y Jewel : calage des trois vitrages du carré
+
+Relevé des bords intérieurs de la photo Dining en pixels 1672 × 941. Les trois occultations suivent maintenant les joints des vitrages : limites hautes abaissées à leur place, bas gauche prolongé jusqu'au joint, bord droit du vitrage central recouvert. Un contour fixe avec angles arrondis contient la toile et sa barre de charge dans chaque vitrage, pour les stores bateau comme pour les rideaux. Les autres pièces et le moteur de déplacement ne changent pas. Les coordonnées sont aussi utilisées par le masque de lumière naturelle. Preuves : apps/showcase/docs/verification/2026-11-29-my-jewel-dining-fit/. Aucun changement matériel ni archive Crestron.
+
+
+## 2.3.52 — 29 novembre 2026 — M/Y Jewel : arrondis du bureau capitaine
+
+Les occultations du bureau sont contenues dans un contour de vitrage à courbes cubiques, relevé sur les joints de la photo. Les angles haut gauche et bas gauche laissent désormais visibles les arrondis du cadre ; la barre basse suit le même clip. Le contour fixe utilisé pour le carré est réutilisé comme composant commun sans changer ses coordonnées. Les déplacements, les réglages électriques et la variation de lumière naturelle sont conservés. Preuves : apps/showcase/docs/verification/2026-11-29-my-jewel-office-fit/. Aucun changement matériel.
+
+
+## 2.3.54 — 29 novembre 2026 — M/Y Asteria : 38 vues photographiques
+
+Publication autorisée par Donatien après validation de l’aperçu. Le yacht entier et les 37 espaces utilisent exclusivement des images photoréalistes, avec fondus et zoom par recadrage. Canvas 2D à la demande, cache limité à trois vues, bitmaps évincés fermés et chargements obsolètes annulés. GUI, scènes, couleurs et 40 circuits extérieurs conservés ; éclairage de démonstration par couches 2D. Aucun modèle 3D ou WebGL chargé pour Asteria. Les autres projets sont préservés. Prépublication : 13 contrôles fonctionnels, 342 cadrages et trois mesures locales à 59,888 i/s ; résultats historiques de la recette approuvée, vérifications de publication consignées séparément dans docs/verification/2026-11-29-yacht-photo-only/RELEASE.md. Showcase uniquement ; aucun CH5Z, CPZ slot 1, LPZ slot 2 ou matériel modifié.
+
+
+## 29/11/2026 — M/Y Asteria 2.3.54 publié et vérifié
+
+Commit applicatif 6d623aa publié par main → Vercel crestrongui, état READY. 38 vues sélectionnées sur le site public, GUI intérieure/extérieure et trois thèmes vérifiés ; 235 fichiers HTTP 200 avec SHA-256 conformes, console vide. Mesure locale du candidat : 59,854 i/s. Preuves : apps/showcase/docs/verification/2026-11-29-yacht-photo-only/RELEASE.md. Aucun déploiement matériel.
+
+## 2.3.55 — 29 novembre 2026 — M/Y Jewel : textile Riviera ivoire perle
+
+Matière native SVG inspirée d'un lin-soie ivoire perle : micrograin déterministe, trame irrégulière discrète, reflet satiné léger, plis bateau à ombres douces. Les rideaux reçoivent des plis plus amples proportionnés à la largeur de chaque vitrage ; le blackout conserve une finition mate coordonnée. Les aperçus du GUI reprennent cette matière. Trois propositions comparées : ivoire perle (retenu par défaut), champagne plus brillant, pierre plus mat. Les variantes sont des captures de conception, sans ajout de sélecteur dans le GUI.
+
+Géométries et fonction de déplacement identiques aux sources validées, contours de vitrages conservés, variation de lumière et réglages électriques inchangés. Grain fixe sans animation ; stabilité et fluidité vérifiées. Preuves : apps/showcase/docs/verification/2026-11-29-my-jewel-textile/. Aucun média externe ni changement matériel.
+
+
+## M/Y Jewel 2.3.56 — rideaux ivoire perle
+Les quatre pièces à rideaux (Living, Dining, Master, Bedroom) conservent un nombre fixe de plis projetés sur leurs vitrages. Leur largeur suit 8 + 0,92 × position en pourcentage ; paquet à droite de 8 % à 0, déploiement intégral à 100. Le GUI utilise le même intervalle et une texture proportionnelle à la largeur. Grain et palette 2.3.55 conservés. Aucun changement des joins, automates, CH5Z, CPZ ou LPZ.

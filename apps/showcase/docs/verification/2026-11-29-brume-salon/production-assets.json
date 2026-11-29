@@ -1,0 +1,36 @@
+[
+  {
+    "path": "app.js",
+    "bytes": 76661,
+    "sha256": "3e0fa95be77f19d6a519757cb270e0cd9dc6439f686bc578aaf5fabaf3759bcf",
+    "matches": false,
+    "matchesNormalizedText": true
+  },
+  {
+    "path": "mist-scene.js",
+    "bytes": 3732,
+    "sha256": "151f0db72048a92a4163f1ca05b0b6a1e72a66f57ee169949239a27fc1f2a5ac",
+    "matches": true,
+    "matchesNormalizedText": true
+  },
+  {
+    "path": "landscape-scene.js",
+    "bytes": 4573,
+    "sha256": "d915e33ff3cba800e9cfb75c341cbb1f46d9681b32e2ec5c76a637f0dd3bc9e5",
+    "matches": false,
+    "matchesNormalizedText": true
+  },
+  {
+    "path": "tv-broadcast.js",
+    "bytes": 5001,
+    "sha256": "08134ac2e03925942215d328978c7325d29c9da60e8222f54b0afa65d251ff5a",
+    "matches": false,
+    "matchesNormalizedText": true
+  },
+  {
+    "path": "assets/video/landscape-living-loop-v5.mp4",
+    "bytes": 1467591,
+    "sha256": "9ca97790dbbdd05689d96df1d5f8efe0b337af006f7bebdd0676078d099e89f3",
+    "matches": true
+  }
+]

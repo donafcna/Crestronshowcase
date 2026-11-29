@@ -1,0 +1,94 @@
+{
+  "continuity": [
+    {
+      "step": "exterior",
+      "streams": [
+        {
+          "paused": false,
+          "programme": "football-loop",
+          "ready": 4,
+          "time": 8.6079
+        },
+        {
+          "paused": false,
+          "programme": "journal-tv",
+          "ready": 4,
+          "time": 3.4811
+        }
+      ],
+      "screens": [
+        {
+          "programme": "journal-tv",
+          "room": "Living",
+          "source": "swisscom"
+        },
+        {
+          "programme": "football-loop",
+          "room": "Cinema",
+          "source": "apple"
+        }
+      ]
+    },
+    {
+      "step": "living",
+      "screen": {
+        "programme": "journal-tv",
+        "source": "swisscom"
+      },
+      "streams": [
+        {
+          "paused": true,
+          "programme": "football-loop",
+          "time": 9.4
+        },
+        {
+          "paused": false,
+          "programme": "journal-tv",
+          "time": 1.8265
+        }
+      ],
+      "sourceLabel": true
+    }
+  ],
+  "formatChecks": [
+    {
+      "format": "TSW panel",
+      "sourceSelected": "true"
+    },
+    {
+      "format": "PC / Xpanel",
+      "sourceSelected": "true"
+    },
+    {
+      "format": "Tablet",
+      "sourceSelected": "true"
+    },
+    {
+      "format": "Smartphone",
+      "sourceSelected": "true"
+    }
+  ],
+  "themeChecks": [
+    {
+      "theme": "Sombre",
+      "sourceSelected": "true"
+    },
+    {
+      "theme": "Clair",
+      "sourceSelected": "true"
+    },
+    {
+      "theme": "Verre",
+      "sourceSelected": "true"
+    }
+  ],
+  "checks": {
+    "pause": true,
+    "powerOffExterior": true,
+    "cinemaAppleSelected": true,
+    "appleMenu": true,
+    "appleReturnFootball": true,
+    "resetDefaults": true,
+    "sourceSwitch": true
+  }
+}

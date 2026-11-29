@@ -1,0 +1,20 @@
+[
+  {
+    "path": "assets/video/landscape-master-loop-v5.mp4",
+    "matches": true,
+    "sha256": "a78c3b86ee7eb8d8b279d9a00294463ace0b087f3215a9e8ef02268310cb3bd1",
+    "bytes": 3696445
+  },
+  {
+    "path": "assets/video/master-foliage-mask-v5.png",
+    "matches": true,
+    "sha256": "0cab5d7bf9a5c1fa881ee8c3ecf67c89468d1081e231ce402c983ddb5e0f7251",
+    "bytes": 55027
+  },
+  {
+    "path": "landscape-scene.js",
+    "matches": true,
+    "sha256": "43a8af15031d5b0525df0b6cb31b9beb7db0401be13d445be935c72f2d83b49c",
+    "bytes": 5009
+  }
+]

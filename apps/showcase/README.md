@@ -967,3 +967,76 @@ Cadence aller59,46–59,89 i/s, intervalle maximal33,6 ms ; retours max17,5 ms. 
 ## 29/11/2026 — Survol fenêtres Villa FTV, publication autorisée
 
 Cadre #E6CC94 2 px et fondu .25 s repris du style Villa Stark. Onze baies visibles délimitées ; même attribution de pièce au survol et au clic. Cadre masqué au clic et hors fenêtre. Publication du lot local Villa FTV autorisée par Donatien ; essais HD rejetés non intégrés.
+
+## 2.3.47 — 29 novembre 2026 — M/Y Jewel : lumière naturelle et occultations
+
+Les positions des stores et rideaux réduisent progressivement la lumière du jour, sans modifier les réglages ni la contribution des circuits électriques. Le shader décompose la photo en ambiance naturelle et lumière électrique, atténue la première, puis conserve les émissions, intensités et couleurs des spots et LED. Les vitrages, la mer et les TV sont protégés ; leurs encadrements intérieurs sont atténués avec la pièce. Le textile s'assombrit aussi. Les positions intermédiaires et l'arrêt immobilisent immédiatement la luminosité. WebGL et repli Canvas suivent la même composition.
+
+Choix de démonstration : une toile bateau laisse passer davantage de jour qu'un blackout ou rideau ; la combinaison des deux multiplie leurs transmissions. Un remplissage de présentation maintient la lisibilité à fermeture complète : plancher de 24 % pour les intérieurs, 55 % au pont arrière, 82 % au Beach Club ouvert sur la mer. Ce sont des paramètres visuels, pas une étude photométrique. Aucun CH5Z, CPZ slot 1, LPZ slot 2 ou matériel modifié.
+
+Preuves : docs/verification/2026-11-29-my-jewel-daylight/. Adresse : https://crestrongui.vercel.app/interfaces/yacht/my-jewel/phone.
+## 29/11/2026 — Villa Stark : démarrage du match en entrant au cinéma
+
+Chaque entrée dans Cinema sélectionne Swisscom TV et relance le match sans pause. Les instantanés du fond synchronisé ne modifient pas la source ; le choix manuel Apple TV reste possible tant que la pièce ne change pas. Living conserve son journal et son feu filmé. Vérification navigateur : première entrée sans commande TV puis deux alternances Cinema/Living, images des programmes et du feu évolutives, aucune erreur JavaScript. Aucun nouveau crédit Runway.
+
+
+## 29/11/2026 — Villa Stark 2.3.48 : brume, brise du salon et programmes TV
+
+La brume extérieure varie lentement en transmission sur un cycle de 80 secondes, dans un masque du relief qui exclut le toit. Le feuillage du salon reprend un flux irrégulier extrait du média existant, stabilisé spatialement et temporellement ; les troncs, pierres et montants sont verrouillés.
+
+Les écrans partagent leurs lecteurs entre vue globale et zoom : Swisscom TV diffuse le journal au salon, Apple TV le football au cinéma, en boucle par défaut. Le GUI indique la source, conserve la pause et l’arrêt explicites ; Menu retrouve la simulation tvOS. Recette locale : continuité au zoom, pause, arrêt, sources, réinitialisation, quatre supports et trois thèmes. Mesures et captures : `docs/verification/2026-11-29-brume-salon`. Build et lint validés.
+
+
+## 29/11/2026 — Villa Stark 2.3.49 : végétation de la cuisine
+
+Le calque vidéo de la cuisine possède désormais un masque alpha réservé aux feuillages, avec exclusion stricte du pilier en pierre, des montants et des troncs. La photo originale reste visible dans ces zones fixes, y compris après compression vidéo. Le mouvement régulier v4 est remplacé par des rafales corrélées interpolées sur 48 secondes, avec réponse différée de chaque groupe de branches et amplitude limitée. Sources, commandes et autres pièces conservées. Preuves : `docs/verification/2026-11-29-cuisine-vegetation`.
+
+
+## 29/11/2026 — Villa Stark 2.3.50 : troncs et végétation de la salle à manger
+
+Masque alpha précis combiné aux vitres et objets au premier plan ; les troncs, dont le petit bouleau derrière la suspension, restent photographiques. Vent partagé par les groupes de branches et les massifs, réponse locale réduite, boucle lente de 48 secondes. Remplace l’ondulation régulière v4 de Dining. Cuisine v5 conservée. Vérifications : `docs/verification/2026-11-29-salle-manger-vegetation`.
+
+## 2.3.51 — 29 novembre 2026 — M/Y Jewel : calage des trois vitrages du carré
+
+Relevé des bords intérieurs de la photo Dining en pixels 1672 × 941. Les trois occultations suivent maintenant les joints des vitrages : limites hautes abaissées à leur place, bas gauche prolongé jusqu'au joint, bord droit du vitrage central recouvert. Un contour fixe avec angles arrondis contient la toile et sa barre de charge dans chaque vitrage, pour les stores bateau comme pour les rideaux. Les autres pièces et le moteur de déplacement ne changent pas. Les coordonnées sont aussi utilisées par le masque de lumière naturelle. Preuves : docs/verification/2026-11-29-my-jewel-dining-fit/. Aucun changement matériel ni archive Crestron.
+
+
+## 29/11/2026 — Villa Stark 2.3.52 : mouvement de la végétation de la suite
+
+Suite parentale : remplacement du vent sinusoïdal v4 par des rafales corrélées sur 48 secondes, graminées et arbustes ancrés au pied, support lissé pour conserver la cohérence des branches. Masque alpha réservé au feuillage ; troncs, fourches, pierres, marches et mobilier restent photographiques. Preuves : `docs/verification/2026-11-29-suite-vegetation`.
+
+## 2.3.52 — 29 novembre 2026 — M/Y Jewel : arrondis du bureau capitaine
+
+Les occultations du bureau sont contenues dans un contour de vitrage à courbes cubiques, relevé sur les joints de la photo. Les angles haut gauche et bas gauche laissent désormais visibles les arrondis du cadre ; la barre basse suit le même clip. Le contour fixe utilisé pour le carré est réutilisé comme composant commun sans changer ses coordonnées. Les déplacements, les réglages électriques et la variation de lumière naturelle sont conservés. Preuves : docs/verification/2026-11-29-my-jewel-office-fit/. Aucun changement matériel.
+
+
+## 29/11/2026 — Villa Stark 2.3.53 : brise visible dans la suite
+
+Amplitude de la suite parentale multipliée par quatre : le mouvement doit rester observable à l’échelle de la page, sans accélérer la brise. Ancrages, masque alpha et éléments rigides conservés. Nouveau média Master v6. Preuves : `docs/verification/2026-11-29-suite-brise-visible`.
+
+
+## 2.3.54 — 29 novembre 2026 — M/Y Asteria : 38 vues photographiques
+
+Publication autorisée par Donatien après validation de l’aperçu. Le yacht entier et les 37 espaces utilisent exclusivement des images photoréalistes, avec fondus et zoom par recadrage. Canvas 2D à la demande, cache limité à trois vues, bitmaps évincés fermés et chargements obsolètes annulés. GUI, scènes, couleurs et 40 circuits extérieurs conservés ; éclairage de démonstration par couches 2D. Aucun modèle 3D ou WebGL chargé pour Asteria. Les autres projets sont préservés. Prépublication : 13 contrôles fonctionnels, 342 cadrages et trois mesures locales à 59,888 i/s ; résultats historiques de la recette approuvée, vérifications de publication consignées séparément dans docs/verification/2026-11-29-yacht-photo-only/RELEASE.md. Showcase uniquement ; aucun CH5Z, CPZ slot 1, LPZ slot 2 ou matériel modifié.
+
+
+## 29/11/2026 — M/Y Asteria 2.3.54 publié et vérifié
+
+Commit applicatif 6d623aa publié par main → Vercel crestrongui, état READY. 38 vues sélectionnées sur le site public, GUI intérieure/extérieure et trois thèmes vérifiés ; 235 fichiers HTTP 200 avec SHA-256 conformes, console vide. Mesure locale du candidat : 59,854 i/s. Preuves : apps/showcase/docs/verification/2026-11-29-yacht-photo-only/RELEASE.md. Aucun déploiement matériel.
+
+## 2.3.55 — 29 novembre 2026 — M/Y Jewel : textile Riviera ivoire perle
+
+Matière native SVG inspirée d'un lin-soie ivoire perle : micrograin déterministe, trame irrégulière discrète, reflet satiné léger, plis bateau à ombres douces. Les rideaux reçoivent des plis plus amples proportionnés à la largeur de chaque vitrage ; le blackout conserve une finition mate coordonnée. Les aperçus du GUI reprennent cette matière. Trois propositions comparées : ivoire perle (retenu par défaut), champagne plus brillant, pierre plus mat. Les variantes sont des captures de conception, sans ajout de sélecteur dans le GUI.
+
+Géométries et fonction de déplacement identiques aux sources validées, contours de vitrages conservés, variation de lumière et réglages électriques inchangés. Grain fixe sans animation ; stabilité et fluidité vérifiées. Preuves : docs/verification/2026-11-29-my-jewel-textile/. Aucun média externe ni changement matériel.
+
+
+## 2.3.56 — M/Y Jewel : plis des rideaux
+
+Les plis du tissu ivoire perle se compriment avec le déplacement vers la droite et se déploient à la fermeture. Le nombre de plis reste constant ; un paquet de 8 % reste visible à l’ouverture complète. Les aperçus du GUI suivent la même compression. Arrêt et reprise utilisent la position moteur existante. Les stores bateaux, masques des fenêtres et réglages des éclairages sont conservés.
+
+## 29/11/2026 — Villa Stark 2.3.57 : végétations visibles dans toutes les vues
+
+Nouvelles boucles de feuillage cohérent de 48 secondes pour les pièces donnant sur le jardin, la piscine et la vue générale. Suite parentale v6 conservée. Masques alpha propres à chaque photo : troncs, minéral, montants et mobilier fixes. La vue générale sépare désormais atmosphère/eau et feuillage ; la piscine reçoit son propre paysage animé.
+
+Recette : dix médias décodés, mouvement P90 3,55–5,75 px à 720p, trente références rigides identiques entre captures navigateur ; lecture effective dans chaque vue et pause des vues masquées. Quatre supports et trois thèmes parcourus. Build/lint passés. Voir `docs/verification/2026-11-29-toutes-vegetations`.

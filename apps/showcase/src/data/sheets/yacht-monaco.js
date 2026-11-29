@@ -1,12 +1,12 @@
-// Auralis / Asteria: TSW HTML/CSS controls and showcase 3D.
+// M/Y Asteria: photographic showcase and GUI controls.
 export default {
   "fr": {
-    "intro": "Concept de superyacht avec silhouette extérieure affinée, salons, cabines et espaces de vie répartis sur cinq ponts. Les commandes d’éclairage par espace et les scènes globales modifient la 3D. Versions dalle, iPad, XPanel et iPhone ; simulation sans connexion à un yacht réel. Sur la dalle TSW, les niveaux et espaces sont représentés en HTML/CSS, sans chargement du modèle 3D. Les cartes affichent le niveau moyen des circuits de l’espace ; scènes, musique et ambiances restent pilotables. La 3D accompagne la présentation Smartphone et reste disponible sur tablette.",
+    "intro": "Concept de superyacht : 38 vues photoréalistes du yacht entier et de ses 37 espaces. Scènes, couleurs, circuits intérieurs et 40 circuits extérieurs sont reliés aux images. Transitions par fondu et zoom par recadrage, sans modèle 3D. Simulation sans connexion à un yacht réel.",
     "sections": [
       {
         "title": "Éclairage et scènes",
         "image": "/sheets/yacht-monaco/01-light.png",
-        "text": "Choisissez un espace, puis une scène globale ou les circuits individuels. Les niveaux se reflètent dans la vue 3D. Sur la dalle TSW, les niveaux et espaces sont représentés en HTML/CSS, sans chargement du modèle 3D. Les cartes affichent le niveau moyen des circuits de l’espace ; scènes, musique et ambiances restent pilotables. La 3D accompagne la présentation Smartphone et reste disponible sur tablette.",
+        "text": "Choisissez un espace, puis une scène ou les circuits individuels. L’éclairage de démonstration varie progressivement par couches 2D sur la photographie.",
         "buttons": [
           [
             "Espace sélectionné",
@@ -39,56 +39,38 @@ export default {
         "buttons": []
       },
       {
-        "title": "Exploration 3D sur tablette",
-        "image": "/sheets/yacht-monaco/04-3d.png",
-        "text": "Sur tablette, choisissez un niveau puis tournez ou zoomez le modèle. Sur la dalle TSW, utilisez les cartes des espaces.",
+        "title": "Vues photographiques sur tablette",
+        "image": "/sheets/yacht-monaco/04-photos.jpg",
+        "text": "Lorsque la visite est affichée sur tablette, choisissez un espace puis zoomez et recadrez son image. La dalle TSW conserve ses cartes d’espaces HTML/CSS.",
         "buttons": []
       },
       {
         "title": "Version iPhone",
-        "image": "/sheets/yacht-monaco/05-iphone.png",
-        "portrait": true,
-        "text": "Navigation tactile inférieure et page 3D agrandie. Les commandes restent identiques sur les différents supports.",
-        "buttons": [
-          [
-            "Lumière / Musique / Ambiances / Vue 3D",
-            "Ouvre la page correspondante."
-          ]
-        ]
+        "image": "/sheets/yacht-monaco/05-photo-gui.jpg",
+        "text": "Commandes tactiles d’éclairage, de musique et d’ambiance. La sélection d’un espace pilote aussi la photographie présentée en arrière-plan.",
+        "buttons": []
       },
       {
-        "title": "Smartphone et décor 3D",
-        "text": "Dans la page Smartphone du showcase, la modélisation occupe l’arrière-plan et le châssis reste à gauche. Choisir un espace ou régler son éclairage agit sur ce décor. La molette permet de revenir à la vue d’ensemble, puis à l’espace sélectionné.",
-        "image": "/sheets/yacht-monaco/06-background.png",
+        "title": "Smartphone et décor photographique",
+        "text": "Le yacht entier et chacun des 37 espaces disposent de leur image. La sélection, les fondus et le zoom restent photographiques. La GUI conserve ses scènes, couleurs et circuits.",
+        "image": "/sheets/yacht-monaco/06-photo-background.jpg",
         "buttons": []
       },
       {
         "title": "Dalle TSW : espaces et commandes",
-        "text": "Sur la dalle TSW, les niveaux et espaces sont représentés en HTML/CSS, sans chargement du modèle 3D. Les cartes affichent le niveau moyen des circuits de l’espace ; scènes, musique et ambiances restent pilotables. La 3D accompagne la présentation Smartphone et reste disponible sur tablette.",
+        "text": "Les cartes HTML/CSS affichent les espaces et leurs niveaux moyens. Scènes, musique et ambiances restent pilotables. La visite photographique accompagne le smartphone et reste disponible dans la vue intégrée optionnelle.",
         "image": "/sheets/yacht-monaco/07-panel.png",
-        "buttons": []
-      },
-      {
-        "title": "Passages latéraux sur les cinq ponts",
-        "text": "La maquette conceptuelle réserve deux passages continus, bâbord et tribord, sur chacun des cinq ponts. Les pièces et le mobilier sont reculés pour libérer ces circulations ; leur largeur de démonstration est de 1,05 m. Il ne s’agit pas d’un plan naval d’exécution.",
-        "image": "/sheets/yacht-monaco/08-passages.png",
-        "buttons": []
-      },
-      {
-        "title": "Mer animée",
-        "image": "/sheets/yacht-monaco/09-sea.webp",
-        "text": "Une houle douce et de petites rides animent les reflets du ciel autour de la coque. Les scènes du GUI modifient uniquement les éclairages du yacht ; la mer et le ciel conservent leur ambiance. Les mouvements réduits arrêtent l’animation.",
         "buttons": []
       }
     ]
   },
   "en": {
-    "intro": "Superyacht concept with a refined exterior silhouette, lounges, cabins and living spaces across five decks. Per-space lighting controls and global scenes update the 3D model. Wall panel, iPad, XPanel and iPhone layouts; simulation without a connection to a real yacht. The TSW panel presents levels and spaces in HTML/CSS, without loading the 3D model. Cards display the average lighting circuit level for each space; scenes, music and ambience remain available. 3D accompanies the Smartphone showcase and remains available on tablets.",
+    "intro": "Superyacht concept: 38 photorealistic views covering the whole yacht and its 37 spaces. Scenes, colours, interior circuits and 40 exterior circuits control the images. Crossfade transitions and image crop zoom, without a 3D model. Simulation with no connection to a real yacht.",
     "sections": [
       {
         "title": "Lighting and scenes",
         "image": "/sheets/yacht-monaco/01-light.png",
-        "text": "Choose a space, then a global scene or individual lighting circuits. The levels are reflected in the 3D view. The TSW panel presents levels and spaces in HTML/CSS, without loading the 3D model. Cards display the average lighting circuit level for each space; scenes, music and ambience remain available. 3D accompanies the Smartphone showcase and remains available on tablets.",
+        "text": "Choose a space, then a scene or individual circuits. Demonstration lighting changes smoothly through 2D layers on the photograph.",
         "buttons": [
           [
             "Selected space",
@@ -121,56 +103,38 @@ export default {
         "buttons": []
       },
       {
-        "title": "3D exploration on tablets",
-        "image": "/sheets/yacht-monaco/04-3d.png",
-        "text": "On tablets, select a level and rotate or zoom the model. On the TSW panel, use the space cards.",
+        "title": "Photographic views on tablet",
+        "image": "/sheets/yacht-monaco/04-photos.jpg",
+        "text": "When the tablet tour is displayed, choose a space and zoom or reframe its image. The TSW panel retains its HTML/CSS space cards.",
         "buttons": []
       },
       {
         "title": "iPhone layout",
-        "image": "/sheets/yacht-monaco/05-iphone.png",
-        "portrait": true,
-        "text": "Bottom touch navigation and an expanded 3D page. The same controls are available on the different devices.",
-        "buttons": [
-          [
-            "Light / Music / Ambience / 3D",
-            "Opens the corresponding page."
-          ]
-        ]
+        "image": "/sheets/yacht-monaco/05-photo-gui.jpg",
+        "text": "Touch controls for lighting, music and ambience. Selecting a space also controls the photograph displayed in the background.",
+        "buttons": []
       },
       {
-        "title": "Smartphone and 3D background",
-        "text": "On the showcase Smartphone page, the model fills the background while the chassis stays on the left. Selecting a space or adjusting its lighting updates the scene. Use the wheel to switch to the overview and back to the selected space.",
-        "image": "/sheets/yacht-monaco/06-background.png",
+        "title": "Smartphone and photographic background",
+        "text": "The whole yacht and each of its 37 spaces have their own image. Selection, crossfades and zoom remain photographic. GUI scenes, colours and circuits remain available.",
+        "image": "/sheets/yacht-monaco/06-photo-background.jpg",
         "buttons": []
       },
       {
         "title": "TSW panel: spaces and controls",
-        "text": "The TSW panel presents levels and spaces in HTML/CSS, without loading the 3D model. Cards display the average lighting circuit level for each space; scenes, music and ambience remain available. 3D accompanies the Smartphone showcase and remains available on tablets.",
+        "text": "HTML/CSS cards show spaces and their average lighting levels. Scenes, music and ambience remain available. The photographic tour accompanies the smartphone and remains available in the optional embedded view.",
         "image": "/sheets/yacht-monaco/07-panel.png",
-        "buttons": []
-      },
-      {
-        "title": "Side passages on all five decks",
-        "text": "The conceptual model reserves continuous port and starboard passages on all five decks. Rooms and furnishings are inset to keep these routes clear; their demonstration width is 1.05 m. This is not an as-built naval plan.",
-        "image": "/sheets/yacht-monaco/08-passages.png",
-        "buttons": []
-      },
-      {
-        "title": "Animated sea",
-        "image": "/sheets/yacht-monaco/09-sea.webp",
-        "text": "Gentle swells and small ripples animate sky reflections around the hull. GUI scenes change only the yacht lighting; the sea and sky keep their current ambience. Reduced motion stops the animation.",
         "buttons": []
       }
     ]
   },
   "de": {
-    "intro": "Superyachtkonzept mit schlanker Außenansicht, Salons, Kabinen und Aufenthaltsbereichen auf fünf Decks. Raumweise Lichtsteuerung und globale Szenen aktualisieren das 3D-Modell. Ansichten für Wandpanel, iPad, XPanel und iPhone; Simulation ohne Verbindung zu einer realen Yacht. Das TSW-Panel zeigt Ebenen und Räume mit HTML/CSS, ohne das 3D-Modell zu laden. Die Karten zeigen den Mittelwert der Lichtkreise je Raum; Szenen, Musik und Ambiente bleiben bedienbar. Die 3D-Ansicht begleitet den Smartphone-Showcase und bleibt auf Tablets verfügbar.",
+    "intro": "Superyacht-Konzept: 38 fotorealistische Ansichten der gesamten Yacht und ihrer 37 Bereiche. Szenen, Farben, Innenlichtkreise und 40 Außenlichtkreise steuern die Bilder. Überblendungen und Zoom durch Bildausschnitt, ohne 3D-Modell. Simulation ohne Verbindung zu einer echten Yacht.",
     "sections": [
       {
-        "title": "Beleuchtung und Szenen",
+        "title": "Licht und Szenen",
         "image": "/sheets/yacht-monaco/01-light.png",
-        "text": "Wählen Sie einen Raum, dann eine globale Szene oder einzelne Lichtkreise. Die Werte werden in der 3D-Ansicht dargestellt. Das TSW-Panel zeigt Ebenen und Räume mit HTML/CSS, ohne das 3D-Modell zu laden. Die Karten zeigen den Mittelwert der Lichtkreise je Raum; Szenen, Musik und Ambiente bleiben bedienbar. Die 3D-Ansicht begleitet den Smartphone-Showcase und bleibt auf Tablets verfügbar.",
+        "text": "Wählen Sie einen Bereich und anschließend eine Szene oder einzelne Lichtkreise. Die simulierte Beleuchtung verändert sich weich über 2D-Ebenen im Foto.",
         "buttons": [
           [
             "Raumauswahl",
@@ -203,45 +167,27 @@ export default {
         "buttons": []
       },
       {
-        "title": "3D-Erkundung auf Tablets",
-        "image": "/sheets/yacht-monaco/04-3d.png",
-        "text": "Auf Tablets wählen Sie eine Ebene und drehen oder zoomen das Modell. Auf dem TSW-Panel verwenden Sie die Raumkarten.",
+        "title": "Fotografische Ansichten auf Tablets",
+        "image": "/sheets/yacht-monaco/04-photos.jpg",
+        "text": "In der Tablet-Tour wählen Sie einen Bereich und vergrößern oder verschieben den Bildausschnitt. Das TSW-Panel behält seine HTML/CSS-Raumkarten.",
         "buttons": []
       },
       {
         "title": "iPhone-Ansicht",
-        "image": "/sheets/yacht-monaco/05-iphone.png",
-        "portrait": true,
-        "text": "Untere Touch-Navigation und vergrößerte 3D-Seite. Auf den verschiedenen Geräten stehen dieselben Funktionen bereit.",
-        "buttons": [
-          [
-            "Licht / Musik / Ambiente / 3D",
-            "Öffnet die entsprechende Seite."
-          ]
-        ]
+        "image": "/sheets/yacht-monaco/05-photo-gui.jpg",
+        "text": "Touch-Steuerung für Licht, Musik und Ambiente. Die Raumauswahl steuert auch das im Hintergrund angezeigte Foto.",
+        "buttons": []
       },
       {
-        "title": "Smartphone und 3D-Hintergrund",
-        "text": "Auf der Smartphone-Seite des Showcases füllt das Modell den Hintergrund; der Geräterahmen bleibt links. Raumauswahl und Lichtsteuerung wirken auf diese Szene. Mit dem Mausrad wechseln Sie zur Gesamtansicht und zurück zum ausgewählten Raum.",
-        "image": "/sheets/yacht-monaco/06-background.png",
+        "title": "Smartphone und fotografischer Hintergrund",
+        "text": "Die gesamte Yacht und jeder ihrer 37 Bereiche haben ein eigenes Bild. Auswahl, Überblendungen und Zoom bleiben fotografisch. GUI-Szenen, Farben und Lichtkreise bleiben verfügbar.",
+        "image": "/sheets/yacht-monaco/06-photo-background.jpg",
         "buttons": []
       },
       {
         "title": "TSW-Panel: Räume und Steuerung",
-        "text": "Das TSW-Panel zeigt Ebenen und Räume mit HTML/CSS, ohne das 3D-Modell zu laden. Die Karten zeigen den Mittelwert der Lichtkreise je Raum; Szenen, Musik und Ambiente bleiben bedienbar. Die 3D-Ansicht begleitet den Smartphone-Showcase und bleibt auf Tablets verfügbar.",
+        "text": "HTML/CSS-Karten zeigen Räume und ihre mittleren Lichtwerte. Szenen, Musik und Ambiente bleiben bedienbar. Die fotografische Tour begleitet das Smartphone und ist in der optionalen eingebetteten Ansicht verfügbar.",
         "image": "/sheets/yacht-monaco/07-panel.png",
-        "buttons": []
-      },
-      {
-        "title": "Seitliche Durchgänge auf allen fünf Decks",
-        "text": "Das Konzeptmodell bietet durchgehende Backbord- und Steuerbordgänge auf allen fünf Decks. Räume und Möbel sind nach innen versetzt; die angenommene Gangbreite beträgt 1,05 m. Dies ist kein Ausführungsplan für den Schiffbau.",
-        "image": "/sheets/yacht-monaco/08-passages.png",
-        "buttons": []
-      },
-      {
-        "title": "Animiertes Meer",
-        "image": "/sheets/yacht-monaco/09-sea.webp",
-        "text": "Sanfte Dünung und kleine Wellen bewegen die Himmelsreflexionen um den Rumpf. GUI-Szenen ändern nur die Yachtbeleuchtung; Meer und Himmel behalten ihre Umgebung. Bei reduzierter Bewegung stoppt die Animation.",
         "buttons": []
       }
     ]

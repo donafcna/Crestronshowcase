@@ -62,6 +62,9 @@ function defaults() {
     S.music[r.id] = { src: null, vol: 40, mute: false };
   });
   SHADE_ROOMS.forEach(id => (S.shades[id] = { pos: 0, blackout: { pos: 0 } }));
+  S.tv.routes={Living:'swisscom',Cinema:'apple'};S.tv.dev=null;
+  Object.assign(S.tv.swisscom,{power:true,ch:'1',paused:false});
+  Object.assign(S.tv.apple,{power:true,app:'Football',focus:0,paused:false});
 }
 defaults();
 
@@ -194,6 +197,7 @@ function buildHouse() {
 
 function renderHouse() {
   window.STARK_LANDSCAPE.exterior($("#houseStage"),!roomView);
+  window.STARK_MIST.render($("#houseStage"),!roomView);
   renderExteriorTV();
   window.STARK_EXTERIOR_FIRE.render(H.rooms.Living.win,!roomView && integrationMode!=='panel' && !['alloff','departure','night'].includes(S.scene) && Math.max(S.shades.Living.pos,shadeState('Living','blackout').pos)<100,H.rooms.Living.shade);
   if (!S.house.gateMotion) S.house.gatePosition = S.house.gate ? 1 : 0;
@@ -252,6 +256,11 @@ let roomView = null;
 let lastRoomView = null;
 function enterRoom(id, navigate = true) {
   if (backgroundOnly && !applyingSnapshot) { syncBus?.postMessage({ type: "command", action: "room", value: id }); return; }
+  if (id === "Living" && roomView !== id && !applyingSnapshot) {
+    S.tv.routes ||= {}; S.tv.routes.Living = "swisscom";
+    S.tv.swisscom.power = true; S.tv.swisscom.paused = false;
+    S.tv.swisscom.ch ||= "1";
+  }
   roomView = id;
   lastRoomView = id;
   const r = roomById[id], v = $("#roomView");
@@ -450,7 +459,8 @@ function renderPoolWheel(l){
 function renderRoomLights(pg, id) {
   const l = S.lights[id];
   if(id==='Pool')pg.classList.add('pool-light-controls');
-  pg.appendChild(btn("◀&nbsp; PLAN", "back-btn", () => (S.page = "lights")));
+  const source=roomById[id].tv?tvSourceForRoom(roomById[id]):null;
+  pg.appendChild(btn("◀&nbsp; PLAN"+(source?' · '+(source==='apple'?'APPLE TV':'SWISSCOM TV'):''), "back-btn", () => (S.page = "lights")));
   pg.classList.add("rl"); const g = card(40, 70, 600, null, "ENSEMBLE");
   const row = document.createElement("div"); row.className = "row";
   row.append(btn("TOUT ALLUMER", "lg", () => { l.strip = l.spots = "3000"; }, l.strip !== "off" && l.spots !== "off"), btn("TOUT ÉTEINDRE", "lg", () => { l.strip = l.spots = l.rgbw = "off"; }, !anyLight(id)));
@@ -532,14 +542,14 @@ function selectTVSource(source) {
   const id = roomById[roomView]?.tv ? roomView : source === "apple" ? "Cinema" : "Living";
   S.tv.routes ||= {}; S.tv.routes[id] = source; S.tv.dev = source;
   S.tv[source].power = true; S.tv[source].paused = false;
-  if (source === "swisscom") S.tv.swisscom.ch ||= "1"; else { S.tv.apple.app = "Apple TV"; S.tv.apple.focus = 0; }
+  if (source === "swisscom") S.tv.swisscom.ch ||= "1"; else { S.tv.apple.app = "Football"; S.tv.apple.focus = 0; }
   S.page = "tv:" + source; enterRoom(id, false);
 }
 let drawTVProgramme = null, tvBroadcast = null, tvEngineRequested = false, tvAnimation = 0, lastTVFrame = 0;
 function loadTVEngine() {
   if (tvEngineRequested) return;
   tvEngineRequested = true;
-  import("./tv-broadcast.js?v=football-fire-1").then(module=>{tvBroadcast=module.createTVBroadcast();}).catch(()=>{
+  import("./tv-broadcast.js?v=2.3.48").then(module=>{tvBroadcast=module.createTVBroadcast();}).catch(()=>{
     import("/plan3d/tv-programmes.js").then(module=>{drawTVProgramme=module.drawProgramme;}).catch(()=>{});
   });
 }
@@ -556,20 +566,18 @@ function renderExteriorTV(){
   const host=H.rooms[id].win;
   let video=exteriorTVs.get(id);
   if(!video){
-   video=document.createElement('video');video.className='exterior-tv-programme';video.dataset.room=id;
-   const programme=id==='Cinema'?'football-loop':'journal-tv';
-   video.src=`assets/video/${programme}.mp4`;video.poster=`assets/video/${programme}-poster.jpg`;video.dataset.programme=programme;
-   video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;video.preload='metadata';video.setAttribute('aria-hidden','true');
+   video=document.createElement('canvas');video.width=640;video.height=360;video.className='exterior-tv-programme';video.dataset.room=id;
+   video.setAttribute('aria-hidden','true');
    Object.assign(video.style,{position:'absolute',left:'0',top:'0',width:'100%',height:'100%',objectFit:'fill',pointerEvents:'none',transformOrigin:'0 0',background:'#030405'});
    host.insertBefore(video,H.rooms[id].shade);exteriorTVs.set(id,video);
   }
   const [wx,wy,ww,wh]=WIN[id],quad=corners.map(([x,y])=>[(x-wx)/ww,(y-wy)/wh]);
   video.style.transform='matrix3d('+tvPerspective(quad,host.clientWidth,host.clientHeight).join(',')+')';
-  const off=['alloff','departure','night'].includes(S.scene);
+  const source=tvSourceForRoom(roomById[id]);video.dataset.source=source;
+  const off=!S.tv[source].power;
   const active=!roomView&&!document.hidden&&!off&&Math.max(S.shades[id].pos,shadeState(id,'blackout').pos)<100;
   video.style.visibility=off?'hidden':'visible';video.dataset.active=String(active);
-  if(active&&video.paused)video.play().catch(()=>{});
-  else if(!active&&!video.paused)video.pause();
+  if(active)drawTVScreen(video,performance.now()/1000);
  }
 }
 document.addEventListener('visibilitychange',()=>{if(exteriorTVs.size)renderExteriorTV();});
@@ -585,14 +593,15 @@ function paintTVScreen(element, source) {
   drawTVScreen(element, performance.now()/1000);
 }
 function drawTVScreen(element, seconds) {
-  const canvas = element?.querySelector("canvas"), source = element?.dataset.source, tv = S.tv[source];
+  const canvas = element?.matches('canvas')?element:element?.querySelector("canvas"), source = element?.dataset.source, tv = S.tv[source];
   if (!canvas || !tv?.power || integrationMode === "panel") return;
-  if(tv.paused&&source!=="apple"){tvBroadcast?.setActive(false);return;}
+  if(tv.paused)return;
   loadTVEngine();
   const programmeSource = source === "apple" ? 1 : 2, channel = source === "swisscom" ? Number(tv.ch || 1) : 0;
   const ctx = canvas.getContext("2d");
   if (tvBroadcast) {
-    ctx.drawImage(tvBroadcast.render(source,seconds,channel,{...tv,room:roomView}),0,0,canvas.width,canvas.height);
+    const frame=tvBroadcast.render(source,seconds,channel,{...tv,room:roomView||element.dataset.room});
+    try{ctx.drawImage(frame,0,0,canvas.width,canvas.height);}catch{/* Poster may still be loading. */}
     element.dataset.renderer = tvBroadcast.renderer; element.dataset.programme = tvBroadcast.programme;
   } else if (drawTVProgramme) {
     ctx.save(); ctx.scale(canvas.width/1024,canvas.height/576); drawTVProgramme(ctx,programmeSource,seconds,channel); ctx.restore();
@@ -600,11 +609,11 @@ function drawTVScreen(element, seconds) {
   }
 }
 function animateTVScreens(now) {
-  const visibleTV=roomView&&roomById[roomView]?.tv&&S.tv[tvSourceForRoom(roomById[roomView])]?.power;
-  tvBroadcast?.setActive(!document.hidden&&!!visibleTV);
+  const screens=roomView?(roomById[roomView]?.tv?[$("#roomView .rv-tv")]:[]):[...exteriorTVs.values()].filter(e=>e.dataset.active==='true');
+  const programmes=screens.filter(e=>e&&S.tv[e.dataset.source]?.power&&!S.tv[e.dataset.source]?.paused).map(e=>e.dataset.source==='apple'?(S.tv.apple.app==='Football'?'football-loop':null):'journal-tv').filter(Boolean);
+  tvBroadcast?.setActive(!document.hidden,programmes);
   if (!document.hidden && now-lastTVFrame >= 1000/24 && integrationMode !== "panel") {
     lastTVFrame = now;
-    const screens = roomView ? [$("#roomView .rv-tv")] : [];
     screens.forEach(e=>drawTVScreen(e,now/1000));
   }
   tvAnimation = requestAnimationFrame(animateTVScreens);
@@ -642,11 +651,11 @@ function renderApple(pg) {
   const t = S.tv.apple;
   pg.appendChild(btn("◀&nbsp; TV", "back-btn", () => (S.page = "tv")));
   const nv = card(250, 60, 380, 520, "APPLE TV"); const dp = document.createElement("div"); dp.className = "dpad";
-  [["▲", "u"], ["▼", "d"], ["◀", "l"], ["▶", "r"], ["OK", "c"]].forEach(([k, cl]) => dp.appendChild(btn(k, cl, () => { t.power=true;t.focus=Math.max(0,Math.min(9,(t.focus||0)+({u:-5,d:5,l:-1,r:1}[cl]||0)));if(cl==="c")t.app=APPLE_TV_APPS[t.focus]; }))); nv.appendChild(dp);
-  const r2 = document.createElement("div"); r2.className = "row"; r2.style.marginTop = "30px"; r2.append(btn("MENU", "", () => { t.app = "Apple TV"; t.focus=0; }), btn("▶ ❚❚", "", () => { t.paused = !t.paused; }, !!t.paused), btn("TV", "", () => { t.app = "Apple TV"; t.focus=0; t.power = true; })); nv.appendChild(r2);
+  [["▲", "u"], ["▼", "d"], ["◀", "l"], ["▶", "r"], ["OK", "c"]].forEach(([k, cl]) => dp.appendChild(btn(k, cl, () => { t.power=true;t.app="Apple TV";t.focus=Math.max(0,Math.min(9,(t.focus||0)+({u:-5,d:5,l:-1,r:1}[cl]||0)));if(cl==="c")t.app=APPLE_TV_APPS[t.focus]; }))); nv.appendChild(dp);
+  const r2 = document.createElement("div"); r2.className = "row"; r2.style.marginTop = "30px"; r2.append(btn("MENU", "", () => { t.app = "Apple TV"; t.focus=0; }), btn("▶ ❚❚", "", () => { t.paused = !t.paused; }, !!t.paused), btn("TV", "", () => { t.app = "Football"; t.focus=0; t.power = true; })); nv.appendChild(r2);
   const st = document.createElement("div"); st.className = "tv-status"; st.innerHTML = `APP <b>${t.app || "—"}</b>`; nv.appendChild(st); pg.appendChild(nv);
   const vc = card(660, 60, 370, 520, "VOLUME"); const col = document.createElement("div"); col.style.cssText = "display:flex;flex-direction:column;gap:12px";
-  col.append(btn("VOL +", "", () => { t.vol = Math.min(100, t.vol + 5); }), Object.assign(document.createElement("div"), { className: "value", textContent: t.vol + " %", style: "text-align:center;font-size:36px" }), btn("VOL −", "", () => { t.vol = Math.max(0, t.vol - 5); }), btn("🔇 MUET", "", () => { t.mute = !t.mute; }, t.mute), btn("⏻ " + (t.power ? "MARCHE" : "ARRÊT"), t.power ? "green" : "red", () => { t.power = !t.power; if (!t.power) t.app = ""; }, t.power));
+  col.append(btn("VOL +", "", () => { t.vol = Math.min(100, t.vol + 5); }), Object.assign(document.createElement("div"), { className: "value", textContent: t.vol + " %", style: "text-align:center;font-size:36px" }), btn("VOL −", "", () => { t.vol = Math.max(0, t.vol - 5); }), btn("🔇 MUET", "", () => { t.mute = !t.mute; }, t.mute), btn("⏻ " + (t.power ? "MARCHE" : "ARRÊT"), t.power ? "green" : "red", () => { t.power = !t.power; if (!t.power) t.app = ""; else if(!t.app)t.app="Football"; }, t.power));
   vc.appendChild(col); pg.appendChild(vc);
 }
 
@@ -788,7 +797,7 @@ function intrusion() {
   else setTimeout(() => { z.open = false; render(); }, 6000);
   render();
 }
-function resetAll() { clearInterval(gateMotionTimer); clearTimeout(gateCloseTimer); lastRoomView = null; Object.values(shadeTimers).forEach(clearInterval); clearTimeout(announce.timer); $("#feedback").classList.remove("visible"); $("#feedback").textContent = ""; defaults(); S.house = { gate: false, garage: false, pool: false }; S.security = { mode: "disarmed", alarm: false, zones: ZONES.map(n => ({ name: n, open: false })) }; hangup(); S.tv.dev = null; S.tv.routes = {}; S.tv.swisscom.power = S.tv.apple.power = false; S.scene = null; S.page = "home"; render(); }
+function resetAll() { clearInterval(gateMotionTimer); clearTimeout(gateCloseTimer); lastRoomView = null; Object.values(shadeTimers).forEach(clearInterval); clearTimeout(announce.timer); $("#feedback").classList.remove("visible"); $("#feedback").textContent = ""; defaults(); S.house = { gate: false, garage: false, pool: false }; S.security = { mode: "disarmed", alarm: false, zones: ZONES.map(n => ({ name: n, open: false })) }; hangup(); S.tv.dev = null; S.scene = null; S.page = "home"; render(); }
 
 /* ---------------- horloge & simulation thermique ---------------- */
 function tickClock() {

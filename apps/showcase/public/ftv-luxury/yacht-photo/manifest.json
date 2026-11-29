@@ -1,0 +1,703 @@
+{
+  "version": "2026-11-29-photo-only-1",
+  "views": {
+    "all": {
+      "name": "Vue globale",
+      "files": [
+        "yacht-photo/all.webp",
+        "yacht-photo/all-cove.webp",
+        "yacht-photo/all-spot.webp",
+        "yacht-photo/all-accent.webp",
+        "yacht-photo/all-night.webp",
+        "yacht-photo/all-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "0": {
+      "name": "Beach club",
+      "files": [
+        "yacht-photo/0.webp",
+        "yacht-photo/0-cove.webp",
+        "yacht-photo/0-spot.webp",
+        "yacht-photo/0-accent.webp",
+        "yacht-photo/0-night.webp",
+        "yacht-photo/0-pool.webp"
+      ],
+      "lighting": "Paired photographic illumination references from validated lounge previews"
+    },
+    "1": {
+      "name": "Spa & massage",
+      "files": [
+        "yacht-photo/1.webp",
+        "yacht-photo/1-cove.webp",
+        "yacht-photo/1-spot.webp",
+        "yacht-photo/1-accent.webp",
+        "yacht-photo/1-night.webp",
+        "yacht-photo/1-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "2": {
+      "name": "Fitness",
+      "files": [
+        "yacht-photo/2.webp",
+        "yacht-photo/2-cove.webp",
+        "yacht-photo/2-spot.webp",
+        "yacht-photo/2-accent.webp",
+        "yacht-photo/2-night.webp",
+        "yacht-photo/2-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "3": {
+      "name": "Cinéma",
+      "files": [
+        "yacht-photo/3.webp",
+        "yacht-photo/3-cove.webp",
+        "yacht-photo/3-spot.webp",
+        "yacht-photo/3-accent.webp",
+        "yacht-photo/3-night.webp",
+        "yacht-photo/3-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "4": {
+      "name": "Machines",
+      "files": [
+        "yacht-photo/4.webp",
+        "yacht-photo/4-cove.webp",
+        "yacht-photo/4-spot.webp",
+        "yacht-photo/4-accent.webp",
+        "yacht-photo/4-night.webp",
+        "yacht-photo/4-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "5": {
+      "name": "Mess équipage",
+      "files": [
+        "yacht-photo/5.webp",
+        "yacht-photo/5-cove.webp",
+        "yacht-photo/5-spot.webp",
+        "yacht-photo/5-accent.webp",
+        "yacht-photo/5-night.webp",
+        "yacht-photo/5-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "6": {
+      "name": "Buanderie",
+      "files": [
+        "yacht-photo/6.webp",
+        "yacht-photo/6-cove.webp",
+        "yacht-photo/6-spot.webp",
+        "yacht-photo/6-accent.webp",
+        "yacht-photo/6-night.webp",
+        "yacht-photo/6-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "7": {
+      "name": "Cabines équipage",
+      "files": [
+        "yacht-photo/7.webp",
+        "yacht-photo/7-cove.webp",
+        "yacht-photo/7-spot.webp",
+        "yacht-photo/7-accent.webp",
+        "yacht-photo/7-night.webp",
+        "yacht-photo/7-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "8": {
+      "name": "Réserve & racks AV",
+      "files": [
+        "yacht-photo/8.webp",
+        "yacht-photo/8-cove.webp",
+        "yacht-photo/8-spot.webp",
+        "yacht-photo/8-accent.webp",
+        "yacht-photo/8-night.webp",
+        "yacht-photo/8-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "9": {
+      "name": "Équipage avant",
+      "files": [
+        "yacht-photo/9.webp",
+        "yacht-photo/9-cove.webp",
+        "yacht-photo/9-spot.webp",
+        "yacht-photo/9-accent.webp",
+        "yacht-photo/9-night.webp",
+        "yacht-photo/9-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "10": {
+      "name": "Terrasse arrière & bassin",
+      "files": [
+        "yacht-photo/10.webp",
+        "yacht-photo/10-cove.webp",
+        "yacht-photo/10-spot.webp",
+        "yacht-photo/10-accent.webp",
+        "yacht-photo/10-night.webp",
+        "yacht-photo/10-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "11": {
+      "name": "Grand salon",
+      "files": [
+        "yacht-photo/11.webp",
+        "yacht-photo/11-cove.webp",
+        "yacht-photo/11-spot.webp",
+        "yacht-photo/11-accent.webp",
+        "yacht-photo/11-night.webp",
+        "yacht-photo/11-pool.webp"
+      ],
+      "lighting": "Paired photographic illumination references from validated lounge previews"
+    },
+    "12": {
+      "name": "Salle à manger",
+      "files": [
+        "yacht-photo/12.webp",
+        "yacht-photo/12-cove.webp",
+        "yacht-photo/12-spot.webp",
+        "yacht-photo/12-accent.webp",
+        "yacht-photo/12-night.webp",
+        "yacht-photo/12-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "13": {
+      "name": "Atrium & escalier",
+      "files": [
+        "yacht-photo/13.webp",
+        "yacht-photo/13-cove.webp",
+        "yacht-photo/13-spot.webp",
+        "yacht-photo/13-accent.webp",
+        "yacht-photo/13-night.webp",
+        "yacht-photo/13-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "14": {
+      "name": "Cuisine principale",
+      "files": [
+        "yacht-photo/14.webp",
+        "yacht-photo/14-cove.webp",
+        "yacht-photo/14-spot.webp",
+        "yacht-photo/14-accent.webp",
+        "yacht-photo/14-night.webp",
+        "yacht-photo/14-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "15": {
+      "name": "Suite VIP",
+      "files": [
+        "yacht-photo/15.webp",
+        "yacht-photo/15-cove.webp",
+        "yacht-photo/15-spot.webp",
+        "yacht-photo/15-accent.webp",
+        "yacht-photo/15-night.webp",
+        "yacht-photo/15-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "16": {
+      "name": "Suite invités bâbord",
+      "files": [
+        "yacht-photo/16.webp",
+        "yacht-photo/16-cove.webp",
+        "yacht-photo/16-spot.webp",
+        "yacht-photo/16-accent.webp",
+        "yacht-photo/16-night.webp",
+        "yacht-photo/16-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "17": {
+      "name": "Suite invités tribord",
+      "files": [
+        "yacht-photo/17.webp",
+        "yacht-photo/17-cove.webp",
+        "yacht-photo/17-spot.webp",
+        "yacht-photo/17-accent.webp",
+        "yacht-photo/17-night.webp",
+        "yacht-photo/17-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "18": {
+      "name": "Salon avant",
+      "files": [
+        "yacht-photo/18.webp",
+        "yacht-photo/18-cove.webp",
+        "yacht-photo/18-spot.webp",
+        "yacht-photo/18-accent.webp",
+        "yacht-photo/18-night.webp",
+        "yacht-photo/18-pool.webp"
+      ],
+      "lighting": "Paired photographic illumination references from validated lounge previews"
+    },
+    "19": {
+      "name": "Dîner extérieur",
+      "files": [
+        "yacht-photo/19.webp",
+        "yacht-photo/19-cove.webp",
+        "yacht-photo/19-spot.webp",
+        "yacht-photo/19-accent.webp",
+        "yacht-photo/19-night.webp",
+        "yacht-photo/19-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "20": {
+      "name": "Sky lounge",
+      "files": [
+        "yacht-photo/20.webp",
+        "yacht-photo/20-cove.webp",
+        "yacht-photo/20-spot.webp",
+        "yacht-photo/20-accent.webp",
+        "yacht-photo/20-night.webp",
+        "yacht-photo/20-pool.webp"
+      ],
+      "lighting": "Paired photographic illumination references from validated lounge previews"
+    },
+    "21": {
+      "name": "Galerie centrale",
+      "files": [
+        "yacht-photo/21.webp",
+        "yacht-photo/21-cove.webp",
+        "yacht-photo/21-spot.webp",
+        "yacht-photo/21-accent.webp",
+        "yacht-photo/21-night.webp",
+        "yacht-photo/21-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "22": {
+      "name": "Suite propriétaire",
+      "files": [
+        "yacht-photo/22.webp",
+        "yacht-photo/22-cove.webp",
+        "yacht-photo/22-spot.webp",
+        "yacht-photo/22-accent.webp",
+        "yacht-photo/22-night.webp",
+        "yacht-photo/22-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "23": {
+      "name": "Salle de bain propriétaire",
+      "files": [
+        "yacht-photo/23.webp",
+        "yacht-photo/23-cove.webp",
+        "yacht-photo/23-spot.webp",
+        "yacht-photo/23-accent.webp",
+        "yacht-photo/23-night.webp",
+        "yacht-photo/23-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "24": {
+      "name": "Dressing propriétaire",
+      "files": [
+        "yacht-photo/24.webp",
+        "yacht-photo/24-cove.webp",
+        "yacht-photo/24-spot.webp",
+        "yacht-photo/24-accent.webp",
+        "yacht-photo/24-night.webp",
+        "yacht-photo/24-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "25": {
+      "name": "Suite familiale",
+      "files": [
+        "yacht-photo/25.webp",
+        "yacht-photo/25-cove.webp",
+        "yacht-photo/25-spot.webp",
+        "yacht-photo/25-accent.webp",
+        "yacht-photo/25-night.webp",
+        "yacht-photo/25-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "26": {
+      "name": "Terrasse privée & jacuzzi",
+      "files": [
+        "yacht-photo/26.webp",
+        "yacht-photo/26-cove.webp",
+        "yacht-photo/26-spot.webp",
+        "yacht-photo/26-accent.webp",
+        "yacht-photo/26-night.webp",
+        "yacht-photo/26-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "27": {
+      "name": "Terrasse panoramique",
+      "files": [
+        "yacht-photo/27.webp",
+        "yacht-photo/27-cove.webp",
+        "yacht-photo/27-spot.webp",
+        "yacht-photo/27-accent.webp",
+        "yacht-photo/27-night.webp",
+        "yacht-photo/27-pool.webp"
+      ],
+      "lighting": "Paired photographic illumination references from validated lounge previews"
+    },
+    "28": {
+      "name": "Salon observation",
+      "files": [
+        "yacht-photo/28.webp",
+        "yacht-photo/28-cove.webp",
+        "yacht-photo/28-spot.webp",
+        "yacht-photo/28-accent.webp",
+        "yacht-photo/28-night.webp",
+        "yacht-photo/28-pool.webp"
+      ],
+      "lighting": "Paired photographic illumination references from validated lounge previews"
+    },
+    "29": {
+      "name": "Lobby supérieur",
+      "files": [
+        "yacht-photo/29.webp",
+        "yacht-photo/29-cove.webp",
+        "yacht-photo/29-spot.webp",
+        "yacht-photo/29-accent.webp",
+        "yacht-photo/29-night.webp",
+        "yacht-photo/29-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "30": {
+      "name": "Cabine capitaine",
+      "files": [
+        "yacht-photo/30.webp",
+        "yacht-photo/30-cove.webp",
+        "yacht-photo/30-spot.webp",
+        "yacht-photo/30-accent.webp",
+        "yacht-photo/30-night.webp",
+        "yacht-photo/30-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "31": {
+      "name": "Bureau navigation",
+      "files": [
+        "yacht-photo/31.webp",
+        "yacht-photo/31-cove.webp",
+        "yacht-photo/31-spot.webp",
+        "yacht-photo/31-accent.webp",
+        "yacht-photo/31-night.webp",
+        "yacht-photo/31-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "32": {
+      "name": "Passerelle",
+      "files": [
+        "yacht-photo/32.webp",
+        "yacht-photo/32-cove.webp",
+        "yacht-photo/32-spot.webp",
+        "yacht-photo/32-accent.webp",
+        "yacht-photo/32-night.webp",
+        "yacht-photo/32-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "33": {
+      "name": "Solarium",
+      "files": [
+        "yacht-photo/33.webp",
+        "yacht-photo/33-cove.webp",
+        "yacht-photo/33-spot.webp",
+        "yacht-photo/33-accent.webp",
+        "yacht-photo/33-night.webp",
+        "yacht-photo/33-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "34": {
+      "name": "Bar & cuisine extérieure",
+      "files": [
+        "yacht-photo/34.webp",
+        "yacht-photo/34-cove.webp",
+        "yacht-photo/34-spot.webp",
+        "yacht-photo/34-accent.webp",
+        "yacht-photo/34-night.webp",
+        "yacht-photo/34-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    },
+    "35": {
+      "name": "Lounge couvert",
+      "files": [
+        "yacht-photo/35.webp",
+        "yacht-photo/35-cove.webp",
+        "yacht-photo/35-spot.webp",
+        "yacht-photo/35-accent.webp",
+        "yacht-photo/35-night.webp",
+        "yacht-photo/35-pool.webp"
+      ],
+      "lighting": "Paired photographic illumination references from validated lounge previews"
+    },
+    "36": {
+      "name": "Piscine du sun deck",
+      "files": [
+        "yacht-photo/36.webp",
+        "yacht-photo/36-cove.webp",
+        "yacht-photo/36-spot.webp",
+        "yacht-photo/36-accent.webp",
+        "yacht-photo/36-night.webp",
+        "yacht-photo/36-pool.webp"
+      ],
+      "lighting": "Original photograph with soft 2D relighting fields; not a physical lighting simulation"
+    }
+  },
+  "exterior": {
+    "name_port": [
+      0.32,
+      0.6,
+      0.018,
+      2.4
+    ],
+    "name_starboard": [
+      0.54,
+      0.54,
+      0.007,
+      1.2
+    ],
+    "name_stern": [
+      0.87,
+      0.67,
+      0.018,
+      1.5
+    ],
+    "underwater_port": [
+      0.4,
+      0.76,
+      0.065,
+      3.5
+    ],
+    "underwater_starboard": [
+      0.71,
+      0.7,
+      0.012,
+      1.3
+    ],
+    "underwater_stern": [
+      0.89,
+      0.78,
+      0.045,
+      2.0
+    ],
+    "underwater_bow": [
+      0.09,
+      0.64,
+      0.025,
+      1.5
+    ],
+    "led_swim": [
+      0.86,
+      0.71,
+      0.02,
+      3.4
+    ],
+    "led_main": [
+      0.47,
+      0.52,
+      0.016,
+      12.0
+    ],
+    "led_owner": [
+      0.49,
+      0.44,
+      0.014,
+      10.0
+    ],
+    "led_bridge": [
+      0.49,
+      0.36,
+      0.013,
+      9.0
+    ],
+    "led_sundeck": [
+      0.46,
+      0.29,
+      0.012,
+      6.0
+    ],
+    "led_roof": [
+      0.46,
+      0.25,
+      0.01,
+      4.0
+    ],
+    "walk_main_port": [
+      0.48,
+      0.54,
+      0.015,
+      8.0
+    ],
+    "walk_main_starboard": [
+      0.35,
+      0.45,
+      0.007,
+      2.0
+    ],
+    "walk_owner_port": [
+      0.52,
+      0.46,
+      0.013,
+      7.0
+    ],
+    "walk_owner_starboard": [
+      0.38,
+      0.39,
+      0.007,
+      2.0
+    ],
+    "walk_bridge_port": [
+      0.52,
+      0.38,
+      0.013,
+      5.0
+    ],
+    "walk_bridge_starboard": [
+      0.39,
+      0.32,
+      0.007,
+      2.0
+    ],
+    "walk_sundeck_port": [
+      0.5,
+      0.31,
+      0.012,
+      3.0
+    ],
+    "walk_sundeck_starboard": [
+      0.41,
+      0.27,
+      0.006,
+      2.0
+    ],
+    "stairs_stern_port": [
+      0.85,
+      0.65,
+      0.02,
+      1.0
+    ],
+    "stairs_stern_starboard": [
+      0.91,
+      0.64,
+      0.013,
+      1.0
+    ],
+    "stairs_upper_port": [
+      0.77,
+      0.53,
+      0.012,
+      1.0
+    ],
+    "stairs_upper_starboard": [
+      0.7,
+      0.45,
+      0.01,
+      1.0
+    ],
+    "jacuzzi_water": [
+      0.74,
+      0.53,
+      0.02,
+      1.6
+    ],
+    "jacuzzi_rim": [
+      0.75,
+      0.54,
+      0.014,
+      1.6
+    ],
+    "pool_sundeck": [
+      0.57,
+      0.29,
+      0.018,
+      2.0
+    ],
+    "mast_uplight": [
+      0.43,
+      0.17,
+      0.025,
+      1.0
+    ],
+    "mast_crown": [
+      0.44,
+      0.12,
+      0.017,
+      1.0
+    ],
+    "foredeck_spots": [
+      0.16,
+      0.43,
+      0.016,
+      2.0
+    ],
+    "foredeck_perimeter": [
+      0.16,
+      0.44,
+      0.012,
+      4.0
+    ],
+    "upper_rail": [
+      0.5,
+      0.3,
+      0.012,
+      6.0
+    ],
+    "lounge_main": [
+      0.75,
+      0.56,
+      0.03,
+      1.8
+    ],
+    "lounge_owner": [
+      0.67,
+      0.47,
+      0.025,
+      1.8
+    ],
+    "lounge_bridge": [
+      0.58,
+      0.39,
+      0.025,
+      1.8
+    ],
+    "bar_sundeck": [
+      0.51,
+      0.3,
+      0.02,
+      1.8
+    ],
+    "party_beams": [
+      0.6,
+      0.39,
+      0.04,
+      1.2
+    ],
+    "party_wash": [
+      0.6,
+      0.49,
+      0.06,
+      3.0
+    ],
+    "party_pinspots": [
+      0.71,
+      0.53,
+      0.025,
+      2.0
+    ]
+  }
+}

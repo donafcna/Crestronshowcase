@@ -1,0 +1,17 @@
+{
+  "room": "Exterior",
+  "frames": 1152,
+  "fps": 24,
+  "duration": 48,
+  "amplitudePx720": 17.0,
+  "rigidMaskPixels": 485592,
+  "file": "landscape-exterior-foliage-v6.mp4",
+  "mask": "exterior-foliage-mask-v6.png",
+  "bytes": 7578105,
+  "roi": [
+    0,
+    0,
+    1280,
+    720
+  ]
+}

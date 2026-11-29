@@ -1,0 +1,30 @@
+{
+  "mainTrunk": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  },
+  "fork": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  },
+  "smallTrunk": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  },
+  "windowFrame": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  },
+  "rock": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  },
+  "steps": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  },
+  "foregroundVase": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  }
+}

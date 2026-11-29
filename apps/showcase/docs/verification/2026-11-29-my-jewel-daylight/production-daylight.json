@@ -1,0 +1,183 @@
+{
+  "checks": [
+    {
+      "id": "Living",
+      "case": "progressive-daylight",
+      "samples": [
+        {
+          "position": 0,
+          "mean": 136.417,
+          "daylight": "1.00000",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 25,
+          "mean": 102.73,
+          "daylight": "0.71363",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 50,
+          "mean": 76.785,
+          "daylight": "0.49293",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 75,
+          "mean": 58.569,
+          "daylight": "0.33789",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 100,
+          "mean": 48.07,
+          "daylight": "0.24851",
+          "strip": "37",
+          "spots": "68"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "exterior-preserved",
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "electric-light-preserved",
+      "emitterSamples": 14190,
+      "relativeError": 0.0115,
+      "offOpenMean": 135.23136237349237,
+      "offClosedMean": 46.86884532871374,
+      "renderer": "webgl",
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "stop-freezes-daylight",
+      "mean": 52.95192827578901,
+      "daylight": "0.29010",
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "case": "progressive-daylight",
+      "samples": [
+        {
+          "position": 0,
+          "mean": 101.121,
+          "daylight": "1.00000",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 25,
+          "mean": 76.268,
+          "daylight": "0.71363",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 50,
+          "mean": 57.111,
+          "daylight": "0.49293",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 75,
+          "mean": 43.673,
+          "daylight": "0.33789",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 100,
+          "mean": 35.912,
+          "daylight": "0.24851",
+          "strip": "37",
+          "spots": "68"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "case": "exterior-preserved",
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "case": "electric-light-preserved",
+      "emitterSamples": 18305,
+      "relativeError": 0.0112,
+      "offOpenMean": 99.4793111608563,
+      "offClosedMean": 34.26762507550513,
+      "renderer": "webgl",
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "progressive-daylight",
+      "samples": [
+        {
+          "position": 0,
+          "mean": 150.117,
+          "daylight": "1.00000",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 25,
+          "mean": 146.102,
+          "daylight": "0.93218",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 50,
+          "mean": 143.021,
+          "daylight": "0.87990",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 75,
+          "mean": 140.86,
+          "daylight": "0.84318",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 100,
+          "mean": 139.611,
+          "daylight": "0.82202",
+          "strip": "37",
+          "spots": "68"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "exterior-preserved",
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "electric-light-preserved",
+      "emitterSamples": 2291,
+      "relativeError": 0.0087,
+      "offOpenMean": 149.79271674581213,
+      "offClosedMean": 139.28411381501766,
+      "renderer": "webgl",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

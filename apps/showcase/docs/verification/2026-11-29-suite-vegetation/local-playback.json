@@ -1,0 +1,11 @@
+{
+  "video": {
+    "duration": 48,
+    "mask": true,
+    "paused": false,
+    "ready": 4,
+    "src": "http://127.0.0.1:4188/showcases/villa-stark/assets/video/landscape-master-loop-v5.mp4?v=2.3.52",
+    "time": 14.4963
+  },
+  "errors": []
+}

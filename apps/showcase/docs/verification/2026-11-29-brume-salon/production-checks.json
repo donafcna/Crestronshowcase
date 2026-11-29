@@ -1,0 +1,42 @@
+{
+  "exterior": [
+    {
+      "active": "true",
+      "programme": "journal-tv",
+      "renderer": "video-loop",
+      "room": "Living",
+      "source": "swisscom"
+    },
+    {
+      "active": "true",
+      "programme": "football-loop",
+      "renderer": "video-loop",
+      "room": "Cinema",
+      "source": "apple"
+    }
+  ],
+  "fog": {
+    "density": "0.898",
+    "ready": "true",
+    "seconds": "11.06"
+  },
+  "living": {
+    "screen": {
+      "programme": "journal-tv",
+      "renderer": "video-loop",
+      "source": "swisscom"
+    },
+    "badge": "◀  PLAN · SWISSCOM TV",
+    "selected": "true"
+  },
+  "cinema": {
+    "screen": {
+      "programme": "football-loop",
+      "renderer": "video-loop",
+      "source": "apple"
+    },
+    "badge": "◀  PLAN · APPLE TV",
+    "selected": "true"
+  },
+  "errors": []
+}

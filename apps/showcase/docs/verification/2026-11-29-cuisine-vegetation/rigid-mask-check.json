@@ -1,0 +1,22 @@
+{
+  "stonePier": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  },
+  "windowMullion": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  },
+  "treeTrunk": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  },
+  "ceiling": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  },
+  "island": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  }
+}

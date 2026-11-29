@@ -1,0 +1,30 @@
+{
+  "smallBirch": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  },
+  "centralTrunk": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  },
+  "centralFork": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  },
+  "windowFrame": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  },
+  "largeTrunk": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  },
+  "stoneWall": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  },
+  "pendant": {
+    "maxAlpha": 0,
+    "animatedPixels": 0
+  }
+}

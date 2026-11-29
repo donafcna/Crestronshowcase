@@ -1,0 +1,282 @@
+[
+  {
+    "room": "Living",
+    "before": {
+      "duration": 48,
+      "mask": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221672%22%20height%3D%22941%22%20viewBox%3D%220%200%201672%20941%22%3E%3Cdefs%3E%3Cmask%20id%3D%22foreground%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%221672%22%20height%3D%22941%22%3E%3Crect%20width%3D%221672%22%20height%3D%22941%22%20fill%3D%22white%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M43%20562Q74%20543%20111%20550L139%20560L148%20557L180%20583L270%20594Q288%20597%20291%20624L294%20638Q314%20639%20316%20657L316%20679Q315%20693%20304%20701L307%20745L313%20768L309%20771L295%20726L272%20732L99%20735L78%20730L58%20778L52%20776L67%20717Q62%20704%2061%20686Z%22%20fill%3D%22black%22%3E%3C%2Fpath%3E%3C%2Fmask%3E%3Cfilter%20id%3D%22edge%22%3E%3CfeGaussianBlur%20stdDeviation%3D%22.7%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url(%23foreground)%22%20filter%3D%22url(%23edge)%22%3E%3Cpolygon%20points%3D%220%2C64%20377%2C143%20377%2C613%200%2C659%22%20fill%3D%22white%22%2F%3E%3Cpolygon%20points%3D%22396%2C152%20599%2C193%20599%2C587%20396%2C611%22%20fill%3D%22white%22%2F%3E%3Cpolygon%20points%3D%22617%2C197%20726.9999999999999%2C218%20726.9999999999999%2C575%20617%2C588%22%20fill%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E\"), url(\"https://crestrongui.vercel.app/showcases/villa-stark/assets/video/living-foliage-mask-v6.png\")",
+      "paused": false,
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.015625,
+        "x": 0,
+        "y": -5.9921875
+      },
+      "src": "https://crestrongui.vercel.app/showcases/villa-stark/assets/video/landscape-living-foliage-v6.mp4?v=2.3.57",
+      "time": 7.1827
+    },
+    "after": {
+      "paused": false,
+      "ready": 4,
+      "time": 9.3408
+    },
+    "frame": {
+      "height": 911,
+      "width": 1640,
+      "x": 280,
+      "y": 0
+    }
+  },
+  {
+    "room": "Dining",
+    "before": {
+      "duration": 48,
+      "mask": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221672%22%20height%3D%22941%22%20viewBox%3D%220%200%201672%20941%22%3E%3Cdefs%3E%3Cmask%20id%3D%22foreground%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%221672%22%20height%3D%22941%22%3E%3Crect%20width%3D%221672%22%20height%3D%22941%22%20fill%3D%22white%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M630%20368%20Q673%20325%20734%20321%20Q850%20302%20945%20351%20Q796%20387%20630%20368Z%22%20fill%3D%22black%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M717%2091V323%20M812%2035V318%22%20stroke%3D%22black%22%20stroke-width%3D%225%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M832%20569L839%20549Q842%20533%20860%20532L906%20534Q917%20535%20914%20550L903%20577Z%20M921%20588L930%20557Q934%20541%20951%20541L998%20546Q1015%20549%201007%20569L998%20603Z%20M1045%20612L1056%20571Q1060%20553%201078%20555L1147%20561Q1165%20563%201156%20588L1145%20624Z%20M916%20941V751Q919%20680%20998%20638Q1104%20608%201205%20606Q1221%20609%201214%20634L1195%20697L1183%20941Z%22%20fill%3D%22black%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M437%20554L753%20547L1214%20609L1059%20679L821%20941H437Z%22%20fill%3D%22black%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M704%20575Q677%20568%20690%20540L704%20518L753%20512L775%20543Q776%20577%20739%20579Z%22%20fill%3D%22black%22%3E%3C%2Fpath%3E%3C%2Fmask%3E%3Cfilter%20id%3D%22edge%22%3E%3CfeGaussianBlur%20stdDeviation%3D%22.7%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url(%23foreground)%22%20filter%3D%22url(%23edge)%22%3E%3Cpolygon%20points%3D%22786.82648%2C284.301507%20824.9313599999999%2C272.526774%20824.9313599999999%2C587.599922%20786.82648%2C578.414821%22%20fill%3D%22white%22%2F%3E%3Cpolygon%20points%3D%22830.2483199999999%2C270.883788%20910.00272%2C246.238998%20910.00272%2C608.1061940000001%20830.2483199999999%2C588.881564%22%20fill%3D%22white%22%2F%3E%3Cpolygon%20points%3D%22915.31968%2C244.59601200000003%201042.92672%2C205.16434800000002%201042.92672%2C640.1472439999999%20915.31968%2C609.3878359999999%22%20fill%3D%22white%22%2F%3E%3Cpolygon%20points%3D%221048.24368%2C203.521362%201268.89752%2C135.33744299999998%201268.89752%2C694.617029%201048.24368%2C641.4288859999999%22%20fill%3D%22white%22%2F%3E%3Cpolygon%20points%3D%221274.2144799999999%2C133.694457%201579.05352%2C39.49659299999998%201579.05352%2C769.379479%201274.2144799999999%2C695.8986709999999%22%20fill%3D%22white%22%2F%3E%3Cpolygon%20points%3D%221584.37048%2C37.853607000000004%201667.6695200000001%2C12.113492999999984%201667.6695200000001%2C790.7401789999999%201584.37048%2C770.661121%22%20fill%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E\"), url(\"https://crestrongui.vercel.app/showcases/villa-stark/assets/video/dining-foliage-mask-v6.png\")",
+      "paused": false,
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.015625,
+        "x": 0,
+        "y": -5.9921875
+      },
+      "src": "https://crestrongui.vercel.app/showcases/villa-stark/assets/video/landscape-dining-foliage-v6.mp4?v=2.3.57",
+      "time": 4.734
+    },
+    "after": {
+      "paused": false,
+      "ready": 4,
+      "time": 6.8929
+    },
+    "frame": {
+      "height": 911,
+      "width": 1640,
+      "x": 280,
+      "y": 0
+    }
+  },
+  {
+    "room": "Kitchen",
+    "before": {
+      "duration": 48,
+      "mask": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221672%22%20height%3D%22941%22%20viewBox%3D%220%200%201672%20941%22%3E%3Cdefs%3E%3Cmask%20id%3D%22foreground%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%221672%22%20height%3D%22941%22%3E%3Crect%20width%3D%221672%22%20height%3D%22941%22%20fill%3D%22white%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M227%20532L1041%20492L1294%20510L1293%20705L657%20846L392%20898L228%20793Z%22%20fill%3D%22black%22%3E%3C%2Fpath%3E%3C%2Fmask%3E%3Cfilter%20id%3D%22edge%22%3E%3CfeGaussianBlur%20stdDeviation%3D%22.7%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url(%23foreground)%22%20filter%3D%22url(%23edge)%22%3E%3Cpolygon%20points%3D%221098%2C216%201206%2C196%201206%2C619%201098%2C594%22%20fill%3D%22white%22%2F%3E%3Cpolygon%20points%3D%221227%2C191%201674%2C105%201674%2C671%201227%2C623%22%20fill%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E\"), url(\"https://crestrongui.vercel.app/showcases/villa-stark/assets/video/kitchen-foliage-mask-v6.png\")",
+      "paused": false,
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.015625,
+        "x": 0,
+        "y": -5.9921875
+      },
+      "src": "https://crestrongui.vercel.app/showcases/villa-stark/assets/video/landscape-kitchen-foliage-v6.mp4?v=2.3.57",
+      "time": 4.7473
+    },
+    "after": {
+      "paused": false,
+      "ready": 4,
+      "time": 6.887
+    },
+    "frame": {
+      "height": 911,
+      "width": 1640,
+      "x": 280,
+      "y": 0
+    }
+  },
+  {
+    "room": "Office",
+    "before": {
+      "duration": 48,
+      "mask": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221672%22%20height%3D%22941%22%20viewBox%3D%220%200%201672%20941%22%3E%3Cdefs%3E%3Cmask%20id%3D%22foreground%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%221672%22%20height%3D%22941%22%3E%3Crect%20width%3D%221672%22%20height%3D%22941%22%20fill%3D%22white%22%3E%3C%2Frect%3E%3C%2Fmask%3E%3Cfilter%20id%3D%22edge%22%3E%3CfeGaussianBlur%20stdDeviation%3D%22.7%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url(%23foreground)%22%20filter%3D%22url(%23edge)%22%3E%3Cpolygon%20points%3D%221294%2C176%201674%2C-124%201674%2C835%201294%2C688%22%20fill%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E\"), url(\"https://crestrongui.vercel.app/showcases/villa-stark/assets/video/office-foliage-mask-v6.png\")",
+      "paused": false,
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.015625,
+        "x": 0,
+        "y": -5.9921875
+      },
+      "src": "https://crestrongui.vercel.app/showcases/villa-stark/assets/video/landscape-office-foliage-v6.mp4?v=2.3.57",
+      "time": 4.6436
+    },
+    "after": {
+      "paused": false,
+      "ready": 4,
+      "time": 6.7722
+    },
+    "frame": {
+      "height": 911,
+      "width": 1640,
+      "x": 280,
+      "y": 0
+    }
+  },
+  {
+    "room": "Fitness",
+    "before": {
+      "duration": 48,
+      "mask": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221672%22%20height%3D%22941%22%20viewBox%3D%220%200%201672%20941%22%3E%3Cdefs%3E%3Cmask%20id%3D%22foreground%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%221672%22%20height%3D%22941%22%3E%3Crect%20width%3D%221672%22%20height%3D%22941%22%20fill%3D%22white%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M460%20410Q455%20409%20459%20421L511%20491L602%20501L548%20421Z%20M483%20493Q476%20492%20475%20503L468%20526Q468%20534%20480%20535L651%20540Q669%20540%20672%20527L731%20530Q746%20532%20747%20518Q748%20506%20733%20505L605%20499Z%20M471%20532L512%20540L410%20814Q406%20829%20382%20830L362%20827Q351%20825%20358%20805Z%20M576%20536L607%20537L539%20714L505%20713Z%20M355%20785Q369%20748%20409%20734L466%20715L947%20724Q978%20724%20972%20750L960%20813Q956%20844%20923%20850L443%20848Q378%20847%20357%20827Q349%20816%20355%20785Z%22%20fill%3D%22black%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M723%20441Q718%20440%20723%20449L756%20489L796%20494L776%20450Z%20M788%20486L823%20489Q841%20487%20848%20493L859%20499L854%20506L821%20502L793%20499Z%20M801%20501L819%20502L799%20596L779%20600Z%20M875%20513Q870%20504%20879%20503L932%20507Q947%20509%20945%20515L932%20521L900%20520L874%20605L857%20601L881%20523Z%20M744%20607Q767%20588%20797%20594L836%20600Q856%20582%20882%20592Q932%20596%20945%20636Q957%20675%20929%20694L758%20706Q735%20708%20731%20687L733%20631Z%20M709%20698L751%20694L759%20705L922%20694L943%20680L960%20680L958%20706L940%20718L714%20716L696%20709Z%22%20fill%3D%22black%22%3E%3C%2Fpath%3E%3C%2Fmask%3E%3Cfilter%20id%3D%22edge%22%3E%3CfeGaussianBlur%20stdDeviation%3D%22.7%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url(%23foreground)%22%20filter%3D%22url(%23edge)%22%3E%3Cpolygon%20points%3D%220%2C-111%20475%2C132%20475%2C713%200%2C894%22%20fill%3D%22white%22%2F%3E%3Cpolygon%20points%3D%22505%2C149%20690%2C245%20690%2C633%20505%2C702%22%20fill%3D%22white%22%2F%3E%3Cpolygon%20points%3D%22711%2C258%20783%2C298%20783%2C601%20711%2C628%22%20fill%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E\"), url(\"https://crestrongui.vercel.app/showcases/villa-stark/assets/video/fitness-foliage-mask-v6.png\")",
+      "paused": false,
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.015625,
+        "x": 0,
+        "y": -11.9921875
+      },
+      "src": "https://crestrongui.vercel.app/showcases/villa-stark/assets/video/landscape-fitness-foliage-v6.mp4?v=2.3.57",
+      "time": 5.0383
+    },
+    "after": {
+      "paused": false,
+      "ready": 4,
+      "time": 7.1644
+    },
+    "frame": {
+      "height": 911,
+      "width": 1640,
+      "x": 280,
+      "y": 0
+    }
+  },
+  {
+    "room": "Entry",
+    "before": {
+      "duration": 48,
+      "mask": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221672%22%20height%3D%22941%22%20viewBox%3D%220%200%201672%20941%22%3E%3Cdefs%3E%3Cmask%20id%3D%22foreground%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%221672%22%20height%3D%22941%22%3E%3Crect%20width%3D%221672%22%20height%3D%22941%22%20fill%3D%22white%22%3E%3C%2Frect%3E%3C%2Fmask%3E%3Cfilter%20id%3D%22edge%22%3E%3CfeGaussianBlur%20stdDeviation%3D%22.7%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url(%23foreground)%22%20filter%3D%22url(%23edge)%22%3E%3Cpolygon%20points%3D%221448.624144%2C0%201671.3278559999999%2C0%201671.3278559999999%2C830.67865619%201448.624144%2C756.3460738100001%22%20fill%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E\"), url(\"https://crestrongui.vercel.app/showcases/villa-stark/assets/video/entry-foliage-mask-v6.png\")",
+      "paused": false,
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.015625,
+        "x": 0,
+        "y": -11.9921875
+      },
+      "src": "https://crestrongui.vercel.app/showcases/villa-stark/assets/video/landscape-entry-foliage-v6.mp4?v=2.3.57",
+      "time": 4.8879
+    },
+    "after": {
+      "paused": false,
+      "ready": 4,
+      "time": 7.036
+    },
+    "frame": {
+      "height": 911,
+      "width": 1640,
+      "x": 280,
+      "y": 0
+    }
+  },
+  {
+    "room": "Master",
+    "before": {
+      "duration": 48,
+      "mask": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221672%22%20height%3D%22941%22%20viewBox%3D%220%200%201672%20941%22%3E%3Cdefs%3E%3Cmask%20id%3D%22foreground%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%221672%22%20height%3D%22941%22%3E%3Crect%20width%3D%221672%22%20height%3D%22941%22%20fill%3D%22white%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M0%20548L836%20544L916%20549L944%20560L968%20585L994%20609L1082%20608Q1147%20597%201189%20613Q1205%20617%201203%20646L1198%20747L1187%20759L1178%20941H0Z%22%20fill%3D%22black%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M929%20543Q925%20536%20933%20533Q932%20526%20940%20527Q938%20519%20946%20522Q950%20516%20956%20522L964%20527Q960%20518%20966%20516Q962%20509%20969%20508Q968%20501%20976%20503Q981%20495%20986%20503Q993%20498%20996%20505Q1004%20503%201005%20511Q1013%20511%201010%20518L1004%20526Q1013%20520%201019%20526Q1023%20518%201028%20524Q1035%20520%201038%20527Q1046%20525%201046%20534Q1054%20530%201057%20537Q1064%20535%201064%20543Q1070%20547%201063%20553Q1069%20559%201062%20562Q1064%20570%201056%20569Q1054%20577%201047%20572Q1041%20581%201036%20573Q1028%20579%201024%20573L1016%20580L1007%20577L1001%20582L993%20578L983%20581L979%20574Q972%20579%20967%20571Q958%20577%20956%20569Q949%20572%20946%20565Q938%20568%20938%20560Q930%20563%20933%20554Q925%20553%20929%20543Z%22%20fill%3D%22black%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M949%20553Q979%20573%20993%20592M1039%20553Q1012%20574%201001%20591M974%20538L997%20591M1015%20546L1000%20591%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M979%20589Q969%20593%20969%20607Q970%20624%20991%20627Q1015%20631%201028%20615Q1032%20597%201014%20589Z%20M1032%20587L1057%20586L1062%20625L1032%20628Z%20M925%20625L1049%20609L1096%20615L1095%20634L969%20650L925%20637Z%22%20fill%3D%22black%22%3E%3C%2Fpath%3E%3C%2Fmask%3E%3Cfilter%20id%3D%22edge%22%3E%3CfeGaussianBlur%20stdDeviation%3D%22.7%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url(%23foreground)%22%20filter%3D%22url(%23edge)%22%3E%3Cpolygon%20points%3D%22846.8429199999999%2C204.1092988%201106.72188%2C155.5333732%201106.72188%2C646.03032895%20846.8429199999999%2C623.76636305%22%20fill%3D%22white%22%2F%3E%3Cpolygon%20points%3D%221111.68772%2C154.6051708%201388.11948%2C102.93523720000002%201388.11948%2C670.13780795%201111.68772%2C646.45575505%22%20fill%3D%22white%22%2F%3E%3Cpolygon%20points%3D%221393.08532%2C102.0070348%201669.5170799999999%2C50.33710120000002%201669.5170799999999%2C694.24528695%201393.08532%2C670.56323405%22%20fill%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E\"), url(\"https://crestrongui.vercel.app/showcases/villa-stark/assets/video/master-foliage-mask-v5.png\")",
+      "paused": false,
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.015625,
+        "x": 0,
+        "y": -11.9921875
+      },
+      "src": "https://crestrongui.vercel.app/showcases/villa-stark/assets/video/landscape-master-loop-v6.mp4?v=2.3.57",
+      "time": 4.8708
+    },
+    "after": {
+      "paused": false,
+      "ready": 4,
+      "time": 7.0061
+    },
+    "frame": {
+      "height": 911,
+      "width": 1640,
+      "x": 280,
+      "y": 0
+    }
+  },
+  {
+    "room": "Bedroom",
+    "before": {
+      "duration": 48,
+      "mask": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221672%22%20height%3D%22941%22%20viewBox%3D%220%200%201672%20941%22%3E%3Cdefs%3E%3Cmask%20id%3D%22foreground%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%221672%22%20height%3D%22941%22%3E%3Crect%20width%3D%221672%22%20height%3D%22941%22%20fill%3D%22white%22%3E%3C%2Frect%3E%3C%2Fmask%3E%3Cfilter%20id%3D%22edge%22%3E%3CfeGaussianBlur%20stdDeviation%3D%22.7%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url(%23foreground)%22%20filter%3D%22url(%23edge)%22%3E%3Cpolygon%20points%3D%221315.0547519999998%2C153.45854347999997%201600.913248%2C103.66029652%201600.913248%2C558.87202008%201315.0547519999998%2C531.7093399199999%22%20fill%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E\"), url(\"https://crestrongui.vercel.app/showcases/villa-stark/assets/video/bedroom-foliage-mask-v6.png\")",
+      "paused": false,
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.015625,
+        "x": 0,
+        "y": -11.9921875
+      },
+      "src": "https://crestrongui.vercel.app/showcases/villa-stark/assets/video/landscape-bedroom-foliage-v6.mp4?v=2.3.57",
+      "time": 5.1496
+    },
+    "after": {
+      "paused": false,
+      "ready": 4,
+      "time": 7.2886
+    },
+    "frame": {
+      "height": 911,
+      "width": 1640,
+      "x": 280,
+      "y": 0
+    }
+  },
+  {
+    "room": "Exterior",
+    "before": {
+      "duration": 48,
+      "mask": "url(\"https://crestrongui.vercel.app/showcases/villa-stark/assets/video/exterior-foliage-mask-v6.png\")",
+      "paused": false,
+      "ready": 4,
+      "rect": {
+        "height": 922.984375,
+        "width": 1640,
+        "x": 0,
+        "y": -11.9921875
+      },
+      "src": "https://crestrongui.vercel.app/showcases/villa-stark/assets/video/landscape-exterior-foliage-v6.mp4?v=2.3.57",
+      "time": 9.226
+    },
+    "after": {
+      "paused": false,
+      "ready": 4,
+      "time": 11.3737
+    },
+    "frame": {
+      "height": 911,
+      "width": 1640,
+      "x": 280,
+      "y": 0
+    }
+  },
+  {
+    "room": "Pool",
+    "before": {
+      "duration": 48,
+      "mask": "url(\"https://crestrongui.vercel.app/showcases/villa-stark/assets/video/pool-foliage-mask-v6.png\")",
+      "paused": false,
+      "ready": 4,
+      "rect": {
+        "height": 923,
+        "width": 1640.015625,
+        "x": 0,
+        "y": -11.9921875
+      },
+      "src": "https://crestrongui.vercel.app/showcases/villa-stark/assets/video/landscape-pool-foliage-v6.mp4?v=2.3.57",
+      "time": 13.2904
+    },
+    "after": {
+      "paused": false,
+      "ready": 4,
+      "time": 15.4765
+    },
+    "frame": {
+      "height": 911,
+      "width": 1640,
+      "x": 280,
+      "y": 0
+    }
+  }
+]
