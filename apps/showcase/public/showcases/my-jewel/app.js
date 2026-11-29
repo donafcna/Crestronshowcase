@@ -83,7 +83,7 @@ function photo(el,id){el.style.backgroundImage=`url(${INT[id].image})`;el.style.
 function buildHouse(){
  const stage=$('#houseStage');stage.innerHTML='<div class="jewel-hero"></div><canvas class="jewel-water"></canvas><div class="jewel-evening"></div><div class="jewel-deck-light"></div><div class="jewel-sign"><span>M/Y</span> JEWEL<small>RIVIERA · MOTOR YACHT</small></div><div class="jewel-zones"></div>';
  ROOMS.forEach(r=>{const b=document.createElement('button');b.className='jewel-zone';b.textContent=r.name;b.onclick=()=>enterRoom(r.id);$('.jewel-zones',stage).appendChild(b);H.rooms[r.id]={};});
- const v=$('#roomView');v.innerHTML='<div class="rv-photo"></div><canvas class="jewel-water"></canvas><div class="jewel-evening"></div><div class="jewel-light-plane"></div><div class="rv-shade"><div class="rv-cover roman" data-shade="roman"></div><div class="rv-cover blackout" data-shade="blackout"></div></div><div class="rv-tv"></div><button class="rv-back" id="rvBack" type="button">VUE DU YACHT</button><div class="rv-title"></div><div class="rv-panel"><div class="rv-climate"></div><div class="rv-lights"></div><div class="rv-music"></div></div>';
+ const v=$('#roomView');v.innerHTML='<div class="rv-camera"><div class="rv-photo"></div><canvas class="jewel-water"></canvas><div class="jewel-evening"></div><div class="jewel-light-plane"></div><div class="rv-shade"><div class="rv-cover roman" data-shade="roman"></div><div class="rv-cover blackout" data-shade="blackout"></div></div><div class="rv-tv"></div></div><button class="rv-back" id="rvBack" type="button">VUE DU YACHT</button><div class="rv-title"></div><div class="rv-panel"><div class="rv-climate"></div><div class="rv-lights"></div><div class="rv-music"></div></div>';
  window.JEWEL_MARINE.mount(stage,null);
 }
 function renderHouse(){
@@ -95,7 +95,7 @@ function renderHouse(){
 let roomView=null,lastRoomView=null;
 function enterRoom(id,navigate=true){
  if(backgroundOnly&&!applyingSnapshot){syncBus?.postMessage({type:'command',action:'room',value:id});return;}
- roomView=lastRoomView=id;const v=$('#roomView');photo($('.rv-photo',v),id);$('.rv-title',v).textContent=roomById[id].name;
+ const v=$('#roomView');if(roomView&&roomView!==id)window.JEWEL_CAMERA?.transition(v);roomView=lastRoomView=id;photo($('.rv-photo',v),id);window.JEWEL_CAMERA?.setRoom(v,id);$('.rv-title',v).textContent=roomById[id].name;
  $('#houseStage').classList.add('zoomed');v.classList.add('open');window.JEWEL_MARINE.mount(v,id);
  if(navigate)go('light:'+id);else render();
 }
