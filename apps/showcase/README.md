@@ -1040,3 +1040,8 @@ Les plis du tissu ivoire perle se compriment avec le déplacement vers la droite
 Nouvelles boucles de feuillage cohérent de 48 secondes pour les pièces donnant sur le jardin, la piscine et la vue générale. Suite parentale v6 conservée. Masques alpha propres à chaque photo : troncs, minéral, montants et mobilier fixes. La vue générale sépare désormais atmosphère/eau et feuillage ; la piscine reçoit son propre paysage animé.
 
 Recette : dix médias décodés, mouvement P90 3,55–5,75 px à 720p, trente références rigides identiques entre captures navigateur ; lecture effective dans chaque vue et pause des vues masquées. Quatre supports et trois thèmes parcourus. Build/lint passés. Voir `docs/verification/2026-11-29-toutes-vegetations`.
+
+
+## 2.3.60 — 29 novembre 2026 — Villa FTV : décors plein écran (local)
+
+Les 17 photos de pièces remplissent désormais tout le fond derrière la GUI, avec cadrage proportionnel cover, comme la vue générale. TV et effets restent dans le repère de la photo. Le correctif local 2.3.59 fait passer les changements entre pièces par le dézoom extérieur puis le zoom de destination. Vérification navigateur des 17 pièces en 1280×720 : couverture entière et arrivée fixe ; aucune erreur console. Build et lint terminés sans erreur. Pas de publication de ce candidat.

@@ -164,8 +164,14 @@ export function createVillaPhoto(renderer) {
   }
   function request(id) {
     wanted=PHOTO_ROOMS[id]?id:0;
-    load(wanted).then(entry=>{
+    load(wanted).then(async entry=>{
       if(!entry||disposed||entry.id!==wanted||current===entry)return;
+      // Travel through the exterior when changing rooms; interiors stay fixed.
+      if(windEnabled&&current?.id&&entry.id){
+        const destination=entry,exterior=await load(0);
+        if(!exterior||disposed||destination.id!==wanted||current===destination||current?.id===0)return;
+        entry=exterior;
+      }
       previous=current;current=entry;entry.used=++serial;mix=previous?0:1;trim();
     });
   }
@@ -175,8 +181,7 @@ export function createVillaPhoto(renderer) {
     layer.mesh.visible=!!entry;layer.background.visible=!!entry;layer.tv.visible=false;if(!entry)return;
     place(layer.background,0,0,width,height);layer.backgroundMaterial.opacity=alpha;layer.background.renderOrder=order;
     const def=PHOTO_ROOMS[entry.id],R=rooms[entry.id],u=layer.uniforms;
-    const coverW=Math.max(width,height*1672/941),coverH=coverW*941/1672;
-    const baseFrame=entry.id===0?{x:(width-coverW)/2,y:(height-coverH)/2,w:coverW,h:coverH}:rect;
+    const baseFrame=rect;
     const frame=navigationFrame(baseFrame,entry.id,previous?.id,current?.id,mix,windEnabled,clickTargets.get(current?.id===0?previous?.id:current?.id));
     const {x,y,w,h,zoom}=frame;
     if(entry.id===0)lastOverviewFrame={...frame,target:clickTargets.get(current?.id===0?previous?.id:current?.id)||null};
@@ -209,12 +214,13 @@ export function createVillaPhoto(renderer) {
   return {
     setClickTarget(id,point){clickTargets.set(id,[...point]);},
     render(rooms,id,rect,width,height,dt,time,day){
-      if(id!==wanted)request(id);
+      if(id!==wanted||(mix===1&&current&&current.id!==wanted))request(id);
       if(!current){request(wanted);uploadOne();return;}
       mix=Math.min(1,mix+dt/(windEnabled?navigationDuration(previous?.id,current?.id):.25));if(mix===1&&previous){previous=null;trim();}
       camera.left=0;camera.right=width;camera.top=0;camera.bottom=height;camera.updateProjectionMatrix();
-      const z=rect||{x:0,y:0,w:width,h:height},w=Math.min(z.w,z.h*1672/941),h=w*941/1672;
-      lastRect={x:z.x+(z.w-w)/2,y:z.y+(z.h-h)/2,w,h};
+      // Cover the entire backdrop, including behind the GUI, without stretching.
+      const w=Math.max(width,height*1672/941),h=w*941/1672;
+      lastRect={x:(width-w)/2,y:(height-h)/2,w,h};
       paint(layers[0],previous,1,0,rooms,lastRect,time,day,width,height);
       // Keep the overview visible during the first part of the approach.
       const fade=navigationOpacity(previous?.id,current?.id,mix,windEnabled,clickTargets.get(current?.id===0?previous?.id:current?.id));
