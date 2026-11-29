@@ -29,5 +29,5 @@ result={'joinFlowP90Px':seam,'firstAdjacentDifferenceRGB255':normal,'durationSec
 assert rigid==0
 assert result['foliageFlowP90Px']>.25
 assert seam<.25
-(ROOT/('docs/verification/2026-11-29-cuisine-vegetation/composition-check.json' if ROOM=='Kitchen' else 'docs/verification/2026-11-29-salle-manger-vegetation/composition-check.json')).write_text(json.dumps(result,indent=2))
+(ROOT/'docs/verification'/({'Kitchen':'2026-11-29-cuisine-vegetation','Dining':'2026-11-29-salle-manger-vegetation','Master':'2026-11-29-suite-vegetation'}[ROOM])/'composition-check.json').write_text(json.dumps(result,indent=2))
 print(json.dumps(result,indent=2))
