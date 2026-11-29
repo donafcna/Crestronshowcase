@@ -5,6 +5,8 @@
 .villa-stark-tools { display:flex; flex-direction:column; gap:6px; padding:10px; border:1px solid #ffffff40; border-radius:12px; background:#0b111bea; color:#fff; font-size:12px; }
 .villa-stark-tools button { min-height:36px; padding:6px 9px; color:#fff; background:#233044; border:1px solid #66768f; border-radius:7px; cursor:pointer; }
 .villa-stark-tools button:hover { background:#384a63; }
+.jewel-place-label { display:grid; gap:4px; font-weight:600; }
+.jewel-place-label select { width:100%; min-height:40px; padding:8px; color:#fff; background:#233044; border:1px solid #66768f; border-radius:7px; font:inherit; }
 .stark-themes { display:flex; gap:4px; }.stark-themes button { flex:1; padding:4px; }
 
 .stark-project .btn-exit-fullscreen-device-corner { pointer-events:auto; }
