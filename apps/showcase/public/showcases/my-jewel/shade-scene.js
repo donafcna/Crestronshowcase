@@ -5,7 +5,7 @@
   const NS='http://www.w3.org/2000/svg';
   const PANES={
     Living:[[[0,20.8],[11.1,24.2],[11.1,53.1],[0,56.2]],[[15.7,25.1],[33.4,30.6],[33.4,50.1],[15.7,53.4]],[[36.4,31.5],[43,33.7],[43,48.2],[36.4,50]],[[47.5,35],[50.4,35.9],[50.4,46.6],[47.5,47.5]]],
-    Dining:[[[63.8,25.8],[68.2,23],[68.2,45.8],[63.8,44.5]],[[71.6,21.4],[79.5,16.4],[79.5,50.4],[71.6,47.4]],[[85.2,12.7],[100,3.4],[100,58.2],[85.2,52.5]]],
+    Dining:[],
     Kitchen:[[[66,25.6],[100,9.2],[100,58.7],[66,48.7]]],
     Office:[[[27.4,18.3],[93.5,18.3],[93.5,51.3],[27.4,51.3]]],
     Cinema:[[[19.8,24.5],[48.8,24.5],[48.8,46.7],[19.8,46.7]]],
@@ -15,6 +15,14 @@
     Bedroom:[[[60.7,22.6],[100,12.2],[100,58.7],[60.7,51.1]]],
     Pool:[[[0,26.7],[4.8,30],[4.8,77.7],[0,80.3]],[[5.6,30.6],[10.3,33.5],[10.3,75.8],[5.6,77.5]]]
   };
+  // Registered on the inner rubber seals, in source-photo pixels. Rounded
+  // glass clips also contain the hem, keeping fabric off the woodwork.
+  const DINING_GLASS=[
+    {quad:[[1066.7,254.4],[1140,237.7],[1140,440.4],[1066.7,430.5]],outline:'M1069 253.9L1140 237.7V440.4L1068.7 430.8Q1066.4 430.5 1066.4 427.8V257.5Q1066.4 254.6 1069 253.9Z'},
+    {quad:[[1199.3,227],[1333,190.4],[1333,476.3],[1199.3,451.3]],outline:'M1209 224.3L1333 190.4V476.3L1207 452.75Q1199.3 451.3 1199.3 442V242Q1199.3 228 1209 224.3Z'},
+    {quad:[[1422.8,172],[1672,104.8],[1672,548.4],[1422.8,494.4]],outline:'M1438 167.9L1672 104.8V548.4L1436 497.2Q1422.8 494.4 1422.8 479V193Q1422.8 172 1438 167.9Z'}
+  ];
+  PANES.Dining=DINING_GLASS.map(({quad})=>quad.map(([x,y])=>[x/16.72,y/9.41]));
   // Silhouettes in front of the glazing, not broad rectangles around objects.
   const FOREGROUND={
 
@@ -41,7 +49,7 @@
         if(type==='blackout'&&CURTAINS.has(id)){
           for(let f=0;f<36;f++)pane.append(nodes('polygon',{points:points([project(q,f/36,0),project(q,(f+1)/36,0),project(q,(f+1)/36,1),project(q,f/36,1)]),fill:`url(#${prefix}-fold)`}));
         }else if(type==='roman')for(let f=.16;f<1;f+=.16){const a=project(q,0,f),b=project(q,1,f);pane.append(nodes('path',{d:`M${a[0]*16.72},${a[1]*9.41}L${b[0]*16.72},${b[1]*9.41}`,stroke:'#796f5c','stroke-opacity':'.35','stroke-width':'2.5'}));}
-        const hem=nodes('path',{fill:'none',stroke:type==='roman'?'#99896e':'#5e5547','stroke-width':'3'});g.append(pane,hem);root._shadeLayers[type].push({q,edge,hem});
+        const hem=nodes('path',{fill:'none',stroke:type==='roman'?'#99896e':'#5e5547','stroke-width':'3'});if(id==='Dining'){const outer=nodes('clipPath',{id:`${prefix}-${type}-${i}-glass`,clipPathUnits:'userSpaceOnUse'});outer.append(nodes('path',{d:DINING_GLASS[i].outline}));svg.querySelector('defs').append(outer);const glass=nodes('g',{'clip-path':`url(#${prefix}-${type}-${i}-glass)`});glass.append(pane,hem);g.append(glass);}else g.append(pane,hem);root._shadeLayers[type].push({q,edge,hem});
       });
     }
     root.append(svg);
