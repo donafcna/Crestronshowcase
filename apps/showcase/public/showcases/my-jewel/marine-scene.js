@@ -6,7 +6,7 @@
     return;
   }
   const scenes = window.JEWEL_SCENES;
-  const exterior = { image:'assets/hero-stern-profile.png', horizon:.64, water:[[[0,66],[100,66],[100,100],[0,100]]] };
+  const exterior = { image:'assets/hero-stern-clear.png', horizon:.64, water:[[[0,66],[100,66],[100,100],[0,100]]] };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mounted = new Map(), imageCache = new Map();
   let animation = 0, previous = 0;
