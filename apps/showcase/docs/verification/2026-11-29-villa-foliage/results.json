@@ -1,0 +1,73 @@
+{
+  "resolution": [
+    1280,
+    720
+  ],
+  "fixedZones": [
+    "roof",
+    "facade",
+    "poolHouse",
+    "fence",
+    "trunk"
+  ],
+  "fixedZonePixelDifferenceDayAndNight": 0,
+  "vegetationMeanDifferenceDay": {
+    "trees": 16.8399,
+    "hedge": 22.9173,
+    "flowers": 57.7452,
+    "lawn": 1.8004,
+    "potted": 21.8482
+  },
+  "performance": [
+    {
+      "variant": "before",
+      "fps": 60.494,
+      "p95Ms": 17.1,
+      "maxMs": 66.3,
+      "calls": 3
+    },
+    {
+      "variant": "after",
+      "fps": 59.897,
+      "p95Ms": 16.9,
+      "maxMs": 17.4,
+      "calls": 3
+    },
+    {
+      "variant": "before",
+      "fps": 59.886,
+      "p95Ms": 17.2,
+      "maxMs": 17.6,
+      "calls": 3
+    },
+    {
+      "variant": "after",
+      "fps": 59.91,
+      "p95Ms": 16.9,
+      "maxMs": 17.3,
+      "calls": 3
+    }
+  ],
+  "gui": [
+    {
+      "case": "overview",
+      "fps": 60.079,
+      "p95Ms": 16.8,
+      "maxMs": 16.9
+    },
+    {
+      "case": "first salon transition plus TOTAL",
+      "fps": 59.518,
+      "p95Ms": 16.9,
+      "maxMs": 50
+    },
+    {
+      "case": "return overview",
+      "fps": 60.157,
+      "p95Ms": 16.9,
+      "maxMs": 17.1
+    }
+  ],
+  "errors": [],
+  "limitations": "Local browser measurements; fixed-pixel assertions cover named sample regions, not every rigid pixel. Does not resolve previous first-load 418ms spike in production test."
+}

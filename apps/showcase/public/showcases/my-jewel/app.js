@@ -102,8 +102,8 @@ function enterRoom(id,navigate=true){
 function leaveRoom(keepPage=false){if(backgroundOnly&&!applyingSnapshot){syncBus?.postMessage({type:'command',action:'exterior'});return;}roomView=null;$('#roomView').classList.remove('open');$('#houseStage').classList.remove('zoomed');if(keepPage)render();else go('lights');}
 function renderRoomView(){
  if(!roomView)return;const id=roomView,r=roomById[id],i=INT[id],v=$('#roomView'),l=S.lights[id],c=S.climate[id],m=S.music[id];v.dataset.scene=S.scene||'day';
- $('.jewel-light-plane',v).style.display='none';window.JEWEL_LIGHTING.render(v,id,l);
- const shade=$('.rv-shade',v);window.STARK_SHADES.render(shade,id,{roman:shadeState(id),blackout:shadeState(id,'blackout')});
+ $('.jewel-light-plane',v).style.display='none';window.JEWEL_LIGHTING.render(v,id,l,{roman:shadeState(id),blackout:shadeState(id,'blackout')});
+ const shade=$('.rv-shade',v),natural=window.JEWEL_LIGHTING.daylight(id,{roman:shadeState(id),blackout:shadeState(id,'blackout')}),electric=['strip','spots'].reduce((n,k)=>n+(l[k]==='off'?0:l.lv[k]/100),0)/2;shade.style.filter='brightness('+(.3+.7*natural+.12*electric*(1-natural))+')';window.STARK_SHADES.render(shade,id,{roman:shadeState(id),blackout:shadeState(id,'blackout')});
  const tv=$('.rv-tv',v);tv.style.display=i.tv?'block':'none';if(i.tv){tv.style.clipPath=i.tvQuad?'polygon('+i.tvQuad.map(([x,y])=>`${x*100}% ${y*100}%`).join(',')+')':'none';Object.assign(tv.style,{left:i.tv[0]+'%',top:i.tv[1]+'%',width:i.tv[2]+'%',height:i.tv[3]+'%'});paintTVScreen(tv,tvSourceForRoom(r));}
  $('.rv-climate',v).innerHTML=`<b>${fmt(c.temp)}</b> ${hvacIco(c)} ${c.heat?'chauffage '+fmt(c.heatSP):c.ac?'clim '+fmt(c.acSP):'climat en veille'}`;
  $('.rv-lights',v).textContent=anyLight(id)?['strip','spots','rgbw'].filter(k=>l[k]!=='off').map(k=>(k==='rgbw'?'RGBW':window.STARK_LIGHTING.label(id,k))+' · '+l.lv[k]+' %').join(' · '):'ÉCLAIRAGE ÉTEINT';

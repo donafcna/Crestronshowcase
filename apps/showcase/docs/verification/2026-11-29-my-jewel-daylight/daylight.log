@@ -1,0 +1,11 @@
+Living true
+Dining true
+Kitchen true
+Office true
+Cinema true
+Fitness true
+Entry true
+Master true
+Bedroom true
+Pool true
+{ checks: 31, failed: [], errors: [] }

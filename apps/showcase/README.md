@@ -865,6 +865,28 @@ Preuves : docs/verification/2026-11-29-my-jewel-shades/. Showcase uniquement ; C
 
 Programme football Runway 5857db34-4fa2-4f0c-b744-add379e9611d, muet, converti en H.264 640×360. Boucle de 9,4 s : corps de 0,6 à 9,4 s, puis fondu de 0,6 s entre la fin et le début ; lecture toujours vers l’avant. Écran extérieur Cinema affecté au football ; Living conserve journal-tv. Même affectation sur la source Swisscom en vue intérieure, accueil Apple TV conservé. Cheminée extérieure : reprise locale du feu filmé existant, masque limité au foyer (522,424,64,20), pause hors vue, onglet masqué, scène OFF ou réduction des animations. Aucun crédit Runway supplémentaire pour le montage et le feu.
 
+## 29/11/2026 — Végétation de la vue générale Villa FTV, candidat 2.3.43
+
+Vent local dans le shader photo existant : arbres, haies, massifs, pots et gazon, protection du bâti et des troncs. Masque 86 Ko ; aucun appel de rendu supplémentaire, préférence de mouvement réduit respectée. Comparaison locale ~60 i/s avant/après, cinq zones rigides témoins identiques jour/nuit. GUI et transitions vérifiées ; preuves dans apps/showcase/docs/verification/2026-11-29-villa-foliage/. Non publié, aucun changement matériel.
+
+
+
+## 29/11/2026 — Publication végétation Villa FTV 2.3.46
+
+Version visuelle validée par Donatien, commit/push autorisés. Fusion des évolutions publiées des autres interfaces, animation et masques approuvés conservés. Aucun déploiement matériel.
+
+
+## 2.3.47 — 29 novembre 2026 — M/Y Jewel : lumière naturelle et occultations
+
+Les positions des stores et rideaux réduisent progressivement la lumière du jour, sans modifier les réglages ni la contribution des circuits électriques. Le shader décompose la photo en ambiance naturelle et lumière électrique, atténue la première, puis conserve les émissions, intensités et couleurs des spots et LED. Les vitrages, la mer et les TV sont protégés ; leurs encadrements intérieurs sont atténués avec la pièce. Le textile s'assombrit aussi. Les positions intermédiaires et l'arrêt immobilisent immédiatement la luminosité. WebGL et repli Canvas suivent la même composition.
+
+Choix de démonstration : une toile bateau laisse passer davantage de jour qu'un blackout ou rideau ; la combinaison des deux multiplie leurs transmissions. Un remplissage de présentation maintient la lisibilité à fermeture complète : plancher de 24 % pour les intérieurs, 55 % au pont arrière, 82 % au Beach Club ouvert sur la mer. Ce sont des paramètres visuels, pas une étude photométrique. Aucun CH5Z, CPZ slot 1, LPZ slot 2 ou matériel modifié.
+
+Preuves : docs/verification/2026-11-29-my-jewel-daylight/. Adresse : https://crestrongui.vercel.app/interfaces/yacht/my-jewel/phone.
+## 29/11/2026 — Villa Stark : démarrage du match en entrant au cinéma
+
+Chaque entrée dans Cinema sélectionne Swisscom TV et relance le match sans pause. Les instantanés du fond synchronisé ne modifient pas la source ; le choix manuel Apple TV reste possible tant que la pièce ne change pas. Living conserve son journal et son feu filmé. Vérification navigateur : première entrée sans commande TV puis deux alternances Cinema/Living, images des programmes et du feu évolutives, aucune erreur JavaScript. Aucun nouveau crédit Runway.
+
 
 ## 29/11/2026 — Villa Stark 2.3.48 : brume, brise du salon et programmes TV
 

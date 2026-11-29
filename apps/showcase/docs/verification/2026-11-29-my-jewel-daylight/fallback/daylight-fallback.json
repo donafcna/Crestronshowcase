@@ -1,0 +1,69 @@
+{
+  "checks": [
+    {
+      "id": "Living",
+      "case": "progressive-daylight",
+      "samples": [
+        {
+          "position": 0,
+          "mean": 136.444,
+          "daylight": "1.00000",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 25,
+          "mean": 102.76,
+          "daylight": "0.71363",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 50,
+          "mean": 76.817,
+          "daylight": "0.49293",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 75,
+          "mean": 58.584,
+          "daylight": "0.33789",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 100,
+          "mean": 48.082,
+          "daylight": "0.24851",
+          "strip": "37",
+          "spots": "68"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "exterior-preserved",
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "electric-light-preserved",
+      "emitterSamples": 14760,
+      "relativeError": 0.0118,
+      "offOpenMean": 135.2346923699634,
+      "offClosedMean": 46.88120994355787,
+      "renderer": "canvas",
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "stop-freezes-daylight",
+      "mean": 52.94252216199506,
+      "daylight": "0.28991",
+      "pass": true
+    }
+  ],
+  "errors": []
+}
