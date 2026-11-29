@@ -17,8 +17,8 @@
       const horizon=(scene.horizon||40)*h/100;
       for(let y=min;y<max;y+=2){
         const depth=Math.max(0,Math.min(1,(y-horizon)/(h*.3))),fade=Math.min(1,Math.max(0,(y-horizon)/12));
-        const dx=(Math.sin(y*.032-time*.63)*.7+Math.sin(y*.071+time*.41)*.3)*(1.1+1.5*depth)*fade;
-        const dy=(Math.sin(y*.026+time*.39)*.55+Math.sin(y*.062-time*.47)*.18)*fade;
+        const dx=(Math.sin(y*.032-time*1.05)*.7+Math.sin(y*.071+time*.72)*.3)*(2.0+2.4*depth)*fade;
+        const dy=(Math.sin(y*.026+time*.7)*1.0+Math.sin(y*.062-time*.8)*.35)*fade;
         const sy=Math.max(0,Math.min(h-2,y+dy));g.drawImage(source,0,sy,w,Math.min(2,h-sy),dx,y-min,w,2);
       }
       g.globalCompositeOperation='destination-in';g.drawImage(mask,0,-min,w,h);g.globalCompositeOperation='source-over';frames++;

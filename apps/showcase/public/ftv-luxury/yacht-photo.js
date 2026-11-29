@@ -23,7 +23,7 @@
     const focal=valid.length ? valid.reduce((sum,p)=>[sum[0]+p[0]/valid.length,sum[1]+p[1]/valid.length],[0,0]) : [50,50];
     // Move towards a blend of the landmark and the centre, not an arbitrary direction.
     const sx=clamp((50-focal[0])*.00065,-.022,.022),sy=clamp((50-focal[1])*.00045,-.014,.014);
-    return {enterZoom:exterior?1.075:1.12,settleZoom:exterior?1.025:1.055,enterX:sx*.25,enterY:sy*.25,settleX:sx,settleY:sy};
+    return {enterZoom:exterior?1.03:1.12,settleZoom:exterior?1:1.055,enterX:sx*.25,enterY:sy*.25,settleX:sx,settleY:sy};
   };
   const room=()=>cfg.rooms.find(r=>r.id===state.room);
   const selection=()=>send('selection',{room:state.room,floor:room()?.floor??'all',mode:'photo',name:room()?.name||cfg.all});
@@ -42,7 +42,7 @@
       const files=manifest.views[id]?.files;if(!files)throw Error('Photographie non préparée : '+id);
       const bitmaps=await Promise.all(files.map(async file=>{const response=await fetch(new URL(file,location.href),{signal:controller.signal});if(!response.ok)throw Error('Image indisponible : '+file);const bitmap=await createImageBitmap(await response.blob());if(entry.cancelled){bitmap.close();throw new DOMException('Vue remplacée','AbortError');}entry.bitmaps.push(bitmap);return bitmap;}));
       entry.bitmaps=bitmaps;composite.width=1280;composite.height=Math.round(1280*bitmaps[0].height/bitmaps[0].width);entry.context=composite.getContext('2d',{alpha:false});entry.shade=media.get(id).shade/100;
-      if(scenes[id]?.water){const response=await fetch(`yacht-photo/masks/${id}.png`,{signal:controller.signal});if(!response.ok)throw Error('Masque de mer indisponible');const mask=await createImageBitmap(await response.blob());if(entry.cancelled){mask.close();throw new DOMException('Vue remplacée','AbortError');}entry.mask=mask;entry.water=motion.water(scenes[id],composite.width,composite.height,mask);}
+      if(scenes[id]?.water){const response=await fetch(`yacht-photo/masks/${id==='all'?'all-profile':id}.png`,{signal:controller.signal});if(!response.ok)throw Error('Masque de mer indisponible');const mask=await createImageBitmap(await response.blob());if(entry.cancelled){mask.close();throw new DOMException('Vue remplacée','AbortError');}entry.mask=mask;entry.water=motion.water(scenes[id],composite.width,composite.height,mask);}
       return entry;
     })().catch(error=>{release(entry);throw error;});return entry.promise;
   }
@@ -65,6 +65,9 @@
   function stamp(color){if(stamps.has(color))return stamps.get(color);const c=document.createElement('canvas');c.width=160;c.height=80;const g=c.getContext('2d');g.translate(80,40);g.scale(2,1);const gradient=g.createRadialGradient(0,0,0,0,0,38);gradient.addColorStop(0,color+'a0');gradient.addColorStop(.25,color+'45');gradient.addColorStop(1,color+'00');g.fillStyle=gradient;g.fillRect(-40,-40,80,80);stamps.set(color,c);if(stamps.size>12)stamps.delete(stamps.keys().next().value);return c;}
   function exteriorLights(g,w,h){
     const values=controller.state().levels,anchors=manifest.exterior;
+    // Additional soft underwater pools follow the hull in the overview.
+    const underwater=Math.max(values.underwater_port||0,values.underwater_starboard||0,values.underwater_bow||0,values.underwater_stern||0)/100;
+    if(underwater>.001){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=underwater*.7;for(const [x,y] of [[.16,.575],[.28,.61],[.40,.64],[.52,.67],[.64,.70],[.76,.72],[.86,.73]])g.drawImage(stamp('#15cfff'),w*(1-(.245+.55*x)-.0385),h*(.258+.66*(.215+.65*y)-.008),w*.077,h*.016);g.restore();}
     for(const circuit of core.circuits){const a=anchors[circuit.id],amount=values[circuit.id]/100;if(!a||amount<.001)continue;g.save();g.globalAlpha=amount;g.globalCompositeOperation='lighter';
       const [x,y,radius,stretch=2]=a,color=state.displayTint!=='#ffd7a2'&&['signature','hospitality','party'].includes(circuit.group)?state.displayTint:circuit.color;g.drawImage(stamp(color),w*(x-radius*stretch),h*(y-radius),w*radius*stretch*2,h*radius*2);g.restore();
     }
@@ -119,8 +122,10 @@
     fade=reduced.matches?1:Math.min(1,fade+dt/.65);const alpha=ease(fade),ratio=canvas.width/innerWidth,v=viewport||{x:0,y:0,w:innerWidth,h:innerHeight};
     ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);if(held&&fade<1){ctx.globalAlpha=1;ctx.drawImage(frozen,0,0,canvas.width,canvas.height);}
     ctx.setTransform(ratio,0,0,ratio,0,0);ctx.save();ctx.beginPath();ctx.rect(v.x,v.y,v.w,v.h);ctx.clip();
-    const aspect=active.composite.width/active.composite.height,baseW=Math.max(v.w,v.h*aspect),baseH=baseW/aspect,w=baseW*state.zoom,h=baseH*state.zoom;
-    const x=clamp(v.x+(v.w-w)/2+cameraX*v.w+panX,v.x+v.w-w,v.x),y=clamp(v.y+(v.h-h)/2+cameraY*v.h+panY,v.y+v.h-h,v.y);ctx.globalAlpha=alpha;ctx.drawImage(active.composite,x,y,w,h);
+    const aspect=active.composite.width/active.composite.height, overview=active.id==='all';
+    const baseW=Math.max(v.w,v.h*aspect),baseH=baseW/aspect,w=baseW*state.zoom,h=baseH*state.zoom;
+    const x=clamp(v.x+(v.w-w)/2+cameraX*v.w+panX,v.x+v.w-w,v.x),y=clamp(v.y+(v.h-h)/2+cameraY*v.h+panY,v.y+v.h-h,v.y);ctx.globalAlpha=alpha;
+    ctx.drawImage(active.composite,x,y,w,h);
     if(waterMoving)ctx.drawImage(active.water.surface,x,y+active.water.top/active.water.fullHeight*h,w,active.water.surface.height/active.water.fullHeight*h);
     if(scenes[active.id]?.tv&&media.get(active.id).tv.power&&active.tvFrame){ctx.save();ctx.translate(x,y);ctx.scale(w/active.composite.width,h/active.composite.height);motion.project(ctx,active.tvFrame,scenes[active.id].tv,active.composite.width,active.composite.height);ctx.restore();}
     ctx.restore();ctx.globalAlpha=1;

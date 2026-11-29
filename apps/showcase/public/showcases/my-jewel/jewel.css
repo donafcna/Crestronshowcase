@@ -1,7 +1,7 @@
 /* M/Y Jewel — Riviera, photograph-based marine scenes, GUI inherited from Villa Stark. */
 .house-stage>img,.house-stage>.base,.house-stage>.hero,.house-stage>.house-photo {display:none!important}
 .jewel-hero,.jewel-water,.jewel-evening,.jewel-deck-light,.jewel-light-plane{position:absolute;inset:0;pointer-events:none}
-.jewel-hero{background:url(assets/hero.png) center/100% 100% no-repeat}
+.jewel-hero{background:url(assets/hero-wide.png) center/100% 100% no-repeat}
 .jewel-water{width:100%;height:100%;z-index:1}
 .jewel-evening{z-index:2;background:#09152c;opacity:0;mix-blend-mode:multiply;transition:opacity 4s}
 [data-scene=night]>.jewel-evening{opacity:.55}[data-scene=evening]>.jewel-evening{opacity:.2}
@@ -10,6 +10,20 @@
 .jewel-sign{position:absolute;right:5%;top:12%;z-index:4;color:white;text-shadow:0 2px 12px #000b;letter-spacing:.15em;font-size:clamp(25px,4vw,70px);font-family:Georgia,serif}
 .jewel-sign span{font-size:.35em}.jewel-sign small{display:block;font:10px Arial,sans-serif;letter-spacing:.24em;margin-top:12px}
 .jewel-zones{position:absolute;z-index:5;left:42%;right:11%;bottom:5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+html[data-mode=background] .jewel-zones{display:none}
+html[data-mode=background] .jewel-zone{position:absolute;pointer-events:auto;min-height:0;padding:0;background:transparent;border:1px solid transparent;border-radius:7px;color:transparent;font-size:0;transition:background .2s,border-color .2s}
+html[data-mode=background] .jewel-zone:hover,html[data-mode=background] .jewel-zone:focus-visible{background:#ffffff30;border-color:#ffe1a0;outline:2px solid #fff9}
+html[data-mode=background] .jewel-zone[data-room=Pool]{left:23%;top:55%;width:9%;height:7%}
+html[data-mode=background] .jewel-zone[data-room=Entry]{left:28%;top:51%;width:8%;height:5%}
+html[data-mode=background] .jewel-zone[data-room=Living]{left:43%;top:50%;width:10%;height:6%}
+html[data-mode=background] .jewel-zone[data-room=Dining]{left:53%;top:49%;width:7%;height:6%}
+html[data-mode=background] .jewel-zone[data-room=Kitchen]{left:39%;top:45%;width:8%;height:5%}
+html[data-mode=background] .jewel-zone[data-room=Office]{left:57%;top:44%;width:8%;height:5%}
+html[data-mode=background] .jewel-zone[data-room=Cinema]{left:43%;top:56%;width:7%;height:5%}
+html[data-mode=background] .jewel-zone[data-room=Fitness]{left:35%;top:56%;width:7%;height:5%}
+html[data-mode=background] .jewel-zone[data-room=Master]{left:51%;top:56%;width:8%;height:5%}
+html[data-mode=background] .jewel-zone[data-room=Bedroom]{left:60%;top:56%;width:7%;height:5%}
+@media(prefers-reduced-motion:reduce){html[data-mode=background] .jewel-zones{animation:none}.room-view{transition:none!important}}
 .jewel-zone{min-height:44px;background:#102432ed;color:#fff;border:1px solid #a9c5cc;border-radius:6px;font:11px Arial,sans-serif;cursor:pointer;padding:6px}
 .jewel-zone.lit{border-color:#f5cf8b}.jewel-zone:hover,.jewel-zone:focus-visible{background:#31576a;outline:2px solid #fff}
 .house-stage.zoomed{pointer-events:none}.rv-photo{background-repeat:no-repeat!important}.rv-shade{z-index:6}.rv-tv{z-index:7}.rv-title,.rv-panel,.rv-back{z-index:9!important}
@@ -28,6 +42,7 @@
 /* Same aspect and composition as the host background; water sampling shares its coordinates. */
 html[data-mode=background] .house-wrap{width:max(100vw,calc(100vh * 16 / 9));aspect-ratio:16/9}
 html[data-mode=background] .house-stage,html[data-mode=background] .house-box{aspect-ratio:16/9}
+.house-stage[data-scene=night]::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse 9% 9% at 27% 65%,#58f7ffb8,transparent 75%),radial-gradient(ellipse 11% 11% at 35% 66%,#29dff9b8,transparent 75%),radial-gradient(ellipse 11% 11% at 49% 66%,#36edffbd,transparent 75%),radial-gradient(ellipse 11% 11% at 63% 66%,#39ebffb8,transparent 75%),radial-gradient(ellipse 10% 10% at 70% 66%,#32e6ffb5,transparent 75%),radial-gradient(ellipse 8% 8% at 74% 65%,#65f9ffa8,transparent 75%),radial-gradient(ellipse 25% 4% at 55% 51%,#ffd48455,transparent 75%),radial-gradient(ellipse 25% 4% at 53% 40%,#ffcc7e66,transparent 75%),radial-gradient(ellipse 22% 4% at 53% 30%,#ffe2aa66,transparent 75%);mix-blend-mode:screen}
 @media(max-width:600px){.jewel-zones{left:5%;right:5%;grid-template-columns:repeat(5,minmax(0,1fr));bottom:3%}.jewel-zone{font-size:9px;min-height:40px}.jewel-sign{top:8%}.jewel-sign small{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.jewel-evening,.jewel-light-plane{transition:none}}
 .jewel-sign{right:calc((100% - 100vw)/2 + 230px);font-size:42px}
@@ -103,3 +118,4 @@ html[data-mode=panel] #page>.room-shades .shade-card .pos{grid-row:4!important}
 
 /* A fixed number of material pleats compresses with the GUI curtain width. */
 .room-shades .is-curtain .shade-vis .blind.blackout{background-image:repeating-linear-gradient(90deg,#b1a28c 0%,#d6c8b0 2.1%,#f1e6d3 4.2%,#e4d7c2 6.3%,#c0b29c 8.3%,#b1a28c 10%);background-size:100% 100%}
+
