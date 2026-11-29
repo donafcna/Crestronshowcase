@@ -12,3 +12,5 @@ Décision de rendu : trame fine (grain 0,16), préférée à la variante plus te
 - Détails Living/Office : variantes `fine` retenue et `textured` ; captures des stores Office/Dining à 75 %.
 
 Build et lint passent avec les avertissements historiques des logs. Aucun CH5Z, CPZ slot 1, LPZ slot 2 ou matériel modifié.
+
+Production : version 2.3.59, commit e600021a, déploiement dpl_5hC8c8nj39NFy5v1ZEneNVeXcB4w READY. Quatre sources publiques conformes par SHA-256 ; captures de détail Living (rideau) et Office (store bateau) réalisées en ligne sans erreur console.
