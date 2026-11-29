@@ -13,6 +13,16 @@
 .jewel-zone{min-height:44px;background:#102432ed;color:#fff;border:1px solid #a9c5cc;border-radius:6px;font:11px Arial,sans-serif;cursor:pointer;padding:6px}
 .jewel-zone.lit{border-color:#f5cf8b}.jewel-zone:hover,.jewel-zone:focus-visible{background:#31576a;outline:2px solid #fff}
 .house-stage.zoomed{pointer-events:none}.rv-photo{background-repeat:no-repeat!important}.rv-shade{z-index:6}.rv-tv{z-index:7}.rv-title,.rv-panel,.rv-back{z-index:9!important}
+/* Same quiet photo-camera language as Villa FTV: a long, eased dolly with no jump at each room change. */
+.rv-camera{position:absolute;inset:0;overflow:hidden;transform-origin:50% 50%;will-change:transform;z-index:0}
+.rv-camera>.rv-photo,.rv-camera>.jewel-water,.rv-camera>.jewel-evening,.rv-camera>.jewel-light-plane,.rv-camera>.rv-shade,.rv-camera>.rv-tv,.rv-camera>.jewel-fixture-renderer{position:absolute;inset:0;width:100%;height:100%}
+.rv-camera.is-moving{animation:rv-camera-dolly var(--camera-duration,28s) cubic-bezier(.42,0,.2,1) infinite alternate}
+.rv-camera-outgoing{z-index:1;pointer-events:none;opacity:1;transition:opacity 1.35s cubic-bezier(.645,.045,.355,1)}
+.rv-camera-outgoing.is-leaving{opacity:0}
+@keyframes rv-camera-dolly{from{transform:translate3d(var(--camera-x0,-.55%),var(--camera-y0,.35%),0) scale(var(--camera-s0,1.03))}to{transform:translate3d(var(--camera-x1,.65%),var(--camera-y1,-.3%),0) scale(var(--camera-s1,1.065))}}
+.house-stage[data-camera-motion=true]>.house-base,.house-stage[data-camera-motion=true]>.jewel-hero,.house-stage[data-camera-motion=true]>.jewel-water,.house-stage[data-camera-motion=true]>.jewel-evening,.house-stage[data-camera-motion=true]>.jewel-deck-light{transform-origin:50% 50%;will-change:transform;animation:jewel-exterior-dolly 34s cubic-bezier(.42,0,.2,1) infinite alternate}
+@keyframes jewel-exterior-dolly{from{transform:translate3d(-.32%,.18%,0) scale(1.02)}to{transform:translate3d(.38%,-.2%,0) scale(1.045)}}
+@media(prefers-reduced-motion:reduce){.rv-camera.is-moving,.house-stage[data-camera-motion=true]>.house-base,.house-stage[data-camera-motion=true]>.jewel-hero,.house-stage[data-camera-motion=true]>.jewel-water,.house-stage[data-camera-motion=true]>.jewel-evening,.house-stage[data-camera-motion=true]>.jewel-deck-light{animation:none!important;transform:none!important}}
 .home-bg{background-image:url(assets/hero.png)!important}.home-bg::after{background:linear-gradient(180deg,#06152170,#061521dd)!important}
 .jewel-camera{background:url(assets/room-Entry-hd.png) center/100% 100% no-repeat!important}
 /* Same aspect and composition as the host background; water sampling shares its coordinates. */

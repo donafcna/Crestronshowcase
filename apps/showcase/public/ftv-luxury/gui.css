@@ -59,3 +59,11 @@
 
 /* Onglet Vue 3D mis de cote (tab3d absent) : les commandes prennent toute la largeur. */
 .no-3d .workspace{grid-template-columns:1fr}.no-3d .workspace>.model-card{display:none!important}.no-3d #expand{display:none}
+
+/* Photographic yacht TV: same touch targets and theme tokens as shared controls. */
+.yacht-tv .source-list{grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0}
+.yacht-tv .play-row{margin:8px 0}.yacht-tv>button{width:100%;min-height:40px}
+.yacht-remote{display:grid;grid-template-columns:repeat(3,44px);justify-content:center;gap:4px;margin:8px 0}
+.yacht-remote button{height:40px;min-width:40px;padding:0}.yacht-remote [data-yacht-tv-nav=up]{grid-column:2}
+.yacht-remote [data-yacht-tv-nav=left]{grid-column:1;grid-row:2}.yacht-remote [data-yacht-tv-nav=ok]{grid-column:2;grid-row:2}.yacht-remote [data-yacht-tv-nav=right]{grid-column:3;grid-row:2}.yacht-remote [data-yacht-tv-nav=down]{grid-column:2;grid-row:3}
+.yacht-tv .slider-row{margin:8px 0}.yacht-tv .slider-hint{margin:5px 0}
