@@ -92,9 +92,9 @@
   {
     "room": "Exterior",
     "rigidProbesMaxRGB": [
-      18.0,
-      107.0,
-      105.0
+      0.0,
+      0.0,
+      0.0
     ],
     "videoAdvanced": true,
     "ready": 4
