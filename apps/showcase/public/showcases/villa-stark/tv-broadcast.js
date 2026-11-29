@@ -35,7 +35,7 @@ export function createTVBroadcast() {
  function stream(programme){
   if(streams.has(programme))return streams.get(programme);
   const video=document.createElement('video');video.muted=true;video.loop=true;video.playsInline=true;video.preload='metadata';video.hidden=true;
-  video.setAttribute('aria-hidden','true');video.dataset.tvProgramme=programme;video.src=new URL(`./assets/video/${programme}.mp4`,import.meta.url).href;document.body.appendChild(video);
+  video.setAttribute('aria-hidden','true');video.dataset.tvProgramme=programme;video.src=new URL(`./assets/video/${programme}.mp4?v=2026-11-29-football-20s`,import.meta.url).href;document.body.appendChild(video);
   const poster=new Image();poster.src=new URL(`./assets/video/${programme}-poster.jpg`,import.meta.url).href;
   const r={video,poster,pending:false};streams.set(programme,r);return r;
  }

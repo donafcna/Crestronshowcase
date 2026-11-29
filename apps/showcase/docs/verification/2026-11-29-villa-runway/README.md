@@ -23,3 +23,6 @@ Local preview only; no commit, push or deployment for this batch.
 ## 2.3.64 — two tennis views
 New Runway task a43c3553-c372-445b-ad91-64e129a32cbd, 5s, 150 credits. Requested sideline profile; generated camera is low courtside, looking from behind a baseline rather than strictly lateral. Kept as a complementary ground-level view, not an exact profile.
 Combined original overhead 0–5s and new court-level 5–10s into tennis-two-angles.mp4 (881991 bytes,1280x720,24fps,H264 faststart). Shared programme mapping replaces tennis everywhere using TVStage. Browser verified both views on Bar & Lounge and Salon, playback crossing10s back to0, no reported errors. 3s sample:59.98fps,p9517.2ms,max17.7ms. Build passed. Local only.
+
+## 2.3.66 local candidate
+Football source preserved, 10s original plus 10s Runway continuation (415a0cc2-7d78-4678-b52e-0245e227b34a). Visual frames confirm matching stadium, kits and starting ball position; two reds enter the passing triangle and apply pressure. 20s silent H264 faststart, 2489366 bytes. Source mapping Swisscom football restored; IPTV remains tennis. Local GUI reports duration20, ready4, playing, no errors. No new publication.

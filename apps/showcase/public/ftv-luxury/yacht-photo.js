@@ -84,7 +84,7 @@
     if(entry.id==='all')exteriorLights(g,w,h);g.globalAlpha=1;g.globalCompositeOperation='source-over';motion.shades(g,scenes[entry.id],entry.shade,w,h);entry.dirty=false;state.composites++;
   }
   function updateMedia(){const m=media.get(state.room),playing=m?.tv.power?m.tv.playing&&!m.tv.muted&&m.tv.volume>0:m?.playing&&!m.muted&&m.volume>0;mediaLabel.hidden=!m?.playing&&!m?.tv.power;mediaLabel.textContent=m?.tv.power?`${m.tv.source} · ${m.tv.playing?'Lecture':'Pause'} · ${m.tv.muted?'Muet':m.tv.volume+' %'}`:m?.playing?`${m.source} · ${m.muted?'Muet':m.volume+' %'}`:'';mediaLabel.classList.toggle('playing',!!playing);mediaLabel.style.setProperty('--level',String((m?.tv.power?m.tv.volume:m?.volume||0)/100));}
-  function ensureBroadcast(){if(broadcastPromise)return;broadcastPromise=import('../showcases/villa-stark/tv-broadcast.js').then(module=>{broadcast=module.createTVBroadcast();tvRevision++;schedule();}).catch(()=>{state.mediaError='Programme TV indisponible';schedule();});}
+  function ensureBroadcast(){if(broadcastPromise)return;broadcastPromise=import('../showcases/villa-stark/tv-broadcast.js?v=2026-11-29-football-20s').then(module=>{broadcast=module.createTVBroadcast();tvRevision++;schedule();}).catch(()=>{state.mediaError='Programme TV indisponible';schedule();});}
   function paintTV(now){
     const m=media.get(active.id).tv;if(!scenes[active.id]?.tv||!m.power){broadcast?.setActive(false);return false;}
     ensureBroadcast();const fresh=!active.tvFrame||active.tvRevision!==(m.generation||0)||active.engineRevision!==tvRevision;

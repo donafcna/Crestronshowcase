@@ -23,9 +23,9 @@ import { createResidence } from './residence.js?v=2026-11-22-chalet-1';
 import { enrichRoom } from './room-features.js?v=2026-09-27-residence-1';
 import { furnishSpecialRoom } from './special-rooms.js?v=2026-09-17-rooms-1';
 import { createSalonPhoto } from './salon-photo.js?v=2026-11-28-1';
-import { createVillaPhoto } from './villa-photo.js?v=2026-11-29-wind-3';
-import { PHOTO_ROOMS } from './villa-photo-layouts.js';
-import { createTVStage } from './tv-stage.js?v=2026-11-29-runway-2';
+import { createVillaPhoto } from './villa-photo.js?v=2026-11-29-window-fill-1';
+import { PHOTO_ROOMS } from './villa-photo-layouts.js?v=2026-11-29-window-fill-1';
+import { createTVStage } from './tv-stage.js?v=2026-11-29-runway-5';
 import { drawProgramme } from './tv-programmes.js?v=2026-09-16-estate-2';
 import { addNaturalMotion } from './natural-motion.js?v=2026-11-22-villa-4';
 

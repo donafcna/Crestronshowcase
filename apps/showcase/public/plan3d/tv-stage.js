@@ -9,7 +9,7 @@ export function createTVStage(renderer,{realisticRace=true,detailedRaceMaterials
   function prepareClip(kind){
     if(clips.has(kind))return clips.get(kind);
     const video=document.createElement('video');video.muted=true;video.loop=true;video.playsInline=true;video.preload='auto';
-    video.src=new URL(({0:'./media/adventure-runway.mp4',1:'./media/f1-runway.mp4',3:'./media/tennis-two-angles.mp4'})[kind],import.meta.url).href;
+    video.src=new URL(({0:'./media/adventure-runway.mp4',1:'./media/f1-runway.mp4',2:'./media/football-pressing.mp4',3:'./media/tennis-two-angles.mp4'})[kind],import.meta.url).href;
     const texture=new T.VideoTexture(video);texture.colorSpace=T.SRGBColorSpace;
     const clip={video,texture,failed:false};video.addEventListener('error',()=>{clip.failed=true;});clips.set(kind,clip);return clip;
   }
@@ -68,11 +68,11 @@ export function createTVStage(renderer,{realisticRace=true,detailedRaceMaterials
     pause(){clips.forEach(c=>c.video.pause());},
     render(source,time,channel=0,paused=false){
       const programme=(source-1+channel)%4;
-      activeClip=programme!==2?prepareClip(programme):null;
+      activeClip=prepareClip(programme);
       clips.forEach(c=>{if(c!==activeClip||paused)c.video.pause();});
       if(activeClip&&!paused&&activeClip.video.paused&&!activeClip.failed)activeClip.video.play().catch(()=>{});
       if(activeClip?.video.readyState>=2&&!activeClip.failed){currentKind=['film','race','football','tennis'][programme];return currentKind;}
-      const kind=(source-1+channel)%4,{scene,camera,objects,venue}=scenes.get(kind)||create(kind);currentKind=['film','race','football','tennis'][kind];
+      const kind=programme,{scene,camera,objects,venue}=scenes.get(kind)||create(kind);currentKind=['film','race','football','tennis'][kind];
       if(kind===0){const x=(time*2.4)%70-35;objects.forEach((o,i)=>o.position.x=x-i*4.7);camera.position.x=12+Math.sin(time*.12)*5;camera.lookAt(x*.18,3,0);}
       else if(kind===1&&realisticRace)venue.update(time);
       else if(kind===1)objects.forEach((o,i)=>{const a=time*.4+i*.75;o.position.set(18*Math.cos(a),0,10*Math.sin(a));o.rotation.y=Math.atan2(-18*Math.sin(a),10*Math.cos(a));});

@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.min.js';
-import { PHOTO_ROOMS } from './villa-photo-layouts.js';
+import { PHOTO_ROOMS } from './villa-photo-layouts.js?v=2026-11-29-window-fill-1';
 import { navigationFrame, navigationDuration, navigationOpacity } from './villa-photo-navigation.js?v=2026-11-29-fullscreen-2';
 
 // One shared renderer, two visible photograph layers during a dissolve, at most
@@ -41,7 +41,7 @@ export function createVillaPhoto(renderer) {
     uniform float windStrength, detailStrength;
     uniform float opacity, lightLevel, time, naturalLight, overview, audioLevel, hvac, heating, steam, heat;
     uniform vec3 motors;
-    uniform vec4 windowRect, steamRect;
+    uniform vec4 windowRect, steamRect, landscapeSource;
     uniform vec2 heatPoint;
     uniform vec2 water[5]; uniform int waterCount;
     varying vec2 vUv;
@@ -55,8 +55,15 @@ export function createVillaPhoto(renderer) {
     }
     void main(){
       vec2 p=vec2(vUv.x,1.-vUv.y),uv=vUv;
+      // Fill the window opening from the existing landscape, without an extra texture.
+      if(landscapeSource.z>0. && inside(p,windowRect)>.5){
+        vec2 q=(p-windowRect.xy)/windowRect.zw;
+        vec2 samplePoint=landscapeSource.xy+q*landscapeSource.zw;
+        uv=vec2(samplePoint.x,1.-samplePoint.y);
+      }
+      vec2 landscapeUv=uv;
       if(windStrength>0.){
-        vec2 vegetation=texture2D(foliageMap,vUv).rg;
+        vec2 vegetation=texture2D(foliageMap,landscapeUv).rg;
         // Broad, slow gusts keep neighbouring branches moving together.
         // Existing masks anchor trunks and exclude architecture and mountains.
         float gust=.72*sin(time*.43)+.20*sin(time*.71+.8)+.08*sin(time*1.13+1.7);
@@ -65,11 +72,11 @@ export function createVillaPhoto(renderer) {
         vec2 shift=vec2(1.65*gust+.35*canopy+.08*tips,
                         .16*sin(time*.43+.5))*vegetation.r;
         shift+=vec2(.16*gust,.025*tips)*vegetation.g;
-        vec2 candidate=vUv+shift/vec2(1672.,941.);
+        vec2 candidate=landscapeUv+shift/vec2(1672.,941.);
         // Also guard the sampled position: never pull masonry across a mask edge.
         vec2 destination=texture2D(foliageMap,candidate).rg;
         float guard=smoothstep(0.,.04,max(destination.r,destination.g));
-        uv=mix(vUv,candidate,guard*windStrength);
+        uv=mix(landscapeUv,candidate,guard*windStrength);
       }
       float wet=waterMask(p);
       uv.x+=wet*.0007*sin(p.y*170.+time*1.3);uv.y+=wet*.0005*sin(p.x*140.+time*.9);
@@ -107,7 +114,7 @@ export function createVillaPhoto(renderer) {
       #include <colorspace_fragment>
     }`;
   function layer() {
-    const uniforms = {dayMap:{value:null},offMap:{value:null},opacity:{value:1},lightLevel:{value:1},time:{value:0},naturalLight:{value:1},overview:{value:0},audioLevel:{value:0},hvac:{value:0},heating:{value:0},steam:{value:0},heat:{value:0},motors:{value:new T.Vector3()},windowRect:{value:new T.Vector4()},steamRect:{value:new T.Vector4()},heatPoint:{value:new T.Vector2()},water:{value:Array.from({length:5},()=>new T.Vector2())},waterCount:{value:0}};
+    const uniforms = {dayMap:{value:null},offMap:{value:null},opacity:{value:1},lightLevel:{value:1},time:{value:0},naturalLight:{value:1},overview:{value:0},audioLevel:{value:0},hvac:{value:0},heating:{value:0},steam:{value:0},heat:{value:0},motors:{value:new T.Vector3()},windowRect:{value:new T.Vector4()},landscapeSource:{value:new T.Vector4()},steamRect:{value:new T.Vector4()},heatPoint:{value:new T.Vector2()},water:{value:Array.from({length:5},()=>new T.Vector2())},waterCount:{value:0}};
     const material = new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,transparent:true,side:T.DoubleSide,depthTest:false,depthWrite:false,toneMapped:false});
     const mesh = new T.Mesh(geometry,material); mesh.frustumCulled=false; scene.add(mesh);
     const backgroundMaterial=new T.MeshBasicMaterial({color:0x101719,side:T.DoubleSide,transparent:true,depthTest:false,depthWrite:false,toneMapped:false});
@@ -193,6 +200,7 @@ export function createVillaPhoto(renderer) {
     u.lightLevel.value=level;
     u.motors.value.set(clamp(R?.shades?.volet?.pos),clamp(R?.shades?.store?.pos),clamp(R?.shades?.rideau?.pos));
     u.windowRect.value.fromArray(def.window||[0,0,0,0]);
+    u.landscapeSource.value.fromArray(def.landscapeSource||[0,0,0,0]);
     u.waterCount.value=def.water?.length||0;def.water?.forEach((p,i)=>u.water.value[i].fromArray(p));
     u.steamRect.value.fromArray(def.steam||[0,0,0,0]);u.heatPoint.value.fromArray(def.heat||[0,0]);
     u.steam.value=R?.wellness?.hammamOn?clamp((R.wellness.humidity||50)/100):0;
