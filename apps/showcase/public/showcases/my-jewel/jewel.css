@@ -1,7 +1,7 @@
 /* M/Y Jewel — Riviera, photograph-based marine scenes, GUI inherited from Villa Stark. */
 .house-stage>img,.house-stage>.base,.house-stage>.hero,.house-stage>.house-photo {display:none!important}
 .jewel-hero,.jewel-water,.jewel-evening,.jewel-deck-light,.jewel-light-plane{position:absolute;inset:0;pointer-events:none}
-.jewel-hero{background:url(assets/hero-wide.png) center/100% 100% no-repeat}
+.jewel-hero{background:url(assets/hero-stern.png) center/100% 100% no-repeat}
 .jewel-water{width:100%;height:100%;z-index:1}
 .jewel-evening{z-index:2;background:#09152c;opacity:0;mix-blend-mode:multiply;transition:opacity 4s}
 [data-scene=night]>.jewel-evening{opacity:.55}[data-scene=evening]>.jewel-evening{opacity:.2}
