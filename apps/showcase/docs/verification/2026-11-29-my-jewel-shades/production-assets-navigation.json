@@ -1,0 +1,61 @@
+{
+  "commit": "4f264b2691a076fea5333a9d19437fd296fd4b16",
+  "checks": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "sha256": "1135b73f440119cd31afa69722d1a6c849b2978a9e629e4c9d4d124a746ef4b7",
+      "pass": true
+    },
+    {
+      "file": "app.js",
+      "status": 200,
+      "sha256": "1e7d94c38cd14df1ae661ab514a71ae3c15f7f49a373b5cb81579b9a9448002f",
+      "pass": true
+    },
+    {
+      "file": "jewel.css",
+      "status": 200,
+      "sha256": "ada99fd94333c322a6ecda11e827d56ecc983a71ad9d1dc52c40cd6b5028b31b",
+      "pass": true
+    },
+    {
+      "file": "scene-manifest.js",
+      "status": 200,
+      "sha256": "e0704b679969334430677cacd861f0389736391cdc18abe2e1d057d296fcc2d5",
+      "pass": true
+    },
+    {
+      "file": "shade-scene.js",
+      "status": 200,
+      "sha256": "556045cbc969c067b5a21dcda9a1a25612e843249b1f4bf0c2a1caa4583c2d28",
+      "pass": true
+    },
+    {
+      "file": "lighting-scene.js",
+      "status": 200,
+      "sha256": "623abc750bb8fe59f146f4ff5dbe5d261f3721e3a8444949e287d65346998d01",
+      "pass": true
+    },
+    {
+      "file": "style.css",
+      "status": 200,
+      "sha256": "183551c516a09ae84bb3e379833c02971f4b5ab0c9dc73108c2bc684c0fba566",
+      "pass": true
+    },
+    {
+      "case": "legacy-sector-redirect",
+      "suffix": "",
+      "status": 308,
+      "location": "/interfaces/yacht/",
+      "pass": true
+    },
+    {
+      "case": "legacy-sector-redirect",
+      "suffix": "/my-jewel/phone?lang=en&kiosk=1",
+      "status": 308,
+      "location": "/interfaces/yacht/my-jewel/phone?lang=en&kiosk=1",
+      "pass": true
+    }
+  ]
+}

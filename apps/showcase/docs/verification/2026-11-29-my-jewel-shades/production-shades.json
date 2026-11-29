@@ -1,0 +1,114 @@
+{
+  "checks": [
+    {
+      "id": "Living",
+      "case": "closing-stop",
+      "positions": {
+        "roman": 17.6,
+        "blackout": 17.8
+      },
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "opening-stop",
+      "positions": {
+        "roman": 10.6,
+        "blackout": 10.9
+      },
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "position-37",
+      "positions": {
+        "roman": 37,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "independence",
+      "positions": {
+        "roman": 100,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "closed",
+      "geometry": {
+        "panes": 4,
+        "width": 842.68798828125,
+        "height": 333.1139831542969,
+        "viewBox": "0 0 1672 941"
+      },
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "open",
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "closing-stop",
+      "positions": {
+        "roman": 17.7,
+        "blackout": 17.7
+      },
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "opening-stop",
+      "positions": {
+        "roman": 10.8,
+        "blackout": 11
+      },
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "position-37",
+      "positions": {
+        "roman": 37,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "independence",
+      "positions": {
+        "roman": 100,
+        "blackout": 37
+      },
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "closed",
+      "geometry": {
+        "panes": 2,
+        "width": 172.21600341796875,
+        "height": 504.3759765625,
+        "viewBox": "0 0 1672 941"
+      },
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "open",
+      "pass": true
+    },
+    {
+      "case": "global-travel",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "noSound": true
+}

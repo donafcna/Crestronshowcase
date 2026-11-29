@@ -3,7 +3,7 @@ const fs=require('fs'),path=require('path');const{chromium}=require(process.env.
 const read=()=>p.locator('.rv-shade').evaluate(e=>Object.fromEntries([...e.querySelectorAll('g[data-shade]')].map(g=>[g.dataset.shade,+g.dataset.position])));
 const button=(type,name)=>c.locator(`.shade-card[data-type=${type}]`).getByRole('button',{name:new RegExp(name)});
 const at=async value=>p.waitForFunction(value=>[...document.querySelectorAll('.rv-shade g[data-shade]')].every(g=>Math.abs(+g.dataset.position-value)<.1),value,{timeout:11000});
-for(const id of ['Living','Dining','Kitchen','Office','Cinema','Fitness','Entry','Master','Bedroom','Pool']){
+for(const id of (process.env.JEWEL_SHADE_ROOMS?process.env.JEWEL_SHADE_ROOMS.split(','):['Living','Dining','Kitchen','Office','Cinema','Fitness','Entry','Master','Bedroom','Pool'])){
  await c.getByRole('combobox',{name:'Pièce des stores'}).selectOption(id);await p.waitForFunction(id=>document.querySelector('.rv-shade').dataset.sceneRoom===id,id);await at(0);
  for(const type of['roman','blackout'])await button(type,'FERMER').click();await p.waitForTimeout(1050);for(const type of['roman','blackout'])await button(type,'ARRÊTER').click();await p.waitForTimeout(100);const stop=await read();await p.waitForTimeout(350);const frozen=await read();checks.push({id,case:'closing-stop',positions:stop,pass:Object.keys(stop).length===2&&Object.values(stop).every(v=>v>0&&v<100)&&JSON.stringify(stop)===JSON.stringify(frozen)});
  await p.screenshot({path:path.join(out,id+'-partial.jpg'),type:'jpeg',quality:85});

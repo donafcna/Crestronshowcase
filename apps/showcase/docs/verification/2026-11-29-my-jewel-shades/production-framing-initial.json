@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "id": "Cinema",
+      "width": 1600,
+      "height": 900,
+      "case": "glass-corners",
+      "maxError": 14.38913022640364,
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "width": 1591,
+      "height": 959,
+      "case": "glass-corners",
+      "maxError": 14.189631122714266,
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "width": 1920,
+      "height": 1200,
+      "case": "glass-corners",
+      "maxError": 14.211626320429529,
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "width": 1024,
+      "height": 768,
+      "case": "glass-corners",
+      "maxError": 13.989342000444445,
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "width": 900,
+      "height": 1100,
+      "case": "glass-corners",
+      "maxError": 13.882965893212985,
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "width": 1600,
+      "height": 900,
+      "case": "glass-corners",
+      "maxError": 9.027079352365792,
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "width": 1591,
+      "height": 959,
+      "case": "glass-corners",
+      "maxError": 9.201071025364625,
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "width": 1920,
+      "height": 1200,
+      "case": "glass-corners",
+      "maxError": 8.894175145440384,
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "width": 1024,
+      "height": 768,
+      "case": "glass-corners",
+      "maxError": 9.048190595474702,
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "width": 900,
+      "height": 1100,
+      "case": "glass-corners",
+      "maxError": 8.77899968988941,
+      "pass": true
+    },
+    {
+      "case": "yacht-navigation",
+      "pass": true
+    }
+  ],
+  "errors": [
+    "404 https://crestrongui.vercel.app/showcases/my-jewel/assets/video/journal-tv-poster.jpg",
+    "404 https://crestrongui.vercel.app/showcases/my-jewel/assets/video/journal-tv.mp4"
+  ]
+}

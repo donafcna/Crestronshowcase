@@ -37,8 +37,8 @@ export function createTVBroadcast() {
   const appleHome=createAppleHome();
   const video=document.createElement('video');video.muted=true;video.loop=true;video.playsInline=true;video.preload='none';
   video.hidden=true;video.setAttribute('aria-hidden','true');video.dataset.tvProgramme='journal-tv';document.body.appendChild(video);
-  video.src=new URL('./assets/video/journal-tv.mp4',import.meta.url).href;
-  const poster=new Image();poster.src=new URL('./assets/video/journal-tv-poster.jpg',import.meta.url).href;
+  video.src=new URL('/showcases/villa-stark/assets/video/journal-tv.mp4',import.meta.url).href;
+  const poster=new Image();poster.src=new URL('/showcases/villa-stark/assets/video/journal-tv-poster.jpg',import.meta.url).href;
   const waiting=document.createElement('canvas');waiting.width=640;waiting.height=360;
   const waitingContext=waiting.getContext('2d');waitingContext.fillStyle='#10243c';waitingContext.fillRect(0,0,640,360);
   let playPending=false;

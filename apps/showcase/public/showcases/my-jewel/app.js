@@ -364,7 +364,7 @@ let drawTVProgramme = null, tvBroadcast = null, tvEngineRequested = false, tvAni
 function loadTVEngine() {
   if (tvEngineRequested) return;
   tvEngineRequested = true;
-  import("./tv-broadcast.js?v=2.3.32").then(module=>{tvBroadcast=module.createTVBroadcast();}).catch(()=>{
+  import("./tv-broadcast.js?v=2.3.45").then(module=>{tvBroadcast=module.createTVBroadcast();}).catch(()=>{
     import("/plan3d/tv-programmes.js").then(module=>{drawTVProgramme=module.drawProgramme;}).catch(()=>{});
   });
 }
