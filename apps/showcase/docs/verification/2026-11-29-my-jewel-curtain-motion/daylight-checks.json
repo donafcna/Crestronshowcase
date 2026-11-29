@@ -1,0 +1,119 @@
+{
+  "checks": [
+    {
+      "id": "Dining",
+      "case": "progressive-daylight",
+      "samples": [
+        {
+          "position": 0,
+          "mean": 139.97,
+          "daylight": "1.00000",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 25,
+          "mean": 105.124,
+          "daylight": "0.71363",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 50,
+          "mean": 78.297,
+          "daylight": "0.49293",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 75,
+          "mean": 59.471,
+          "daylight": "0.33789",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 100,
+          "mean": 48.615,
+          "daylight": "0.24851",
+          "strip": "37",
+          "spots": "68"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Dining",
+      "case": "exterior-preserved",
+      "pass": true
+    },
+    {
+      "id": "Dining",
+      "case": "electric-light-preserved",
+      "emitterSamples": 12825,
+      "relativeError": 0.0094,
+      "offOpenMean": 138.46187751255735,
+      "offClosedMean": 47.09609182690557,
+      "renderer": "webgl",
+      "pass": true
+    },
+    {
+      "id": "Master",
+      "case": "progressive-daylight",
+      "samples": [
+        {
+          "position": 0,
+          "mean": 149.029,
+          "daylight": "1.00000",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 25,
+          "mean": 113.346,
+          "daylight": "0.71363",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 50,
+          "mean": 85.868,
+          "daylight": "0.49293",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 75,
+          "mean": 66.586,
+          "daylight": "0.33789",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 100,
+          "mean": 55.47,
+          "daylight": "0.24851",
+          "strip": "37",
+          "spots": "68"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Master",
+      "case": "exterior-preserved",
+      "pass": true
+    },
+    {
+      "id": "Master",
+      "case": "electric-light-preserved",
+      "emitterSamples": 13442,
+      "relativeError": 0.0124,
+      "offOpenMean": 147.79791723395476,
+      "offClosedMean": 54.22350134743625,
+      "renderer": "webgl",
+      "pass": true
+    }
+  ],
+  "errors": []
+}
