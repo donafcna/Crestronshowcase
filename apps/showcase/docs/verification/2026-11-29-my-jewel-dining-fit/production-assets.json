@@ -1,0 +1,17 @@
+{
+  "commit": "f16815cc8aabebc3a55f5650cbd929118811ef0a",
+  "checks": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "sha256": "998572c110a46dde9ae2ece1c6229f060dfdc83efc1a22900a6b26e7eeccdf34",
+      "pass": true
+    },
+    {
+      "file": "shade-scene.js",
+      "status": 200,
+      "sha256": "2934741bfafe63b77a2fbf251f8c3c415180dd8d9d041b658b59ed6e69ad8025",
+      "pass": true
+    }
+  ]
+}

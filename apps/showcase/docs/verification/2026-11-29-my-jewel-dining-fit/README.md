@@ -14,3 +14,8 @@ Correction des trois vitrages de Dining, relevés sur la photo 1672 × 941. Les 
 `daylight-checks.json` : trois contrôles de régression sur le carré, cinq positions d'occultation, contribution électrique et pixels extérieurs conservés. `gui-checks.json` : 270 vues sans débordement ; `host-checks.json` : 40 contrôles des supports et modes applicables ; `accessibility.json` : 39 vues. Le plein écran brut séparé n'est pas applicable au smartphone.
 
 Build et lint passent ; avertissements historiques dans `lint.log`. Les autres géométries de pièces et le moteur ne sont pas modifiés. Aucun CH5Z, CPZ slot 1, LPZ slot 2 ou matériel modifié.
+
+
+## Publication vérifiée — 2.3.51
+
+Sources applicatives `f16815cc`, reprises par la fusion `83441d58` ; déploiement Vercel `dpl_9GrRBtFLLqLbnsALoh8XbsnGHdf6` READY. L'index et le moteur d'occultation servis correspondent aux blobs Git (`production-assets.json`). Les dix contrôles de contour passent aussi sur le site public, sans erreur navigateur (`production-fit.json`). Adresse : https://crestrongui.vercel.app/interfaces/yacht/my-jewel/phone.
