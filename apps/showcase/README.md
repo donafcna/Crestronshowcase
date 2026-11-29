@@ -1042,6 +1042,11 @@ Nouvelles boucles de feuillage cohérent de 48 secondes pour les pièces donnant
 Recette : dix médias décodés, mouvement P90 3,55–5,75 px à 720p, trente références rigides identiques entre captures navigateur ; lecture effective dans chaque vue et pause des vues masquées. Quatre supports et trois thèmes parcourus. Build/lint passés. Voir `docs/verification/2026-11-29-toutes-vegetations`.
 
 
+## 29/11/2026 — Villa Stark : branches cohérentes (2.3.60)
+
+Les dix vues végétalisées utilisent des rotations de groupes de branches autour de points fixes, avec un vent partagé. La couleur sert au détourage uniquement, et ne déforme plus les feuilles. Amplitude conservée, raccord adouci, troncs et éléments minéraux protégés. Contrôles : `docs/verification/2026-11-29-branches-coherentes`.
+
 ## 2.3.59 — M/Y Jewel : texture textile dans la scène photo
 
 Stores bateaux et rideaux ivoire perle : fils fins irréguliers, petites fibres et variation douce de lumière sur la hauteur. Les plis des rideaux ont des reflets moins répétitifs et des ombres plus douces. Modification du rendu photographique uniquement ; aperçus et commandes du GUI conservés.
+

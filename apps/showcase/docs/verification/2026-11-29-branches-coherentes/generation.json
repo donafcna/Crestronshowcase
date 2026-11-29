@@ -1,0 +1,152 @@
+[
+  {
+    "room": "Living",
+    "frames": 1152,
+    "fps": 24,
+    "duration": 48,
+    "file": "landscape-living-foliage-v7.mp4",
+    "mask": "living-foliage-mask-v7.png",
+    "bytes": 4705666,
+    "roi": [
+      0,
+      49,
+      520,
+      422
+    ]
+  },
+  {
+    "room": "Dining",
+    "frames": 1152,
+    "fps": 24,
+    "duration": 48,
+    "file": "landscape-dining-foliage-v7.mp4",
+    "mask": "dining-foliage-mask-v7.png",
+    "bytes": 5971510,
+    "roi": [
+      605,
+      8,
+      1280,
+      485
+    ]
+  },
+  {
+    "room": "Kitchen",
+    "frames": 1152,
+    "fps": 24,
+    "duration": 48,
+    "file": "landscape-kitchen-foliage-v7.mp4",
+    "mask": "kitchen-foliage-mask-v7.png",
+    "bytes": 3052773,
+    "roi": [
+      887,
+      80,
+      1280,
+      426
+    ]
+  },
+  {
+    "room": "Office",
+    "frames": 1152,
+    "fps": 24,
+    "duration": 48,
+    "file": "landscape-office-foliage-v7.mp4",
+    "mask": "office-foliage-mask-v7.png",
+    "bytes": 4793402,
+    "roi": [
+      1010,
+      0,
+      1280,
+      550
+    ]
+  },
+  {
+    "room": "Fitness",
+    "frames": 1152,
+    "fps": 24,
+    "duration": 48,
+    "file": "landscape-fitness-foliage-v7.mp4",
+    "mask": "fitness-foliage-mask-v7.png",
+    "bytes": 5099255,
+    "roi": [
+      0,
+      0,
+      600,
+      451
+    ]
+  },
+  {
+    "room": "Entry",
+    "frames": 1152,
+    "fps": 24,
+    "duration": 48,
+    "file": "landscape-entry-foliage-v7.mp4",
+    "mask": "entry-foliage-mask-v7.png",
+    "bytes": 2324911,
+    "roi": [
+      1125,
+      0,
+      1280,
+      546
+    ]
+  },
+  {
+    "room": "Master",
+    "frames": 1152,
+    "fps": 24,
+    "duration": 48,
+    "file": "landscape-master-foliage-v7.mp4",
+    "mask": "master-foliage-mask-v7.png",
+    "bytes": 5508811,
+    "roi": [
+      654,
+      40,
+      1280,
+      433
+    ]
+  },
+  {
+    "room": "Bedroom",
+    "frames": 1152,
+    "fps": 24,
+    "duration": 48,
+    "file": "landscape-bedroom-foliage-v7.mp4",
+    "mask": "bedroom-foliage-mask-v7.png",
+    "bytes": 2465885,
+    "roi": [
+      1027,
+      95,
+      1208,
+      419
+    ]
+  },
+  {
+    "room": "Exterior",
+    "frames": 1152,
+    "fps": 24,
+    "duration": 48,
+    "file": "landscape-exterior-foliage-v7.mp4",
+    "mask": "exterior-foliage-mask-v7.png",
+    "bytes": 8107291,
+    "roi": [
+      0,
+      0,
+      1280,
+      720
+    ]
+  },
+  {
+    "room": "Pool",
+    "frames": 1152,
+    "fps": 24,
+    "duration": 48,
+    "file": "landscape-pool-foliage-v7.mp4",
+    "mask": "pool-foliage-mask-v7.png",
+    "bytes": 7315180,
+    "roi": [
+      0,
+      0,
+      1280,
+      556
+    ]
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "room": "Pool",
+  "baselineControlStrainP90": 0.4546932619965066,
+  "branchControlStrainP90": 0.11980290710926056,
+  "calibratedRotationGain": 1.8423036464942648,
+  "previewMotionP90Px720": 5.5729293823242205,
+  "previousMotionP90Px720": 5.74913215637207,
+  "method": "blended rigid branch rotations; colour used only for compositing",
+  "groups": [
+    {
+      "pivot": [
+        95.08040730047128,
+        245.8612869725649
+      ],
+      "angle": 0.034351646045093776,
+      "plant": false
+    },
+    {
+      "pivot": [
+        1188.822878310425,
+        113.07547556476291
+      ],
+      "angle": 0.04548234656320198,
+      "plant": false
+    },
+    {
+      "pivot": [
+        1258.9377729446328,
+        370.193462080179
+      ],
+      "angle": 0.047459199854460815,
+      "plant": false
+    },
+    {
+      "pivot": [
+        323.444976076555,
+        325.18597236981935
+      ],
+      "angle": 0.08264996457450072,
+      "plant": true
+    },
+    {
+      "pivot": [
+        339.1387559808612,
+        329.0116896918172
+      ],
+      "angle": 0.03191076265050733,
+      "plant": false
+    },
+    {
+      "pivot": [
+        160.76555023923444,
+        542.4867162592986
+      ],
+      "angle": 0.08527571752129588,
+      "plant": true
+    }
+  ]
+}

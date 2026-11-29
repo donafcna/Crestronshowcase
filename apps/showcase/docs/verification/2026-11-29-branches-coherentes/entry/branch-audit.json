@@ -1,0 +1,27 @@
+{
+  "room": "Entry",
+  "baselineControlStrainP90": 0.5706272785655959,
+  "branchControlStrainP90": 0.0026537112426012754,
+  "calibratedRotationGain": 1.1850679951469345,
+  "previewMotionP90Px720": 3.562902498245239,
+  "previousMotionP90Px720": 3.5546162128448486,
+  "method": "blended rigid branch rotations; colour used only for compositing",
+  "groups": [
+    {
+      "pivot": [
+        1211.9459070272476,
+        217.80598384551217
+      ],
+      "angle": 0.05420763281778337,
+      "plant": false
+    },
+    {
+      "pivot": [
+        1196.5550239234449,
+        545.5472901168969
+      ],
+      "angle": 0.08626658918146689,
+      "plant": true
+    }
+  ]
+}
