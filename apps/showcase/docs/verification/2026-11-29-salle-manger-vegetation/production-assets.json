@@ -1,0 +1,20 @@
+[
+  {
+    "path": "assets/video/landscape-dining-loop-v5.mp4",
+    "matches": true,
+    "sha256": "ff4bef9ba8295260d65840e7b6f15f0c4255ba209ecef0c5487991db68e5011c",
+    "bytes": 4061842
+  },
+  {
+    "path": "assets/video/dining-foliage-mask-v5.png",
+    "matches": true,
+    "sha256": "68ffb08b84356f38ea61fc70b7fc474f66f2a5ed4099165df786d83052015b10",
+    "bytes": 52787
+  },
+  {
+    "path": "landscape-scene.js",
+    "matches": true,
+    "sha256": "62b3186260e92e07ac768b4da6ff685e47dde6c8cbb35ec0c7f0199046619b0a",
+    "bytes": 4991
+  }
+]
