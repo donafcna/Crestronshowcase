@@ -1,11 +1,17 @@
 {
-  "commit": "0548e7143b59f2e2982df42d614ac7c1015df9c7",
+  "commit": "66693c5fd02ecbe8f093bbee53f1f19a79259608",
   "results": [
     {
       "file": "index.html",
       "status": 200,
       "pass": true,
-      "sha256": "d514ad8a86eb4514a3562e83bc10aae5e09fa3654a4107a83dc066a881425f56"
+      "sha256": "fb4c53507406c913787863874a6a3afd133f4f5b870c64d987eade91d9b0498f"
+    },
+    {
+      "file": "style.css",
+      "status": 200,
+      "pass": true,
+      "sha256": "183551c516a09ae84bb3e379833c02971f4b5ab0c9dc73108c2bc684c0fba566"
     },
     {
       "file": "app.js",

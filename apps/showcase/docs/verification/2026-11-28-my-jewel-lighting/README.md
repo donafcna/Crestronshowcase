@@ -15,3 +15,8 @@ Révision 2.3.44. Implémentation le 28 novembre 2026, vérifications finales et
 Le rendu est une simulation visuelle. Les surfaces restent éclairées naturellement en journée ; les références OFF sont appliquées localement aux luminaires et plafonds, avec de légères différences photographiques possibles. Le mobilier conserve sa photo d'origine et des variations diffuses. Les fenêtres, écrans et pixels de mer sont protégés. Aucun équipement physique n'est commandé.
 
 Build et lint passent ; les avertissements historiques du dépôt sont conservés dans `lint.log`. CH5Z, CPZ slot 1 et LPZ slot 2 : non concernés.
+
+
+## Publication vérifiée — 29 novembre 2026
+
+Version 2.3.44, commit applicatif `66693c5f`, déploiement Vercel `dpl_FLR7MruhaziY3FKRoH3bxKcAhbXR` READY. URL : https://crestrongui.vercel.app/interfaces/yacht2/my-jewel/phone. Les 16 fichiers contrôlés correspondent octet pour octet aux blobs Git (`production-assets.json`). Les 30 contrôles des dix pièces passent en production, aucune erreur navigateur (`production-lighting.json`). La première passe avait signalé une ancienne référence CSS au plan de Villa Stark : requête supprimée, sans importer d'image de villa dans le yacht. Le rapport initial est conservé pour la traçabilité.

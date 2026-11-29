@@ -1,12 +1,17 @@
 
-> crestronshowcase@2.3.43 lint
+> crestronshowcase@2.3.44 lint
 > oxlint
 
-src/context/LanguageContext.jsx:65:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+scripts/check-contrast-dom.mjs:75:9: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+scripts/check-contrast-dom.mjs:86:9: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+scripts/test-connect-flash.cjs:23:54: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+src/router.jsx:25:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/router.jsx:46:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/router.jsx:108:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
 src/context/FrameInfoContext.jsx:15:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
-docs/verification/2026-11-23-transition-gui/validation-ui.js:1:540: warning eslint(no-unused-vars): Variable 'token' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
-docs/verification/2026-11-23-transition-gui/validation-ui.js:1:560: warning eslint(no-unused-vars): Variable 'wait' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
-scripts/test-appartement-crans-modes.cjs:32:82: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+scripts/test-venues.cjs:9:94: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+scripts/test-venues.cjs:20:29: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+scripts/test-venues.cjs:28:85: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
 scripts/test-hvac-controls.cjs:6:100: warning eslint(no-useless-escape): Unnecessary escape character '"' help: Replace `\"` with `"`.
 scripts/test-hvac-controls.cjs:6:106: warning eslint(no-useless-escape): Unnecessary escape character '"' help: Replace `\"` with `"`.
 scripts/test-hvac-controls.cjs:13:87: warning eslint(no-useless-escape): Unnecessary escape character '"' help: Replace `\"` with `"`.
@@ -19,96 +24,16 @@ scripts/test-hvac-controls.cjs:27:141: warning eslint(no-useless-escape): Unnece
 scripts/test-hvac-controls.cjs:27:147: warning eslint(no-useless-escape): Unnecessary escape character '"' help: Replace `\"` with `"`.
 scripts/test-hvac-controls.cjs:43:155: warning eslint(no-useless-escape): Unnecessary escape character '"' help: Replace `\"` with `"`.
 scripts/test-hvac-controls.cjs:43:161: warning eslint(no-useless-escape): Unnecessary escape character '"' help: Replace `\"` with `"`.
-scripts/test-connect-flash.cjs:23:54: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-scripts/check-contrast-dom.mjs:75:9: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
-scripts/check-contrast-dom.mjs:86:9: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
-scripts/test-venues.cjs:9:94: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
-scripts/test-venues.cjs:20:29: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
-scripts/test-venues.cjs:28:85: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
-src/components/Showcase.jsx:280:33: warning react-hooks(exhaustive-deps): React Hook useEffect has missing dependencies: 'guiFullscreen', and 'setGuiFullscreen' help: Either include it or remove the dependency array.
-public/plan3d/plan3d.js:1167:18: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/appartement-crans/js/wellness-controls.js:15:87: warning eslint(no-unused-vars): Catch parameter '_' is caught but never used. help: Consider handling this error.
 public/showcases/appartement-crans/js/villa-joins.js:184:78: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
 public/showcases/appartement-crans/js/villa-joins.js:199:89: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
 public/showcases/appartement-crans/js/villa-joins.js:201:74: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
 public/showcases/appartement-crans/js/villa-joins.js:224:82: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
 public/showcases/appartement-crans/js/villa-joins.js:275:18: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
 public/showcases/appartement-crans/js/villa-joins.js:329:14: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+scripts/test-appartement-crans-modes.cjs:32:82: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
 scripts/verify-my-jewel-production.cjs:1:24: warning eslint(no-unused-vars): Variable 'path' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
-scripts/check-jewel-lighting.cjs:1:7: warning eslint(no-unused-vars): Variable 'fs' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
-public/showcases/appartement-crans/js/slats-controls.js:17:126: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/appartement-crans/js/slats-controls.js:29:143: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/my-jewel/app.js:79:10: warning eslint(no-unused-vars): Function 'circuits' is declared but never used. help: Consider removing this declaration.
-src/components/simulators/ChaletZermatt.jsx:62:10: warning eslint(no-unused-vars): Variable 'joinLogs' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
-src/components/Plan3DBackground.jsx:18:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
-src/components/Plan3DBackground.jsx:34:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
-src/components/Plan3DBackground.jsx:37:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
-public/showcases/appartement-crans/xpanels/app.js:18:15: warning eslint(no-unused-vars): Variable 'id' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
-public/showcases/appartement-crans/xpanels/app.js:24:102: warning eslint(no-unused-vars): Variable 'beat' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
-public/showcases/appartement-crans/xpanels/app.js:25:8: warning eslint(no-unused-vars): Variable 'namesSeen' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
-public/showcases/appartement-crans/xpanels/app.js:86:11: warning eslint(no-unused-vars): Function 'resetSync' is declared but never used. help: Consider removing this declaration.
-public/showcases/appartement-crans/xpanels/app.js:87:11: warning eslint(no-unused-vars): Function 'paintDirect' is declared but never used. help: Consider removing this declaration.
-public/showcases/appartement-crans/xpanels/app.js:103:8: warning eslint(no-unused-vars): Variable 'visibleRoomMotor' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
-public/showcases/appartement-crans/xpanels/app.js:106:8: warning eslint(no-unused-vars): Variable 'shadeVisualUpdates' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
-public/showcases/appartement-crans/xpanels/app.js:136:23: warning eslint(no-unused-vars): Parameter 'now' is declared but never used. Unused parameters should start with a '_'. help: Consider removing this parameter.
-public/showcases/appartement-crans/xpanels/app.js:190:82: warning eslint(no-unused-vars): Variable 'banner' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
-public/showcases/appartement-crans/xpanels/app.js:193:115: warning eslint(no-unused-vars): Variable 'all' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
-public/showcases/appartement-crans/js/motors-controls.js:35:103: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/appartement-crans/js/motors-controls.js:36:108: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/appartement-crans/js/motors-controls.js:45:14: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/appartement-crans/js/motors-controls.js:48:80: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-src/components/simulators/HotelGeneva.jsx:239:31: warning eslint(no-unused-vars): Parameter 'deviceType' is declared but never used. Unused parameters should start with a '_'. help: Consider removing this parameter.
-docs/verification/2026-11-23-residual-profile/validation-ui.js:1:540: warning eslint(no-unused-vars): Variable 'token' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
-docs/verification/2026-11-23-residual-profile/validation-ui.js:1:560: warning eslint(no-unused-vars): Variable 'wait' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
-public/showcases/villa-stark/app.js:228:34: warning eslint(no-unused-vars): Variable 'color' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
-public/showcases/villa-stark/app.js:228:93: warning eslint(no-unused-vars): Variable 'pc' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
-public/showcases/villa-stark/app.js:272:80: warning eslint(no-unused-vars): Variable 'c3' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
-src/router.jsx:25:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
-src/router.jsx:46:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
-src/router.jsx:108:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
-src/components/DemoMode.jsx:17:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
-src/components/DemoMode.jsx:33:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
-public/showcases/villa-gemini-frequencetv/js/wellness-controls.js:15:87: warning eslint(no-unused-vars): Catch parameter '_' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/motors-controls.js:35:103: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/motors-controls.js:36:108: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/motors-controls.js:45:14: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/motors-controls.js:48:80: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/appartement-crans/js/local-feedback.js:191:54: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/appartement-crans/js/local-feedback.js:276:72: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/appartement-crans/js/local-feedback.js:288:58: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/appartement-crans/js/local-feedback.js:652:14: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/appartement-crans/js/local-feedback.js:706:94: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/local-feedback.js:167:54: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/local-feedback.js:252:72: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/local-feedback.js:264:58: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/local-feedback.js:591:14: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/local-feedback.js:631:94: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/villa-joins.js:195:78: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/villa-joins.js:211:89: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/villa-joins.js:213:74: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/villa-joins.js:236:82: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/villa-joins.js:291:18: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/villa-joins.js:337:129: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/villa-joins.js:363:22: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/villa-joins.js:374:76: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/villa-joins.js:418:18: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/villa-joins.js:428:18: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/villa-joins.js:438:75: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/villa-joins.js:518:14: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/villa-joins.js:533:163: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-scripts/capture-a10-review.cjs:1:46: warning eslint(no-unused-vars): Variable 'fs' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
-public/showcases/villa-gemini-frequencetv/js/quick-actions.js:45:217: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/quick-actions.js:148:92: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/quick-actions.js:149:87: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/quick-actions.js:220:100: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/quick-actions.js:223:64: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/quick-actions.js:229:38: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/quick-actions.js:250:437: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-src/hooks/useAutoDemo.js:4:10: warning eslint(no-unused-vars): Identifier 'GUIDED_DEMO_TIMING' is imported but never used. help: Consider removing this import.
-public/showcases/villa-gemini-frequencetv/js/nav-pieces.js:16:104: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/slats-controls.js:17:126: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/slats-controls.js:29:103: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
-public/showcases/villa-gemini-frequencetv/js/slats-controls.js:30:122: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+docs/verification/2026-11-23-transition-gui/validation-ui.js:1:540: warning eslint(no-unused-vars): Variable 'token' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+docs/verification/2026-11-23-transition-gui/validation-ui.js:1:560: warning eslint(no-unused-vars): Variable 'wait' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
 public/showcases/villa-gemini-frequencetv/js/connect-ui.js:91:75: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
 public/showcases/villa-gemini-frequencetv/js/connect-ui.js:145:99: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
 public/showcases/villa-gemini-frequencetv/js/connect-ui.js:155:112: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
@@ -117,6 +42,12 @@ public/showcases/villa-gemini-frequencetv/js/connect-ui.js:376:61: warning eslin
 public/showcases/villa-gemini-frequencetv/js/connect-ui.js:422:70: warning eslint(no-unused-vars): Catch parameter 'x' is caught but never used. help: Consider handling this error.
 public/showcases/villa-gemini-frequencetv/js/connect-ui.js:437:111: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
 public/showcases/villa-gemini-frequencetv/js/connect-ui.js:440:94: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+src/components/Showcase.jsx:280:33: warning react-hooks(exhaustive-deps): React Hook useEffect has missing dependencies: 'guiFullscreen', and 'setGuiFullscreen' help: Either include it or remove the dependency array.
+public/showcases/appartement-crans/js/slats-controls.js:17:126: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/appartement-crans/js/slats-controls.js:29:143: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+src/components/Plan3DBackground.jsx:18:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/components/Plan3DBackground.jsx:34:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/components/Plan3DBackground.jsx:37:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
 public/showcases/appartement-crans/js/connect-ui.js:91:75: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
 public/showcases/appartement-crans/js/connect-ui.js:145:99: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
 public/showcases/appartement-crans/js/connect-ui.js:155:112: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
@@ -125,6 +56,24 @@ public/showcases/appartement-crans/js/connect-ui.js:389:61: warning eslint(no-un
 public/showcases/appartement-crans/js/connect-ui.js:437:70: warning eslint(no-unused-vars): Catch parameter 'x' is caught but never used. help: Consider handling this error.
 public/showcases/appartement-crans/js/connect-ui.js:452:111: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
 public/showcases/appartement-crans/js/connect-ui.js:455:94: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+src/context/LanguageContext.jsx:65:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+docs/verification/2026-11-23-residual-profile/validation-ui.js:1:540: warning eslint(no-unused-vars): Variable 'token' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+docs/verification/2026-11-23-residual-profile/validation-ui.js:1:560: warning eslint(no-unused-vars): Variable 'wait' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+src/components/simulators/ChaletZermatt.jsx:62:10: warning eslint(no-unused-vars): Variable 'joinLogs' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+public/showcases/villa-gemini-frequencetv/js/local-feedback.js:167:54: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/local-feedback.js:252:72: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/local-feedback.js:264:58: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/local-feedback.js:591:14: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/local-feedback.js:631:94: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+src/components/simulators/HotelGeneva.jsx:239:31: warning eslint(no-unused-vars): Parameter 'deviceType' is declared but never used. Unused parameters should start with a '_'. help: Consider removing this parameter.
+public/showcases/villa-gemini-frequencetv/js/motors-controls.js:35:103: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/motors-controls.js:36:108: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/motors-controls.js:45:14: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/motors-controls.js:48:80: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+src/hooks/useAutoDemo.js:4:10: warning eslint(no-unused-vars): Identifier 'GUIDED_DEMO_TIMING' is imported but never used. help: Consider removing this import.
+public/showcases/villa-gemini-frequencetv/js/wellness-controls.js:15:87: warning eslint(no-unused-vars): Catch parameter '_' is caught but never used. help: Consider handling this error.
+src/components/DemoMode.jsx:17:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/components/DemoMode.jsx:33:14: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
 public/showcases/villa-gemini-frequencetv/js/d4412f0cafef4f213591.worker.js:10:4: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
 public/showcases/villa-gemini-frequencetv/js/d4412f0cafef4f213591.worker.js:10:160: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
 public/showcases/villa-gemini-frequencetv/js/d4412f0cafef4f213591.worker.js:10:192: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
@@ -281,6 +230,33 @@ public/showcases/villa-gemini-frequencetv/js/d4412f0cafef4f213591.worker.js:10:4
 public/showcases/villa-gemini-frequencetv/js/d4412f0cafef4f213591.worker.js:10:42981: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
 public/showcases/villa-gemini-frequencetv/js/d4412f0cafef4f213591.worker.js:10:43183: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
 public/showcases/villa-gemini-frequencetv/js/d4412f0cafef4f213591.worker.js:10:43538: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+public/showcases/appartement-crans/js/motors-controls.js:35:103: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/appartement-crans/js/motors-controls.js:36:108: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/appartement-crans/js/motors-controls.js:45:14: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/appartement-crans/js/motors-controls.js:48:80: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+scripts/capture-a10-review.cjs:1:46: warning eslint(no-unused-vars): Variable 'fs' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+public/showcases/appartement-crans/js/wellness-controls.js:15:87: warning eslint(no-unused-vars): Catch parameter '_' is caught but never used. help: Consider handling this error.
+public/showcases/villa-stark/app.js:228:34: warning eslint(no-unused-vars): Variable 'color' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+public/showcases/villa-stark/app.js:228:93: warning eslint(no-unused-vars): Variable 'pc' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+public/showcases/villa-stark/app.js:272:80: warning eslint(no-unused-vars): Variable 'c3' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+public/showcases/appartement-crans/js/local-feedback.js:191:54: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/appartement-crans/js/local-feedback.js:276:72: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/appartement-crans/js/local-feedback.js:288:58: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/appartement-crans/js/local-feedback.js:652:14: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/appartement-crans/js/local-feedback.js:706:94: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/villa-joins.js:195:78: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/villa-joins.js:211:89: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/villa-joins.js:213:74: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/villa-joins.js:236:82: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/villa-joins.js:291:18: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/villa-joins.js:337:129: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/villa-joins.js:363:22: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/villa-joins.js:374:76: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/villa-joins.js:418:18: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/villa-joins.js:428:18: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/villa-joins.js:438:75: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/villa-joins.js:518:14: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/villa-joins.js:533:163: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
 public/showcases/appartement-crans/js/d4412f0cafef4f213591.worker.js:10:4: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
 public/showcases/appartement-crans/js/d4412f0cafef4f213591.worker.js:10:160: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
 public/showcases/appartement-crans/js/d4412f0cafef4f213591.worker.js:10:192: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
@@ -437,3 +413,26 @@ public/showcases/appartement-crans/js/d4412f0cafef4f213591.worker.js:10:42778: w
 public/showcases/appartement-crans/js/d4412f0cafef4f213591.worker.js:10:42981: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
 public/showcases/appartement-crans/js/d4412f0cafef4f213591.worker.js:10:43183: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
 public/showcases/appartement-crans/js/d4412f0cafef4f213591.worker.js:10:43538: warning eslint(no-unused-expressions): Expected expression to be used help: Consider using this expression or removing it
+public/showcases/villa-gemini-frequencetv/js/slats-controls.js:17:126: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/slats-controls.js:29:103: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/slats-controls.js:30:122: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/nav-pieces.js:16:104: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/quick-actions.js:45:217: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/quick-actions.js:148:92: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/quick-actions.js:149:87: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/quick-actions.js:220:100: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/quick-actions.js:223:64: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/quick-actions.js:229:38: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/villa-gemini-frequencetv/js/quick-actions.js:250:437: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/plan3d/plan3d.js:1167:18: warning eslint(no-unused-vars): Catch parameter 'e' is caught but never used. help: Consider handling this error.
+public/showcases/appartement-crans/xpanels/app.js:18:15: warning eslint(no-unused-vars): Variable 'id' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+public/showcases/appartement-crans/xpanels/app.js:24:102: warning eslint(no-unused-vars): Variable 'beat' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+public/showcases/appartement-crans/xpanels/app.js:25:8: warning eslint(no-unused-vars): Variable 'namesSeen' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+public/showcases/appartement-crans/xpanels/app.js:86:11: warning eslint(no-unused-vars): Function 'resetSync' is declared but never used. help: Consider removing this declaration.
+public/showcases/appartement-crans/xpanels/app.js:87:11: warning eslint(no-unused-vars): Function 'paintDirect' is declared but never used. help: Consider removing this declaration.
+public/showcases/appartement-crans/xpanels/app.js:103:8: warning eslint(no-unused-vars): Variable 'visibleRoomMotor' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+public/showcases/appartement-crans/xpanels/app.js:106:8: warning eslint(no-unused-vars): Variable 'shadeVisualUpdates' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+public/showcases/appartement-crans/xpanels/app.js:136:23: warning eslint(no-unused-vars): Parameter 'now' is declared but never used. Unused parameters should start with a '_'. help: Consider removing this parameter.
+public/showcases/appartement-crans/xpanels/app.js:190:82: warning eslint(no-unused-vars): Variable 'banner' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+public/showcases/appartement-crans/xpanels/app.js:193:115: warning eslint(no-unused-vars): Variable 'all' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+public/showcases/my-jewel/app.js:79:10: warning eslint(no-unused-vars): Function 'circuits' is declared but never used. help: Consider removing this declaration.
