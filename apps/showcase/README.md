@@ -939,6 +939,10 @@ Matière native SVG inspirée d'un lin-soie ivoire perle : micrograin détermini
 Géométries et fonction de déplacement identiques aux sources validées, contours de vitrages conservés, variation de lumière et réglages électriques inchangés. Grain fixe sans animation ; stabilité et fluidité vérifiées. Preuves : docs/verification/2026-11-29-my-jewel-textile/. Aucun média externe ni changement matériel.
 
 
+## 2.3.56 — M/Y Jewel : plis des rideaux
+
+Les plis du tissu ivoire perle se compriment avec le déplacement vers la droite et se déploient à la fermeture. Le nombre de plis reste constant ; un paquet de 8 % reste visible à l’ouverture complète. Les aperçus du GUI suivent la même compression. Arrêt et reprise utilisent la position moteur existante. Les stores bateaux, masques des fenêtres et réglages des éclairages sont conservés.
+
 ## 29/11/2026 — Villa Stark 2.3.57 : végétations visibles dans toutes les vues
 
 Nouvelles boucles de feuillage cohérent de 48 secondes pour les pièces donnant sur le jardin, la piscine et la vue générale. Suite parentale v6 conservée. Masques alpha propres à chaque photo : troncs, minéral, montants et mobilier fixes. La vue générale sépare désormais atmosphère/eau et feuillage ; la piscine reçoit son propre paysage animé.

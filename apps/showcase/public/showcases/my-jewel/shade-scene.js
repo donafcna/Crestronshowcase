@@ -45,18 +45,18 @@
       const g=nodes('g',{'data-shade':type,mask:`url(#${prefix}-foreground)`});svg.append(g);root._shadeLayers[type]=[];
       PANES[id].forEach((q,i)=>{
         const clip=nodes('clipPath',{id:`${prefix}-${type}-${i}`}),edge=nodes('polygon');clip.append(edge);svg.querySelector('defs').append(clip);
-        const pane=nodes('g',{'clip-path':`url(#${prefix}-${type}-${i})`});
+        const pane=nodes('g',{'clip-path':`url(#${prefix}-${type}-${i})`}),pleats=[];
         pane.append(nodes('polygon',{points:points(q),fill:`url(#${prefix}-${type})`}));
         pane.append(nodes('polygon',{points:points(q),fill:`url(#${prefix}-weave)`}));
         if(type==='blackout'&&CURTAINS.has(id)){
           const span=Math.hypot((q[1][0]-q[0][0])*16.72,(q[1][1]-q[0][1])*9.41),folds=Math.max(3,Math.min(56,Math.round(span/23)));
-          for(let f=0;f<folds;f++)pane.append(nodes('polygon',{points:points([project(q,f/folds,0),project(q,(f+1)/folds,0),project(q,(f+1)/folds,1),project(q,f/folds,1)]),fill:`url(#${prefix}-fold)`}));
+          for(let f=0;f<folds;f++){const fold=nodes('polygon',{'data-curtain-fold':f,fill:`url(#${prefix}-fold)`});pleats.push(fold);pane.append(fold);}
           pane.append(nodes('polygon',{points:points(q),fill:`url(#${prefix}-weave)`}));
         }else if(type==='roman')for(let f=.18;f<.94;f+=.18){
           pane.append(nodes('polygon',{points:points([project(q,0,f-.018),project(q,1,f-.018),project(q,1,f+.028),project(q,0,f+.028)]),fill:`url(#${prefix}-pleat)`}));
           const a=project(q,0,f),b=project(q,1,f);pane.append(nodes('path',{d:`M${a[0]*16.72},${a[1]*9.41}L${b[0]*16.72},${b[1]*9.41}`,stroke:'#ad9b80','stroke-opacity':'.10','stroke-width':'.7'}));
         }
-        const hem=nodes('path',{fill:'none',stroke:type==='roman'?'#b3a187':'#b4a58f','stroke-width':'3'});if(GLASS_OUTLINES[id]){const outer=nodes('clipPath',{id:`${prefix}-${type}-${i}-glass`,clipPathUnits:'userSpaceOnUse'});outer.append(nodes('path',{d:GLASS_OUTLINES[id][i]}));svg.querySelector('defs').append(outer);const glass=nodes('g',{'clip-path':`url(#${prefix}-${type}-${i}-glass)`});glass.append(pane,hem);g.append(glass);}else g.append(pane,hem);root._shadeLayers[type].push({q,edge,hem});
+        const hem=nodes('path',{fill:'none',stroke:type==='roman'?'#b3a187':'#b4a58f','stroke-width':'3'});if(GLASS_OUTLINES[id]){const outer=nodes('clipPath',{id:`${prefix}-${type}-${i}-glass`,clipPathUnits:'userSpaceOnUse'});outer.append(nodes('path',{d:GLASS_OUTLINES[id][i]}));svg.querySelector('defs').append(outer);const glass=nodes('g',{'clip-path':`url(#${prefix}-${type}-${i}-glass)`});glass.append(pane,hem);g.append(glass);}else g.append(pane,hem);root._shadeLayers[type].push({q,edge,hem,pleats});
       });
     }
     root.append(svg);
@@ -78,11 +78,23 @@
     if(root.dataset.sceneRoom!==id)build(root,id);
     for(const type of ['roman','blackout']){
       const p=Math.max(0,Math.min(1,(states[type]?.pos||0)/100)),g=root.querySelector(`[data-shade="${type}"]`),curtain=type==='blackout'&&CURTAINS.has(id);
-      g.dataset.position=String(states[type]?.pos||0);g.dataset.motor=curtain?'curtain':type;g.style.visibility=p===0?'hidden':'visible';
-      for(const {q,edge,hem}of root._shadeLayers[type]){
-        const a=curtain?project(q,1-p,0):project(q,0,p),b=curtain?project(q,1-p,1):project(q,1,p);
+      g.dataset.position=String(states[type]?.pos||0);g.dataset.motor=curtain?'curtain':type;g.style.visibility=p===0&&!curtain?'hidden':'visible';
+      for(const layer of root._shadeLayers[type]){
+        const {q,edge,hem,pleats}=layer;
+        // The same material folds travel together: no clipping of a stationary pattern.
+        // A compact 8% stack remains at the right jamb when fully open.
+        const width=curtain?.08+.92*p:p;
+        if(curtain&&layer.position!==p){
+          const count=pleats.length,seam=n=>n/count+.12/count*Math.sin(n*1.7)*Math.sin(Math.PI*n/count);
+          for(let f=0;f<count;f++){
+            const left=1-width+width*seam(f),right=1-width+width*seam(f+1);
+            pleats[f].setAttribute('points',points([project(q,left,0),project(q,right,0),project(q,right,1),project(q,left,1)]));
+          }
+          layer.position=p;
+        }
+        const a=curtain?project(q,1-width,0):project(q,0,p),b=curtain?project(q,1-width,1):project(q,1,p);
         edge.setAttribute('points',points(curtain?[a,q[1],q[2],b]:[q[0],q[1],b,a]));
-        hem.setAttribute('d',p===0?'':`M${a[0]*16.72},${a[1]*9.41}L${b[0]*16.72},${b[1]*9.41}`);
+        hem.setAttribute('d',p===0&&!curtain?'':`M${a[0]*16.72},${a[1]*9.41}L${b[0]*16.72},${b[1]*9.41}`);
       }
     }
   }

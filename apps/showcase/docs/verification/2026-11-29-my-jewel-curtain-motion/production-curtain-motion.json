@@ -1,0 +1,80 @@
+{
+  "checks": [
+    {
+      "id": "Dining",
+      "case": "material-compression",
+      "pass": true,
+      "samples": [
+        {
+          "pos": 100,
+          "count": 20,
+          "width": 24.6016845703125,
+          "visible": true,
+          "finite": true
+        },
+        {
+          "pos": 75,
+          "count": 20,
+          "width": 19.9324951171875,
+          "visible": true,
+          "finite": true
+        },
+        {
+          "pos": 50,
+          "count": 20,
+          "width": 14.72900390625,
+          "visible": true,
+          "finite": true
+        },
+        {
+          "pos": 25,
+          "count": 20,
+          "width": 8.922607421875,
+          "visible": true,
+          "finite": true
+        },
+        {
+          "pos": 0,
+          "count": 20,
+          "width": 2.43359375,
+          "visible": true,
+          "finite": true
+        },
+        {
+          "pos": 25,
+          "count": 20,
+          "width": 8.922607421875,
+          "visible": true,
+          "finite": true
+        },
+        {
+          "pos": 50,
+          "count": 20,
+          "width": 14.72900390625,
+          "visible": true,
+          "finite": true
+        },
+        {
+          "pos": 75,
+          "count": 20,
+          "width": 19.9324951171875,
+          "visible": true,
+          "finite": true
+        },
+        {
+          "pos": 100,
+          "count": 20,
+          "width": 24.6016845703125,
+          "visible": true,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "Dining",
+      "case": "stop-freezes-pleats",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

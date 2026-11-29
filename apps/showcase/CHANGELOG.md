@@ -59,3 +59,8 @@ Publication autorisée par Donatien après validation de l’aperçu. Le yacht e
 Matière native SVG inspirée d'un lin-soie ivoire perle : micrograin déterministe, trame irrégulière discrète, reflet satiné léger, plis bateau à ombres douces. Les rideaux reçoivent des plis plus amples proportionnés à la largeur de chaque vitrage ; le blackout conserve une finition mate coordonnée. Les aperçus du GUI reprennent cette matière. Trois propositions comparées : ivoire perle (retenu par défaut), champagne plus brillant, pierre plus mat. Les variantes sont des captures de conception, sans ajout de sélecteur dans le GUI.
 
 Géométries et fonction de déplacement identiques aux sources validées, contours de vitrages conservés, variation de lumière et réglages électriques inchangés. Grain fixe sans animation ; stabilité et fluidité vérifiées. Preuves : docs/verification/2026-11-29-my-jewel-textile/. Aucun média externe ni changement matériel.
+
+
+## 2.3.56 — M/Y Jewel : plis des rideaux
+
+Les plis du tissu ivoire perle se compriment avec le déplacement vers la droite et se déploient à la fermeture. Le nombre de plis reste constant ; un paquet de 8 % reste visible à l’ouverture complète. Les aperçus du GUI suivent la même compression. Arrêt et reprise utilisent la position moteur existante. Les stores bateaux, masques des fenêtres et réglages des éclairages sont conservés.

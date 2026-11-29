@@ -671,3 +671,7 @@ Commit applicatif 6d623aa publié par main → Vercel crestrongui, état READY. 
 Matière native SVG inspirée d'un lin-soie ivoire perle : micrograin déterministe, trame irrégulière discrète, reflet satiné léger, plis bateau à ombres douces. Les rideaux reçoivent des plis plus amples proportionnés à la largeur de chaque vitrage ; le blackout conserve une finition mate coordonnée. Les aperçus du GUI reprennent cette matière. Trois propositions comparées : ivoire perle (retenu par défaut), champagne plus brillant, pierre plus mat. Les variantes sont des captures de conception, sans ajout de sélecteur dans le GUI.
 
 Géométries et fonction de déplacement identiques aux sources validées, contours de vitrages conservés, variation de lumière et réglages électriques inchangés. Grain fixe sans animation ; stabilité et fluidité vérifiées. Preuves : apps/showcase/docs/verification/2026-11-29-my-jewel-textile/. Aucun média externe ni changement matériel.
+
+
+## M/Y Jewel 2.3.56 — rideaux ivoire perle
+Les quatre pièces à rideaux (Living, Dining, Master, Bedroom) conservent un nombre fixe de plis projetés sur leurs vitrages. Leur largeur suit 8 + 0,92 × position en pourcentage ; paquet à droite de 8 % à 0, déploiement intégral à 100. Le GUI utilise le même intervalle et une texture proportionnelle à la largeur. Grain et palette 2.3.55 conservés. Aucun changement des joins, automates, CH5Z, CPZ ou LPZ.
