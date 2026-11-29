@@ -252,6 +252,11 @@ let roomView = null;
 let lastRoomView = null;
 function enterRoom(id, navigate = true) {
   if (backgroundOnly && !applyingSnapshot) { syncBus?.postMessage({ type: "command", action: "room", value: id }); return; }
+  if (id === "Cinema" && roomView !== id && !applyingSnapshot) {
+    S.tv.routes ||= {}; S.tv.routes.Cinema = "swisscom";
+    S.tv.swisscom.power = true; S.tv.swisscom.paused = false;
+    S.tv.swisscom.ch ||= "1";
+  }
   roomView = id;
   lastRoomView = id;
   const r = roomById[id], v = $("#roomView");

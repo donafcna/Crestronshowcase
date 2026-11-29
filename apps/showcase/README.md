@@ -883,3 +883,6 @@ Les positions des stores et rideaux réduisent progressivement la lumière du jo
 Choix de démonstration : une toile bateau laisse passer davantage de jour qu'un blackout ou rideau ; la combinaison des deux multiplie leurs transmissions. Un remplissage de présentation maintient la lisibilité à fermeture complète : plancher de 24 % pour les intérieurs, 55 % au pont arrière, 82 % au Beach Club ouvert sur la mer. Ce sont des paramètres visuels, pas une étude photométrique. Aucun CH5Z, CPZ slot 1, LPZ slot 2 ou matériel modifié.
 
 Preuves : docs/verification/2026-11-29-my-jewel-daylight/. Adresse : https://crestrongui.vercel.app/interfaces/yacht/my-jewel/phone.
+## 29/11/2026 — Villa Stark : démarrage du match en entrant au cinéma
+
+Chaque entrée dans Cinema sélectionne Swisscom TV et relance le match sans pause. Les instantanés du fond synchronisé ne modifient pas la source ; le choix manuel Apple TV reste possible tant que la pièce ne change pas. Living conserve son journal et son feu filmé. Vérification navigateur : première entrée sans commande TV puis deux alternances Cinema/Living, images des programmes et du feu évolutives, aucune erreur JavaScript. Aucun nouveau crédit Runway.
