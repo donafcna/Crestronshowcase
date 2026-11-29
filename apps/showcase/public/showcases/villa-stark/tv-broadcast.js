@@ -58,7 +58,10 @@ export function createTVBroadcast() {
     render(source,seconds,channel,state={}) {
       if(source==='apple'){newsVisible=false;video.pause();this.programme='apple-tv-home';this.renderer='tvos-simulation';return appleHome.render(state);}
       newsVisible=source==='swisscom'||(typeof source==='number'&&(source-1+channel)%4===0);
-      if(newsVisible){this.programme='journal-tv';this.renderer='runway-video';playNews();return video.readyState>=2?video:poster.complete&&poster.naturalWidth?poster:waiting;}
+      if(newsVisible){
+       const programme=state.room==='Cinema'?'football-loop':'journal-tv';
+       if(video.dataset.tvProgramme!==programme){video.pause();video.src=new URL(`./assets/video/${programme}.mp4`,import.meta.url).href;poster.src=new URL(`./assets/video/${programme}-poster.jpg`,import.meta.url).href;video.dataset.tvProgramme=programme;playPending=false;}
+       this.programme=programme;this.renderer='runway-video';playNews();return video.readyState>=2?video:poster.complete&&poster.naturalWidth?poster:waiting;}
       video.pause();initSports();this.renderer='villa-ftv-3d';
       this.programme = stage.render(source,seconds,channel);
       renderer.setRenderTarget(null); renderer.clear(); renderer.render(scene,camera);

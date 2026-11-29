@@ -1,0 +1,101 @@
+{
+  "commit": "66693c5fd02ecbe8f093bbee53f1f19a79259608",
+  "results": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "pass": true,
+      "sha256": "fb4c53507406c913787863874a6a3afd133f4f5b870c64d987eade91d9b0498f"
+    },
+    {
+      "file": "style.css",
+      "status": 200,
+      "pass": true,
+      "sha256": "183551c516a09ae84bb3e379833c02971f4b5ab0c9dc73108c2bc684c0fba566"
+    },
+    {
+      "file": "app.js",
+      "status": 200,
+      "pass": true,
+      "sha256": "ea2fc6812e919c6e2600b28d9c5ae219b7cf633dbd6f1a443ee97b348aa8eb69"
+    },
+    {
+      "file": "jewel.css",
+      "status": 200,
+      "pass": true,
+      "sha256": "e1d955bead4a475268fa97fef5f5b0b3296cd5aa4f7ee6cc61041c7daef1e421"
+    },
+    {
+      "file": "fixture-map.js",
+      "status": 200,
+      "pass": true,
+      "sha256": "8318304abe973aaf89e3a2c93953f3b4c28fbfbf9738d91430d3b8e12da28064"
+    },
+    {
+      "file": "lighting-scene.js",
+      "status": 200,
+      "pass": true,
+      "sha256": "623abc750bb8fe59f146f4ff5dbe5d261f3721e3a8444949e287d65346998d01"
+    },
+    {
+      "file": "assets/room-Living-all-off.png",
+      "status": 200,
+      "pass": true,
+      "sha256": "d6b249a0ef0e729e125d61627607ba4553cb599c000b1d6e52b65eb3fc35c4ae"
+    },
+    {
+      "file": "assets/room-Dining-all-off.png",
+      "status": 200,
+      "pass": true,
+      "sha256": "79b5ff379098e41d6fa218b54697e722514fded69ca6fb0688674ea6743afd60"
+    },
+    {
+      "file": "assets/room-Kitchen-all-off.png",
+      "status": 200,
+      "pass": true,
+      "sha256": "7ba40af33f8e098d7184f22ee06a20af2fa65908b19db6cb4768824dac85c900"
+    },
+    {
+      "file": "assets/room-Office-all-off.png",
+      "status": 200,
+      "pass": true,
+      "sha256": "ba70ccae8d2e08bb7dfbf8a39f776e1c34e81fabb417955ce6a4893303f0a8e5"
+    },
+    {
+      "file": "assets/room-Cinema-all-off.png",
+      "status": 200,
+      "pass": true,
+      "sha256": "d3b1260905c27867e22cb673d3883b2dd5826f3d0d87ba53256aa371a2c52557"
+    },
+    {
+      "file": "assets/room-Fitness-all-off.png",
+      "status": 200,
+      "pass": true,
+      "sha256": "239ff3b38a9e6166d409c56d924eb42206f559a72e37bbf468646a36fae64d12"
+    },
+    {
+      "file": "assets/room-Entry-all-off.png",
+      "status": 200,
+      "pass": true,
+      "sha256": "f831ab3763171532176d7d99113e2ed539eb216935770168730c3016f9481b58"
+    },
+    {
+      "file": "assets/room-Master-all-off.png",
+      "status": 200,
+      "pass": true,
+      "sha256": "831b1b4e3a70a3360492f702d6ae7e89ad1c6430efa348065d970d385056a5ad"
+    },
+    {
+      "file": "assets/room-Bedroom-all-off.png",
+      "status": 200,
+      "pass": true,
+      "sha256": "d0a286c62eee2e8a87abe2924bd8eccea0491d4b38f9f3cf03b7d5ceb2d1b5a2"
+    },
+    {
+      "file": "assets/room-Pool-all-off.png",
+      "status": 200,
+      "pass": true,
+      "sha256": "c96965a30a424c6d1e13d918e8cfc5f561bb0c22f5307df9b283ce19339f4b35"
+    }
+  ]
+}

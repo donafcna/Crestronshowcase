@@ -26,7 +26,6 @@ export const sectors = [
   { id: `meeting`, name: `Salle de Réunion`, iconName: `Briefcase` },
   { id: `conference`, name: `Salle de Conférence`, iconName: `Tv` },
   { id: `discoteque`, name: `Discothèque`, iconName: `Music` },
-  { id: `yacht2`, name: `Yacht2`, iconName: `Ship` },
   { id: `yacht`, name: `Yacht`, iconName: `Ship` },
   { id: `boutique`, name: `Boutique`, iconName: `ShoppingBag` },
   { id: `restaurant`, name: `Restaurant`, iconName: `Utensils` },
@@ -67,7 +66,7 @@ export const projects = [
   "status": "concept",
   "client": "Motor yacht de démonstration",
   "sectors": [
-    "yacht2"
+    "yacht"
   ],
   "devices": [
     "crestron",

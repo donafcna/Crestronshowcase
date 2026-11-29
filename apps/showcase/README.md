@@ -841,6 +841,36 @@ Profilage GUI : frame longue 64,5 ms, dont 40,3 ms dans le rendu intérieur avec
 Version validée par Donatien : 18 décors, commandes et animations conservées. Intégration avec les autres évolutions de main ; preuves locales dans apps/showcase/docs/verification/2026-11-28-villa-photo/. Publication GitHub/Vercel autorisée, aucun déploiement matériel.
 
 
+## 2.3.44 — 29 novembre 2026 — M/Y Jewel : luminaires synchronisés
+
+Les dix espaces Riviera disposent de deux circuits photographiques indépendants : rubans LED et spots. OFF retire les sources lumineuses dans les plafonds et diffuseurs ; les curseurs font varier chaque circuit de 0 à 100 %, avec blanc chaud/froid. Dix références OFF générées, masques par pièce, surfaces diffuses et transition 260 ms. Rendu WebGL à la demande avec repli Canvas, cache limité à deux pièces ; fenêtres, mer et TV protégées. Simulation showcase uniquement, aucun changement CH5Z, CPZ slot 1 ou LPZ slot 2, aucun déploiement matériel. Sources et limites : public/showcases/my-jewel/SOURCE.md. Preuves : docs/verification/2026-11-28-my-jewel-lighting/.
+
+
+## 2.3.45 — 29 novembre 2026 — M/Y Jewel : occultations, TV et secteur Yacht
+
+### Stores et rideaux
+
+Dix espaces équipés de deux motorisations indépendantes : store bateau/screen et blackout/rideau. Nouveau rendu SVG par vitrage en perspective, montants et silhouettes au premier plan protégés. Ouverture, fermeture, inversion, arrêt instantané et cible 0–100 % ; moteur commun à 6,5 s pour une course complète, une seule horloge pour les vingt motorisations. Les commandes globales et les scènes déplacent les occultations progressivement. Les positions restent synchronisées avec le fond et conservées lors des changements de pièce. Sur les ponts, les protections couvrent l'ouverture sous toiture (pont arrière) ou les portes vitrées du Beach Club ; elles ne couvrent pas la mer en plein air.
+
+### Cadrage TV
+
+Coins de la dalle recalibrés sur les photos du cinéma et du salon, projection perspective conservée, recalcul au redimensionnement ; les cadres restent photographiques. Vérification de l'inscription de l'image dans le verre sur cinq rapports d'écran.
+
+### Navigation Yacht
+
+M/Y Jewel rejoint le secteur Yacht aux côtés de M/Y Asteria. Suppression du secteur Yacht2 et de ses libellés ; redirection permanente des anciennes adresses `/interfaces/yacht2/...` vers `/interfaces/yacht/...`, requêtes conservées. Nouvelle adresse : https://crestrongui.vercel.app/interfaces/yacht/my-jewel/phone.
+
+Preuves : docs/verification/2026-11-29-my-jewel-shades/. Showcase uniquement ; CH5Z, CPZ slot 1 et LPZ slot 2 non modifiés, aucun déploiement matériel.
+## 29/11/2026 — Villa Stark : football au cinéma et feu extérieur
+
+Programme football Runway 5857db34-4fa2-4f0c-b744-add379e9611d, muet, converti en H.264 640×360. Boucle de 9,4 s : corps de 0,6 à 9,4 s, puis fondu de 0,6 s entre la fin et le début ; lecture toujours vers l’avant. Écran extérieur Cinema affecté au football ; Living conserve journal-tv. Même affectation sur la source Swisscom en vue intérieure, accueil Apple TV conservé. Cheminée extérieure : reprise locale du feu filmé existant, masque limité au foyer (522,424,64,20), pause hors vue, onglet masqué, scène OFF ou réduction des animations. Aucun crédit Runway supplémentaire pour le montage et le feu.
+
 ## 29/11/2026 — Végétation de la vue générale Villa FTV, candidat 2.3.43
 
 Vent local dans le shader photo existant : arbres, haies, massifs, pots et gazon, protection du bâti et des troncs. Masque 86 Ko ; aucun appel de rendu supplémentaire, préférence de mouvement réduit respectée. Comparaison locale ~60 i/s avant/après, cinq zones rigides témoins identiques jour/nuit. GUI et transitions vérifiées ; preuves dans apps/showcase/docs/verification/2026-11-29-villa-foliage/. Non publié, aucun changement matériel.
+
+
+
+## 29/11/2026 — Publication végétation Villa FTV 2.3.46
+
+Version visuelle validée par Donatien, commit/push autorisés. Fusion des évolutions publiées des autres interfaces, animation et masques approuvés conservés. Aucun déploiement matériel.

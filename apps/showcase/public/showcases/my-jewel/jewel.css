@@ -63,3 +63,25 @@ html[data-mode=background] .rv-panel{right:calc((100% - 100vw)/2 + 220px);top:85
  .tv-apple>.card:last-child .btn{height:50px}.tv-apple>.card:last-child .value{font-size:26px!important}
 }
 @media(max-width:600px){html[data-mode=panel] .page.pool-light-controls{grid-template-rows:44px 64px 78px minmax(135px,1fr) 154px}.pool-light-controls>.back-btn{min-height:44px!important;height:44px!important}}
+.jewel-fixture-renderer{position:absolute;inset:0;z-index:0;isolation:isolate;pointer-events:none;overflow:hidden}
+
+.jewel-light-transport{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* Full-photo projected coverings. SVG gaps leave each mullion visible. */
+.rv-shade{inset:0!important;width:100%!important;height:100%!important;overflow:hidden;clip-path:none!important;transform:none!important}
+.rv-shade>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rv-shade g[data-shade]{pointer-events:visiblePainted;cursor:pointer}
+.room-shades .shade-card{grid-template-rows:24px minmax(0,1fr) 44px 24px}
+.room-shades .shade-position{grid-column:1/-1;grid-row:3;width:100%;height:44px;min-height:44px;margin:0;accent-color:var(--t-accent);cursor:pointer}
+.room-shades .shade-card .pos{grid-row:4}
+.rv-tv.on{box-shadow:none}
+@media(max-width:600px){.room-shades .shade-card{grid-template-rows:16px minmax(20px,1fr) 44px 44px 16px;gap:4px}.room-shades .shade-position{grid-row:4}.room-shades .shade-card .pos{grid-row:5}}
+
+html[data-mode=panel] #page>.room-shades .shade-card{grid-template-rows:24px minmax(0,1fr) 44px 24px!important}
+html[data-mode=panel] #page>.room-shades .shade-card .pos{grid-row:4!important}
+@media(max-width:600px){
+ html[data-mode=panel] #page>.room-shades .shade-card{grid-template-rows:14px minmax(20px,1fr) 44px 44px 14px!important;gap:4px!important}
+ html[data-mode=panel] #page>.room-shades .shade-position{grid-row:4!important}
+ html[data-mode=panel] #page>.room-shades .shade-card .pos{grid-row:5!important}
+ html[data-mode=panel] #page>.room-shades .shade-vis{height:100%!important;max-height:none!important;align-self:stretch}
+}

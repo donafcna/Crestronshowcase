@@ -1,0 +1,16 @@
+Living true 29.7
+Dining true 31
+Kitchen true 29.6
+Office true 31
+Cinema true 28.8
+Fitness true 29.7
+Entry true 30.7
+Master true 29.8
+Bedroom true 29.8
+Pool true 29.9
+{
+  "failed": [],
+  "reduced": true,
+  "noSound": true,
+  "errors": []
+}

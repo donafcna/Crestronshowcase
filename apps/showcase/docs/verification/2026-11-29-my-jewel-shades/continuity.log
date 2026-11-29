@@ -1,0 +1,14 @@
+{
+  checks: [
+    { case: 'continues-across-rooms', a: 7.9, z: 17.9, pass: true },
+    {
+      case: 'stopped-position-survives-reload',
+      stopped: 19.6,
+      restored: 19.6,
+      pass: true
+    },
+    { case: 'TOUT FERMER', positions: [Array], pass: true },
+    { case: 'TOUT OUVRIR', positions: [Array], pass: true }
+  ],
+  errors: []
+}

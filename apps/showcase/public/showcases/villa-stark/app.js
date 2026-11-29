@@ -195,6 +195,7 @@ function buildHouse() {
 function renderHouse() {
   window.STARK_LANDSCAPE.exterior($("#houseStage"),!roomView);
   renderExteriorTV();
+  window.STARK_EXTERIOR_FIRE.render(H.rooms.Living.win,!roomView && integrationMode!=='panel' && !['alloff','departure','night'].includes(S.scene) && Math.max(S.shades.Living.pos,shadeState('Living','blackout').pos)<100,H.rooms.Living.shade);
   if (!S.house.gateMotion) S.house.gatePosition = S.house.gate ? 1 : 0;
   ROOMS.filter(r => !r.pool).forEach(r => {
     const h = H.rooms[r.id], c3 = circuits(r.id), on = anyLight(r.id);
@@ -538,7 +539,7 @@ let drawTVProgramme = null, tvBroadcast = null, tvEngineRequested = false, tvAni
 function loadTVEngine() {
   if (tvEngineRequested) return;
   tvEngineRequested = true;
-  import("./tv-broadcast.js?v=2.3.32").then(module=>{tvBroadcast=module.createTVBroadcast();}).catch(()=>{
+  import("./tv-broadcast.js?v=football-fire-1").then(module=>{tvBroadcast=module.createTVBroadcast();}).catch(()=>{
     import("/plan3d/tv-programmes.js").then(module=>{drawTVProgramme=module.drawProgramme;}).catch(()=>{});
   });
 }
@@ -556,7 +557,8 @@ function renderExteriorTV(){
   let video=exteriorTVs.get(id);
   if(!video){
    video=document.createElement('video');video.className='exterior-tv-programme';video.dataset.room=id;
-   video.src='assets/video/journal-tv.mp4';video.poster='assets/video/journal-tv-poster.jpg';
+   const programme=id==='Cinema'?'football-loop':'journal-tv';
+   video.src=`assets/video/${programme}.mp4`;video.poster=`assets/video/${programme}-poster.jpg`;video.dataset.programme=programme;
    video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;video.preload='metadata';video.setAttribute('aria-hidden','true');
    Object.assign(video.style,{position:'absolute',left:'0',top:'0',width:'100%',height:'100%',objectFit:'fill',pointerEvents:'none',transformOrigin:'0 0',background:'#030405'});
    host.insertBefore(video,H.rooms[id].shade);exteriorTVs.set(id,video);
@@ -590,7 +592,7 @@ function drawTVScreen(element, seconds) {
   const programmeSource = source === "apple" ? 1 : 2, channel = source === "swisscom" ? Number(tv.ch || 1) : 0;
   const ctx = canvas.getContext("2d");
   if (tvBroadcast) {
-    ctx.drawImage(tvBroadcast.render(source,seconds,channel,tv),0,0,canvas.width,canvas.height);
+    ctx.drawImage(tvBroadcast.render(source,seconds,channel,{...tv,room:roomView}),0,0,canvas.width,canvas.height);
     element.dataset.renderer = tvBroadcast.renderer; element.dataset.programme = tvBroadcast.programme;
   } else if (drawTVProgramme) {
     ctx.save(); ctx.scale(canvas.width/1024,canvas.height/576); drawTVProgramme(ctx,programmeSource,seconds,channel); ctx.restore();

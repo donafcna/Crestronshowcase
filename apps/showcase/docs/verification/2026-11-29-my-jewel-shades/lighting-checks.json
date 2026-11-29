@@ -1,0 +1,955 @@
+{
+  "checks": [
+    {
+      "id": "Living",
+      "circuit": "strip",
+      "monotonic": true,
+      "range": 2.965,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 134.768,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 135.502,
+          "maxDelta": 62.07,
+          "changed": 16336,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 136.195,
+          "maxDelta": 124.64,
+          "changed": 24086,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 136.978,
+          "maxDelta": 186.57,
+          "changed": 28019,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 137.733,
+          "maxDelta": 249.35,
+          "changed": 30319,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "circuit": "spots",
+      "monotonic": true,
+      "range": 0.144,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 134.768,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 134.826,
+          "maxDelta": 61.64,
+          "changed": 482,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 134.83,
+          "maxDelta": 124.14,
+          "changed": 1253,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 134.874,
+          "maxDelta": 185.78,
+          "changed": 1726,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 134.912,
+          "maxDelta": 248.36,
+          "changed": 2189,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "on-off",
+      "pass": true,
+      "off": 134.768,
+      "on": 137.908
+    },
+    {
+      "id": "Dining",
+      "circuit": "strip",
+      "monotonic": true,
+      "range": 1.402,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 139.03,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 139.368,
+          "maxDelta": 58.86,
+          "changed": 5501,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 139.713,
+          "maxDelta": 117.72,
+          "changed": 9147,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 140.069,
+          "maxDelta": 176.58,
+          "changed": 14058,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 140.432,
+          "maxDelta": 235.44,
+          "changed": 19379,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Dining",
+      "circuit": "spots",
+      "monotonic": true,
+      "range": 1.444,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 139.03,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 139.387,
+          "maxDelta": 60.57,
+          "changed": 7863,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 139.745,
+          "maxDelta": 121.01,
+          "changed": 11557,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 140.112,
+          "maxDelta": 181.58,
+          "changed": 15409,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 140.474,
+          "maxDelta": 242.23,
+          "changed": 19131,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Dining",
+      "case": "on-off",
+      "pass": true,
+      "off": 139.03,
+      "on": 141.889
+    },
+    {
+      "id": "Kitchen",
+      "circuit": "strip",
+      "monotonic": true,
+      "range": 2.417,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 148.273,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 148.87,
+          "maxDelta": 61.78,
+          "changed": 10937,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 149.448,
+          "maxDelta": 124.35,
+          "changed": 17986,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 150.08,
+          "maxDelta": 186.13,
+          "changed": 24392,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 150.69,
+          "maxDelta": 248.69,
+          "changed": 29016,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Kitchen",
+      "circuit": "spots",
+      "monotonic": true,
+      "range": 0.22,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 148.273,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 148.337,
+          "maxDelta": 57.51,
+          "changed": 1236,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 148.374,
+          "maxDelta": 114.3,
+          "changed": 1696,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 148.442,
+          "maxDelta": 171.88,
+          "changed": 2005,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 148.493,
+          "maxDelta": 229.38,
+          "changed": 2288,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Kitchen",
+      "case": "on-off",
+      "pass": true,
+      "off": 148.273,
+      "on": 150.928
+    },
+    {
+      "id": "Office",
+      "circuit": "strip",
+      "monotonic": true,
+      "range": 4.304,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 124.149,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 125.201,
+          "maxDelta": 63.71,
+          "changed": 19024,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 126.247,
+          "maxDelta": 127.42,
+          "changed": 31839,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 127.348,
+          "maxDelta": 190.28,
+          "changed": 43966,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 128.454,
+          "maxDelta": 253.99,
+          "changed": 51567,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Office",
+      "circuit": "spots",
+      "monotonic": true,
+      "range": 0.187,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 124.149,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 124.2,
+          "maxDelta": 59.65,
+          "changed": 723,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 124.245,
+          "maxDelta": 120.01,
+          "changed": 2117,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 124.287,
+          "maxDelta": 179.66,
+          "changed": 3133,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 124.336,
+          "maxDelta": 240.02,
+          "changed": 4067,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Office",
+      "case": "on-off",
+      "pass": true,
+      "off": 124.149,
+      "on": 128.643
+    },
+    {
+      "id": "Cinema",
+      "circuit": "strip",
+      "monotonic": true,
+      "range": 2.603,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 99.578,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 100.215,
+          "maxDelta": 54.79,
+          "changed": 12950,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 100.854,
+          "maxDelta": 108.86,
+          "changed": 18465,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 101.523,
+          "maxDelta": 163.72,
+          "changed": 22402,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 102.181,
+          "maxDelta": 218.51,
+          "changed": 25343,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "circuit": "spots",
+      "monotonic": true,
+      "range": 1.017,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 99.578,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 99.836,
+          "maxDelta": 51.65,
+          "changed": 4642,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 100.076,
+          "maxDelta": 103.43,
+          "changed": 7827,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 100.343,
+          "maxDelta": 155.08,
+          "changed": 11979,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 100.595,
+          "maxDelta": 206.94,
+          "changed": 16507,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "case": "on-off",
+      "pass": true,
+      "off": 99.578,
+      "on": 103.213
+    },
+    {
+      "id": "Fitness",
+      "circuit": "strip",
+      "monotonic": true,
+      "range": 2.211,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 137.46,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 137.997,
+          "maxDelta": 62.43,
+          "changed": 9490,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 138.536,
+          "maxDelta": 124.21,
+          "changed": 13958,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 139.106,
+          "maxDelta": 186.64,
+          "changed": 17765,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 139.671,
+          "maxDelta": 249.13,
+          "changed": 21522,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Fitness",
+      "circuit": "spots",
+      "monotonic": true,
+      "range": 0.187,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 137.46,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 137.51,
+          "maxDelta": 51.65,
+          "changed": 111,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 137.548,
+          "maxDelta": 103.15,
+          "changed": 418,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 137.601,
+          "maxDelta": 155.52,
+          "changed": 880,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 137.647,
+          "maxDelta": 207.23,
+          "changed": 2049,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Fitness",
+      "case": "on-off",
+      "pass": true,
+      "off": 137.46,
+      "on": 139.871
+    },
+    {
+      "id": "Entry",
+      "circuit": "strip",
+      "monotonic": true,
+      "range": 1.986,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 152.722,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 153.232,
+          "maxDelta": 63.07,
+          "changed": 7581,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 153.675,
+          "maxDelta": 126.14,
+          "changed": 9503,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 154.213,
+          "maxDelta": 189.14,
+          "changed": 11371,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 154.708,
+          "maxDelta": 252.22,
+          "changed": 13419,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Entry",
+      "circuit": "spots",
+      "monotonic": true,
+      "range": 0.1,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 152.722,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 152.772,
+          "maxDelta": 58.21,
+          "changed": 154,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 152.76,
+          "maxDelta": 117.14,
+          "changed": 261,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 152.799,
+          "maxDelta": 175.57,
+          "changed": 309,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 152.822,
+          "maxDelta": 234.49,
+          "changed": 386,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Entry",
+      "case": "on-off",
+      "pass": true,
+      "off": 152.722,
+      "on": 154.85
+    },
+    {
+      "id": "Master",
+      "circuit": "strip",
+      "monotonic": true,
+      "range": 1.713,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 147.924,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 148.349,
+          "maxDelta": 45.92,
+          "changed": 10239,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 148.761,
+          "maxDelta": 91.83,
+          "changed": 13966,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 149.204,
+          "maxDelta": 137.75,
+          "changed": 16891,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 149.637,
+          "maxDelta": 183.66,
+          "changed": 20219,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Master",
+      "circuit": "spots",
+      "monotonic": true,
+      "range": 0.899,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 147.924,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 148.153,
+          "maxDelta": 50.22,
+          "changed": 4576,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 148.373,
+          "maxDelta": 100.94,
+          "changed": 9285,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 148.6,
+          "maxDelta": 151.02,
+          "changed": 12474,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 148.824,
+          "maxDelta": 201.88,
+          "changed": 14553,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Master",
+      "case": "on-off",
+      "pass": true,
+      "off": 147.924,
+      "on": 150.552
+    },
+    {
+      "id": "Bedroom",
+      "circuit": "strip",
+      "monotonic": true,
+      "range": 1.595,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 148.034,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 148.426,
+          "maxDelta": 43.65,
+          "changed": 6838,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 148.818,
+          "maxDelta": 88.01,
+          "changed": 11361,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 149.223,
+          "maxDelta": 131.94,
+          "changed": 15170,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 149.629,
+          "maxDelta": 176.3,
+          "changed": 17069,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Bedroom",
+      "circuit": "spots",
+      "monotonic": true,
+      "range": 0.85,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 148.034,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 148.243,
+          "maxDelta": 46.57,
+          "changed": 4946,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 148.454,
+          "maxDelta": 93.43,
+          "changed": 7783,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 148.673,
+          "maxDelta": 140.01,
+          "changed": 9279,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 148.884,
+          "maxDelta": 186.87,
+          "changed": 10621,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Bedroom",
+      "case": "on-off",
+      "pass": true,
+      "off": 148.034,
+      "on": 150.486
+    },
+    {
+      "id": "Pool",
+      "circuit": "strip",
+      "monotonic": true,
+      "range": 0.786,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 149.693,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 149.885,
+          "maxDelta": 63,
+          "changed": 2195,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 150.075,
+          "maxDelta": 126.79,
+          "changed": 5999,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 150.278,
+          "maxDelta": 189.79,
+          "changed": 9217,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 150.479,
+          "maxDelta": 253.57,
+          "changed": 11214,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "circuit": "spots",
+      "monotonic": true,
+      "range": 0.045,
+      "samples": [
+        {
+          "level": 0,
+          "mean": 149.693,
+          "maxDelta": 0,
+          "changed": 0,
+          "guiMatched": true
+        },
+        {
+          "level": 25,
+          "mean": 149.705,
+          "maxDelta": 54.55,
+          "changed": 98,
+          "guiMatched": true
+        },
+        {
+          "level": 50,
+          "mean": 149.716,
+          "maxDelta": 109.25,
+          "changed": 153,
+          "guiMatched": true
+        },
+        {
+          "level": 75,
+          "mean": 149.728,
+          "maxDelta": 164.52,
+          "changed": 227,
+          "guiMatched": true
+        },
+        {
+          "level": 100,
+          "mean": 149.738,
+          "maxDelta": 219.28,
+          "changed": 338,
+          "guiMatched": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "on-off",
+      "pass": true,
+      "off": 149.693,
+      "on": 150.525
+    }
+  ],
+  "errors": []
+}

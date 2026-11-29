@@ -1,0 +1,75 @@
+/* Riviera glazing, in photo percentages. Corners run TL, TR, BR, BL.
+   Geometry follows the photograph, independently of the host viewport. */
+(() => {
+  'use strict';
+  const NS='http://www.w3.org/2000/svg';
+  const PANES={
+    Living:[[[0,20.8],[11.1,24.2],[11.1,53.1],[0,56.2]],[[15.7,25.1],[33.4,30.6],[33.4,50.1],[15.7,53.4]],[[36.4,31.5],[43,33.7],[43,48.2],[36.4,50]],[[47.5,35],[50.4,35.9],[50.4,46.6],[47.5,47.5]]],
+    Dining:[[[63.8,25.8],[68.2,23],[68.2,45.8],[63.8,44.5]],[[71.6,21.4],[79.5,16.4],[79.5,50.4],[71.6,47.4]],[[85.2,12.7],[100,3.4],[100,58.2],[85.2,52.5]]],
+    Kitchen:[[[66,25.6],[100,9.2],[100,58.7],[66,48.7]]],
+    Office:[[[27.4,18.3],[93.5,18.3],[93.5,51.3],[27.4,51.3]]],
+    Cinema:[[[19.8,24.5],[48.8,24.5],[48.8,46.7],[19.8,46.7]]],
+    Fitness:[[[0,3.4],[24.6,14.2],[24.6,58.8],[0,65.1]],[[31.9,17.6],[48.9,25.3],[48.9,53.1],[31.9,56.5]],[[55.9,28.6],[58.7,30.1],[58.7,50],[55.9,51.1]],[[61.8,31.2],[64.7,32.6],[64.7,46.5],[61.8,47.7]],[[67.5,34.1],[68.3,34.4],[68.3,45.5],[67.5,45.8]],[[70.5,35.9],[71.6,36.2],[71.6,44.5],[70.5,44.8]]],
+    Entry:[[[9.1,31.5],[91.3,31.5],[91.3,65.5],[9.1,65.5]]],
+    Master:[[[57.4,23.4],[100,15.4],[100,52.4],[57.4,48.8]]],
+    Bedroom:[[[60.7,22.6],[100,12.2],[100,58.7],[60.7,51.1]]],
+    Pool:[[[0,26.7],[4.8,30],[4.8,77.7],[0,80.3]],[[5.6,30.6],[10.3,33.5],[10.3,75.8],[5.6,77.5]]]
+  };
+  // Silhouettes in front of the glazing, not broad rectangles around objects.
+  const FOREGROUND={
+
+    Pool:'M0 80V44L1 43L1.6 47L3 43L3.7 48L5 45L5.3 51L7 49L6.7 55L8 53L7.8 60L9 58L8 65L9 68L8 73L8 80Z'
+  };
+  const CURTAINS=new Set(['Living','Dining','Master','Bedroom']);
+  const nodes=(name,attrs={})=>{const e=document.createElementNS(NS,name);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);return e;};
+  const project=(q,u,v)=>{
+    const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1,g=Math.abs(den)>1e-9?(dx3*dy2-dx2*dy3)/den:0,h=Math.abs(den)>1e-9?(dx1*dy3-dx3*dy1)/den:0,d=g*u+h*v+1;
+    return [((x1-x0+g*x1)*u+(x3-x0+h*x3)*v+x0)/d,((y1-y0+g*y1)*u+(y3-y0+h*y3)*v+y0)/d];
+  };
+  const points=p=>p.map(([x,y])=>`${x*16.72},${y*9.41}`).join(' ');
+  function build(root,id){
+    root.replaceChildren();root.dataset.sceneRoom=id;root.dataset.maskReady="true";root._shadeLayers={};
+    const svg=nodes('svg',{viewBox:'0 0 1672 941',preserveAspectRatio:'none','aria-hidden':'true'}),prefix='jewel-shade-'+id;
+    svg.innerHTML=`<defs><mask id="${prefix}-foreground" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941"><rect width="1672" height="941" fill="white"/><path d="${FOREGROUND[id]||''}" transform="scale(16.72 9.41)" fill="black"/></mask><pattern id="${prefix}-weave" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 1H5M1 0V5" stroke="#fff" opacity=".12" stroke-width=".55"/><path d="M0 4H5" stroke="#665c4a" opacity=".16" stroke-width=".45"/></pattern><linearGradient id="${prefix}-roman"><stop stop-color="#d2c5aa"/><stop offset=".5" stop-color="#e1d5bd"/><stop offset="1" stop-color="#b9ab91"/></linearGradient><linearGradient id="${prefix}-blackout"><stop stop-color="#746d61"/><stop offset=".5" stop-color="#918676"/><stop offset="1" stop-color="#655d51"/></linearGradient><linearGradient id="${prefix}-fold"><stop stop-color="#8c7f69"/><stop offset=".22" stop-color="#c4b59a"/><stop offset=".5" stop-color="#eadcc2"/><stop offset=".75" stop-color="#d7c8ad"/><stop offset="1" stop-color="#9b8b72"/></linearGradient></defs>`;
+    for(const type of ['roman','blackout']){
+      const g=nodes('g',{'data-shade':type,mask:`url(#${prefix}-foreground)`});svg.append(g);root._shadeLayers[type]=[];
+      PANES[id].forEach((q,i)=>{
+        const clip=nodes('clipPath',{id:`${prefix}-${type}-${i}`}),edge=nodes('polygon');clip.append(edge);svg.querySelector('defs').append(clip);
+        const pane=nodes('g',{'clip-path':`url(#${prefix}-${type}-${i})`});
+        pane.append(nodes('polygon',{points:points(q),fill:`url(#${prefix}-${type})`}));
+        pane.append(nodes('polygon',{points:points(q),fill:`url(#${prefix}-weave)`}));
+        if(type==='blackout'&&CURTAINS.has(id)){
+          for(let f=0;f<36;f++)pane.append(nodes('polygon',{points:points([project(q,f/36,0),project(q,(f+1)/36,0),project(q,(f+1)/36,1),project(q,f/36,1)]),fill:`url(#${prefix}-fold)`}));
+        }else if(type==='roman')for(let f=.16;f<1;f+=.16){const a=project(q,0,f),b=project(q,1,f);pane.append(nodes('path',{d:`M${a[0]*16.72},${a[1]*9.41}L${b[0]*16.72},${b[1]*9.41}`,stroke:'#796f5c','stroke-opacity':'.35','stroke-width':'2.5'}));}
+        const hem=nodes('path',{fill:'none',stroke:type==='roman'?'#99896e':'#5e5547','stroke-width':'3'});g.append(pane,hem);root._shadeLayers[type].push({q,edge,hem});
+      });
+    }
+    root.append(svg);
+    // Foreground objects are cut from their photo within registered local
+    // regions: no polygon around the air between leaves, flowers and metalwork.
+    const regions={Cinema:[[320,390,650,455]],Office:[[668,432,806,490],[842,365,1027,490]],Kitchen:[[1098,330,1110,373],[1230,380,1328,535]],Fitness:[[275,360,715,550],[970,420,1200,500]],Entry:[[148,523,597,619],[1080,523,1527,619],[775,543,918,619]],Master:[[1440,444,1672,501]]}[id];
+    if(regions){
+      root.dataset.maskReady="false";const image=new Image();image.onload=()=>{
+        if(root.dataset.sceneRoom!==id)return;
+        const c=document.createElement('canvas');c.width=1672;c.height=941;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(image,0,0);const photo=x.getImageData(0,0,1672,941).data,mask=x.createImageData(1672,941);mask.data.fill(255);
+        const supportData={Office:'M668 432H806V490H668Z M844 419Q847 384 871 372Q893 359 914 373Q939 390 944 420Z M938 389H968V423H938Z M943 388H966L1028 460V490H1002V465L950 409Z',Kitchen:'M1098 330H1110V373H1098Z M1234 441C1239 364 1319 364 1319 438L1319 497L1328 497L1328 531L1303 531L1303 439C1303 387 1253 383 1247 441Z',Fitness:'M280 461H426V505H280Z M291 503H404V550H291Z M608 371L687 369L660 447L570 451Z M499 449Q503 444 513 447L535 448L551 410Q554 403 560 408L563 414L551 448L568 446Q579 428 590 431L600 436L600 445L590 450L570 458L535 463L509 461Q500 460 499 449Z M646 447L671 445L691 409Q695 403 701 408Q706 412 703 419L688 452Q683 460 674 461L648 466Z M499 421H715V550H499Z M970 420H1200V500H970Z'}[id],support=supportData?new Path2D(supportData):null;
+        for(const[x0,y0,x1,y1]of regions)for(let y=y0;y<y1;y++)for(let a=x0;a<x1;a++){const k=(y*1672+a)*4,r=photo[k],g=photo[k+1],b=photo[k+2];if((!support||x.isPointInPath(support,a+.5,y+.5))&&b-r<(id==='Cinema'?65:32)&&g-r<90)mask.data[k]=mask.data[k+1]=mask.data[k+2]=0;}
+        x.putImageData(mask,0,0);svg.querySelector('mask').append(nodes('image',{href:c.toDataURL(),width:1672,height:941}));root.dataset.maskReady='true';
+      };image.src=window.JEWEL_SCENES[id].image;
+    }
+  }
+  function render(root,id,states){
+    if(!PANES[id]){root.hidden=true;return;}root.hidden=false;
+    if(root.dataset.sceneRoom!==id)build(root,id);
+    for(const type of ['roman','blackout']){
+      const p=Math.max(0,Math.min(1,(states[type]?.pos||0)/100)),g=root.querySelector(`[data-shade="${type}"]`),curtain=type==='blackout'&&CURTAINS.has(id);
+      g.dataset.position=String(states[type]?.pos||0);g.dataset.motor=curtain?'curtain':type;g.style.visibility=p===0?'hidden':'visible';
+      for(const {q,edge,hem}of root._shadeLayers[type]){
+        const a=curtain?project(q,1-p,0):project(q,0,p),b=curtain?project(q,1-p,1):project(q,1,p);
+        edge.setAttribute('points',points(curtain?[a,q[1],q[2],b]:[q[0],q[1],b,a]));
+        hem.setAttribute('d',p===0?'':`M${a[0]*16.72},${a[1]*9.41}L${b[0]*16.72},${b[1]*9.41}`);
+      }
+    }
+  }
+  window.STARK_SHADES={render,panes:PANES,hasCurtain:id=>CURTAINS.has(id),curtainSide:()=> 'right',label:(id,type)=>type==='blackout'?(CURTAINS.has(id)?'RIDEAU':id==='Entry'?'SCREEN OCCULTANT':'BLACKOUT'):id==='Entry'?'SCREEN SOLAIRE':'STORE BATEAU'};
+})();

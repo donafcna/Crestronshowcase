@@ -1,0 +1,146 @@
+{
+  "checks": [
+    {
+      "id": "Living",
+      "covered": [
+        255
+      ],
+      "foreground": [],
+      "outside": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "id": "Dining",
+      "covered": [
+        255
+      ],
+      "foreground": [],
+      "outside": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "id": "Kitchen",
+      "covered": [
+        255,
+        255,
+        255
+      ],
+      "foreground": [
+        0,
+        0
+      ],
+      "outside": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "id": "Office",
+      "covered": [
+        255,
+        255
+      ],
+      "foreground": [
+        0,
+        0
+      ],
+      "outside": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "covered": [
+        255
+      ],
+      "foreground": [
+        0
+      ],
+      "outside": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "id": "Fitness",
+      "covered": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "foreground": [
+        0,
+        0
+      ],
+      "outside": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "id": "Entry",
+      "covered": [
+        255
+      ],
+      "foreground": [
+        0
+      ],
+      "outside": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "id": "Master",
+      "covered": [
+        255
+      ],
+      "foreground": [
+        0
+      ],
+      "outside": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "id": "Bedroom",
+      "covered": [
+        255
+      ],
+      "foreground": [],
+      "outside": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "covered": [
+        255
+      ],
+      "foreground": [],
+      "outside": [
+        0,
+        0
+      ],
+      "pass": true
+    }
+  ],
+  "errors": []
+}

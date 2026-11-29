@@ -1,0 +1,75 @@
+{
+  checks: [
+    {
+      id: 'Living',
+      covered: [Array],
+      foreground: [],
+      outside: [Array],
+      pass: true
+    },
+    {
+      id: 'Dining',
+      covered: [Array],
+      foreground: [],
+      outside: [Array],
+      pass: true
+    },
+    {
+      id: 'Kitchen',
+      covered: [Array],
+      foreground: [Array],
+      outside: [Array],
+      pass: true
+    },
+    {
+      id: 'Office',
+      covered: [Array],
+      foreground: [Array],
+      outside: [Array],
+      pass: true
+    },
+    {
+      id: 'Cinema',
+      covered: [Array],
+      foreground: [Array],
+      outside: [Array],
+      pass: true
+    },
+    {
+      id: 'Fitness',
+      covered: [Array],
+      foreground: [Array],
+      outside: [Array],
+      pass: true
+    },
+    {
+      id: 'Entry',
+      covered: [Array],
+      foreground: [Array],
+      outside: [Array],
+      pass: true
+    },
+    {
+      id: 'Master',
+      covered: [Array],
+      foreground: [Array],
+      outside: [Array],
+      pass: true
+    },
+    {
+      id: 'Bedroom',
+      covered: [Array],
+      foreground: [],
+      outside: [Array],
+      pass: true
+    },
+    {
+      id: 'Pool',
+      covered: [Array],
+      foreground: [],
+      outside: [Array],
+      pass: true
+    }
+  ],
+  errors: []
+}

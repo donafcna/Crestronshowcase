@@ -30,7 +30,7 @@ export const parsePath = (pathname) => {
     case "interfaces":
       return {
         page: "showcase",
-        sectorId: a && a !== "tous" ? a : null,
+        sectorId: a === "yacht2" ? "yacht" : a && a !== "tous" ? a : null,
         projectId: b || null,
         device: c || null,
       };
