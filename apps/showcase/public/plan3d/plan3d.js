@@ -1,4 +1,4 @@
-import { photoHit, photoWindow } from './villa-photo-navigation.js';
+import { photoHit, photoWindow } from './villa-photo-navigation.js?v=2026-11-29-fullscreen-2';
 /* ===========================================================================
  * Plan3D — fond de page 3D du SITE VITRINE (crestrongui.vercel.app), à la place de la vidéo.
  * Vue d'ensemble de la villa en écorché puis zoom sur la pièce affichée par le GUI, qui tourne
@@ -23,7 +23,7 @@ import { createResidence } from './residence.js?v=2026-11-22-chalet-1';
 import { enrichRoom } from './room-features.js?v=2026-09-27-residence-1';
 import { furnishSpecialRoom } from './special-rooms.js?v=2026-09-17-rooms-1';
 import { createSalonPhoto } from './salon-photo.js?v=2026-11-28-1';
-import { createVillaPhoto } from './villa-photo.js?v=2026-11-28-1';
+import { createVillaPhoto } from './villa-photo.js?v=2026-11-29-fullscreen-2';
 import { PHOTO_ROOMS } from './villa-photo-layouts.js';
 import { createTVStage } from './tv-stage.js?v=2026-11-23-race-2';
 import { drawProgramme } from './tv-programmes.js?v=2026-09-16-estate-2';
