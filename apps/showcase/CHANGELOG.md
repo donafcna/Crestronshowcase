@@ -29,3 +29,12 @@ Coins de la dalle recalibrés sur les photos du cinéma et du salon, projection 
 M/Y Jewel rejoint le secteur Yacht aux côtés de M/Y Asteria. Suppression du secteur Yacht2 et de ses libellés ; redirection permanente des anciennes adresses `/interfaces/yacht2/...` vers `/interfaces/yacht/...`, requêtes conservées. Nouvelle adresse : https://crestrongui.vercel.app/interfaces/yacht/my-jewel/phone.
 
 Preuves : docs/verification/2026-11-29-my-jewel-shades/. Showcase uniquement ; CH5Z, CPZ slot 1 et LPZ slot 2 non modifiés, aucun déploiement matériel.
+
+
+## 2.3.47 — 29 novembre 2026 — M/Y Jewel : lumière naturelle et occultations
+
+Les positions des stores et rideaux réduisent progressivement la lumière du jour, sans modifier les réglages ni la contribution des circuits électriques. Le shader décompose la photo en ambiance naturelle et lumière électrique, atténue la première, puis conserve les émissions, intensités et couleurs des spots et LED. Les vitrages, la mer et les TV sont protégés ; leurs encadrements intérieurs sont atténués avec la pièce. Le textile s'assombrit aussi. Les positions intermédiaires et l'arrêt immobilisent immédiatement la luminosité. WebGL et repli Canvas suivent la même composition.
+
+Choix de démonstration : une toile bateau laisse passer davantage de jour qu'un blackout ou rideau ; la combinaison des deux multiplie leurs transmissions. Un remplissage de présentation maintient la lisibilité à fermeture complète : plancher de 24 % pour les intérieurs, 55 % au pont arrière, 82 % au Beach Club ouvert sur la mer. Ce sont des paramètres visuels, pas une étude photométrique. Aucun CH5Z, CPZ slot 1, LPZ slot 2 ou matériel modifié.
+
+Preuves : docs/verification/2026-11-29-my-jewel-daylight/. Adresse : https://crestrongui.vercel.app/interfaces/yacht/my-jewel/phone.

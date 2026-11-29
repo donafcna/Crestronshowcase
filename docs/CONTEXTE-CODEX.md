@@ -636,3 +636,12 @@ Vent local dans le shader photo existant : arbres, haies, massifs, pots et gazon
 ## 29/11/2026 — Publication végétation Villa FTV 2.3.46
 
 Version visuelle validée par Donatien, commit/push autorisés. Fusion des évolutions publiées des autres interfaces, animation et masques approuvés conservés. Aucun déploiement matériel.
+
+
+## 2.3.47 — 29 novembre 2026 — M/Y Jewel : lumière naturelle et occultations
+
+Les positions des stores et rideaux réduisent progressivement la lumière du jour, sans modifier les réglages ni la contribution des circuits électriques. Le shader décompose la photo en ambiance naturelle et lumière électrique, atténue la première, puis conserve les émissions, intensités et couleurs des spots et LED. Les vitrages, la mer et les TV sont protégés ; leurs encadrements intérieurs sont atténués avec la pièce. Le textile s'assombrit aussi. Les positions intermédiaires et l'arrêt immobilisent immédiatement la luminosité. WebGL et repli Canvas suivent la même composition.
+
+Choix de démonstration : une toile bateau laisse passer davantage de jour qu'un blackout ou rideau ; la combinaison des deux multiplie leurs transmissions. Un remplissage de présentation maintient la lisibilité à fermeture complète : plancher de 24 % pour les intérieurs, 55 % au pont arrière, 82 % au Beach Club ouvert sur la mer. Ce sont des paramètres visuels, pas une étude photométrique. Aucun CH5Z, CPZ slot 1, LPZ slot 2 ou matériel modifié.
+
+Preuves : apps/showcase/docs/verification/2026-11-29-my-jewel-daylight/. Adresse : https://crestrongui.vercel.app/interfaces/yacht/my-jewel/phone.

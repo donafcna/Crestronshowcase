@@ -1,0 +1,582 @@
+{
+  "checks": [
+    {
+      "id": "Living",
+      "case": "progressive-daylight",
+      "samples": [
+        {
+          "position": 0,
+          "mean": 136.417,
+          "daylight": "1.00000",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 25,
+          "mean": 102.73,
+          "daylight": "0.71363",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 50,
+          "mean": 76.785,
+          "daylight": "0.49293",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 75,
+          "mean": 58.569,
+          "daylight": "0.33789",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 100,
+          "mean": 48.07,
+          "daylight": "0.24851",
+          "strip": "37",
+          "spots": "68"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "exterior-preserved",
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "electric-light-preserved",
+      "emitterSamples": 14190,
+      "relativeError": 0.0115,
+      "offOpenMean": 135.23136237349237,
+      "offClosedMean": 46.86884532871374,
+      "renderer": "webgl",
+      "pass": true
+    },
+    {
+      "id": "Living",
+      "case": "stop-freezes-daylight",
+      "mean": 52.95192827578901,
+      "daylight": "0.29010",
+      "pass": true
+    },
+    {
+      "id": "Dining",
+      "case": "progressive-daylight",
+      "samples": [
+        {
+          "position": 0,
+          "mean": 139.97,
+          "daylight": "1.00000",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 25,
+          "mean": 105.555,
+          "daylight": "0.71363",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 50,
+          "mean": 79.058,
+          "daylight": "0.49293",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 75,
+          "mean": 60.465,
+          "daylight": "0.33789",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 100,
+          "mean": 49.743,
+          "daylight": "0.24851",
+          "strip": "37",
+          "spots": "68"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Dining",
+      "case": "exterior-preserved",
+      "pass": true
+    },
+    {
+      "id": "Dining",
+      "case": "electric-light-preserved",
+      "emitterSamples": 12825,
+      "relativeError": 0.0094,
+      "offOpenMean": 138.46187751255735,
+      "offClosedMean": 48.22366835815142,
+      "renderer": "webgl",
+      "pass": true
+    },
+    {
+      "id": "Kitchen",
+      "case": "progressive-daylight",
+      "samples": [
+        {
+          "position": 0,
+          "mean": 149.496,
+          "daylight": "1.00000",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 25,
+          "mean": 113.28,
+          "daylight": "0.71363",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 50,
+          "mean": 85.406,
+          "daylight": "0.49293",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 75,
+          "mean": 65.833,
+          "daylight": "0.33789",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 100,
+          "mean": 54.549,
+          "daylight": "0.24851",
+          "strip": "37",
+          "spots": "68"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Kitchen",
+      "case": "exterior-preserved",
+      "pass": true
+    },
+    {
+      "id": "Kitchen",
+      "case": "electric-light-preserved",
+      "emitterSamples": 12818,
+      "relativeError": 0.0116,
+      "offOpenMean": 148.45833664923236,
+      "offClosedMean": 53.495843606021545,
+      "renderer": "webgl",
+      "pass": true
+    },
+    {
+      "id": "Office",
+      "case": "progressive-daylight",
+      "samples": [
+        {
+          "position": 0,
+          "mean": 125.894,
+          "daylight": "1.00000",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 25,
+          "mean": 101.382,
+          "daylight": "0.71363",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 50,
+          "mean": 82.509,
+          "daylight": "0.49293",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 75,
+          "mean": 69.253,
+          "daylight": "0.33789",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 100,
+          "mean": 61.605,
+          "daylight": "0.24851",
+          "strip": "37",
+          "spots": "68"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Office",
+      "case": "exterior-preserved",
+      "pass": true
+    },
+    {
+      "id": "Office",
+      "case": "electric-light-preserved",
+      "emitterSamples": 15179,
+      "relativeError": 0.01,
+      "offOpenMean": 124.19546180506887,
+      "offClosedMean": 59.90040700462748,
+      "renderer": "webgl",
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "case": "progressive-daylight",
+      "samples": [
+        {
+          "position": 0,
+          "mean": 101.121,
+          "daylight": "1.00000",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 25,
+          "mean": 76.268,
+          "daylight": "0.71363",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 50,
+          "mean": 57.111,
+          "daylight": "0.49293",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 75,
+          "mean": 43.673,
+          "daylight": "0.33789",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 100,
+          "mean": 35.912,
+          "daylight": "0.24851",
+          "strip": "37",
+          "spots": "68"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "case": "exterior-preserved",
+      "pass": true
+    },
+    {
+      "id": "Cinema",
+      "case": "electric-light-preserved",
+      "emitterSamples": 18305,
+      "relativeError": 0.0112,
+      "offOpenMean": 99.4793111608563,
+      "offClosedMean": 34.26762507550513,
+      "renderer": "webgl",
+      "pass": true
+    },
+    {
+      "id": "Fitness",
+      "case": "progressive-daylight",
+      "samples": [
+        {
+          "position": 0,
+          "mean": 138.448,
+          "daylight": "1.00000",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 25,
+          "mean": 109.163,
+          "daylight": "0.71363",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 50,
+          "mean": 86.616,
+          "daylight": "0.49293",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 75,
+          "mean": 70.788,
+          "daylight": "0.33789",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 100,
+          "mean": 61.662,
+          "daylight": "0.24851",
+          "strip": "37",
+          "spots": "68"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Fitness",
+      "case": "exterior-preserved",
+      "pass": true
+    },
+    {
+      "id": "Fitness",
+      "case": "electric-light-preserved",
+      "emitterSamples": 12610,
+      "relativeError": 0.0122,
+      "offOpenMean": 137.50102416840093,
+      "offClosedMean": 60.716715132958555,
+      "renderer": "webgl",
+      "pass": true
+    },
+    {
+      "id": "Entry",
+      "case": "progressive-daylight",
+      "samples": [
+        {
+          "position": 0,
+          "mean": 153.354,
+          "daylight": "1.00000",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 25,
+          "mean": 135.236,
+          "daylight": "0.83044",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 50,
+          "mean": 121.294,
+          "daylight": "0.69976",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 75,
+          "mean": 111.499,
+          "daylight": "0.60796",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 100,
+          "mean": 105.853,
+          "daylight": "0.55504",
+          "strip": "37",
+          "spots": "68"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Entry",
+      "case": "exterior-preserved",
+      "pass": true
+    },
+    {
+      "id": "Entry",
+      "case": "electric-light-preserved",
+      "emitterSamples": 6069,
+      "relativeError": 0.0078,
+      "offOpenMean": 152.55537563431497,
+      "offClosedMean": 105.03517551431757,
+      "renderer": "webgl",
+      "pass": true
+    },
+    {
+      "id": "Master",
+      "case": "progressive-daylight",
+      "samples": [
+        {
+          "position": 0,
+          "mean": 149.029,
+          "daylight": "1.00000",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 25,
+          "mean": 113.346,
+          "daylight": "0.71363",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 50,
+          "mean": 85.868,
+          "daylight": "0.49293",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 75,
+          "mean": 66.586,
+          "daylight": "0.33789",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 100,
+          "mean": 55.47,
+          "daylight": "0.24851",
+          "strip": "37",
+          "spots": "68"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Master",
+      "case": "exterior-preserved",
+      "pass": true
+    },
+    {
+      "id": "Master",
+      "case": "electric-light-preserved",
+      "emitterSamples": 13442,
+      "relativeError": 0.0124,
+      "offOpenMean": 147.79791723395476,
+      "offClosedMean": 54.22350134743625,
+      "renderer": "webgl",
+      "pass": true
+    },
+    {
+      "id": "Bedroom",
+      "case": "progressive-daylight",
+      "samples": [
+        {
+          "position": 0,
+          "mean": 149.107,
+          "daylight": "1.00000",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 25,
+          "mean": 114.117,
+          "daylight": "0.71363",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 50,
+          "mean": 87.177,
+          "daylight": "0.49293",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 75,
+          "mean": 68.276,
+          "daylight": "0.33789",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 100,
+          "mean": 57.382,
+          "daylight": "0.24851",
+          "strip": "37",
+          "spots": "68"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Bedroom",
+      "case": "exterior-preserved",
+      "pass": true
+    },
+    {
+      "id": "Bedroom",
+      "case": "electric-light-preserved",
+      "emitterSamples": 10866,
+      "relativeError": 0.0104,
+      "offOpenMean": 147.9435575044277,
+      "offClosedMean": 56.21276261350239,
+      "renderer": "webgl",
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "progressive-daylight",
+      "samples": [
+        {
+          "position": 0,
+          "mean": 150.117,
+          "daylight": "1.00000",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 25,
+          "mean": 146.102,
+          "daylight": "0.93218",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 50,
+          "mean": 143.021,
+          "daylight": "0.87990",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 75,
+          "mean": 140.86,
+          "daylight": "0.84318",
+          "strip": "37",
+          "spots": "68"
+        },
+        {
+          "position": 100,
+          "mean": 139.611,
+          "daylight": "0.82202",
+          "strip": "37",
+          "spots": "68"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "exterior-preserved",
+      "pass": true
+    },
+    {
+      "id": "Pool",
+      "case": "electric-light-preserved",
+      "emitterSamples": 2291,
+      "relativeError": 0.0087,
+      "offOpenMean": 149.79271674581213,
+      "offClosedMean": 139.28411381501766,
+      "renderer": "webgl",
+      "pass": true
+    }
+  ],
+  "errors": []
+}
