@@ -1,0 +1,34 @@
+{
+  "mainTrunk": {
+    "maxRGBDifference": 0.0,
+    "meanRGBDifference": 0.0
+  },
+  "smallTrunk": {
+    "maxRGBDifference": 0.0,
+    "meanRGBDifference": 0.0
+  },
+  "windowFrame": {
+    "maxRGBDifference": 0.0,
+    "meanRGBDifference": 0.0
+  },
+  "rock": {
+    "maxRGBDifference": 0.0,
+    "meanRGBDifference": 0.0
+  },
+  "steps": {
+    "maxRGBDifference": 0.0,
+    "meanRGBDifference": 0.0
+  },
+  "canopy": {
+    "maxRGBDifference": 60.0,
+    "meanRGBDifference": 4.372710075667065
+  },
+  "grasses": {
+    "maxRGBDifference": 23.0,
+    "meanRGBDifference": 2.3872191863995145
+  },
+  "bush": {
+    "maxRGBDifference": 35.0,
+    "meanRGBDifference": 4.142421833598304
+  }
+}
