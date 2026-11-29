@@ -893,3 +893,8 @@ Chaque entrée dans Cinema sélectionne Swisscom TV et relance le match sans pau
 La brume extérieure varie lentement en transmission sur un cycle de 80 secondes, dans un masque du relief qui exclut le toit. Le feuillage du salon reprend un flux irrégulier extrait du média existant, stabilisé spatialement et temporellement ; les troncs, pierres et montants sont verrouillés.
 
 Les écrans partagent leurs lecteurs entre vue globale et zoom : Swisscom TV diffuse le journal au salon, Apple TV le football au cinéma, en boucle par défaut. Le GUI indique la source, conserve la pause et l’arrêt explicites ; Menu retrouve la simulation tvOS. Recette locale : continuité au zoom, pause, arrêt, sources, réinitialisation, quatre supports et trois thèmes. Mesures et captures : `docs/verification/2026-11-29-brume-salon`. Build et lint validés.
+
+
+## 29/11/2026 — Villa Stark 2.3.49 : végétation de la cuisine
+
+Le calque vidéo de la cuisine possède désormais un masque alpha réservé aux feuillages, avec exclusion stricte du pilier en pierre, des montants et des troncs. La photo originale reste visible dans ces zones fixes, y compris après compression vidéo. Le mouvement régulier v4 est remplacé par des rafales corrélées interpolées sur 48 secondes, avec réponse différée de chaque groupe de branches et amplitude limitée. Sources, commandes et autres pièces conservées. Preuves : `docs/verification/2026-11-29-cuisine-vegetation`.
