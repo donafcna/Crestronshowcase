@@ -1,0 +1,42 @@
+[
+  {
+    "id": "Living",
+    "frames": "6"
+  },
+  {
+    "id": "Dining",
+    "frames": "8"
+  },
+  {
+    "id": "Kitchen",
+    "frames": "8"
+  },
+  {
+    "id": "Office",
+    "frames": "9"
+  },
+  {
+    "id": "Cinema",
+    "frames": "8"
+  },
+  {
+    "id": "Fitness",
+    "frames": "8"
+  },
+  {
+    "id": "Entry",
+    "frames": "8"
+  },
+  {
+    "id": "Master",
+    "frames": "8"
+  },
+  {
+    "id": "Bedroom",
+    "frames": "8"
+  },
+  {
+    "id": "Pool",
+    "frames": "9"
+  }
+]

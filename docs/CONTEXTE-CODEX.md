@@ -604,3 +604,8 @@ Profilage GUI : frame longue 64,5 ms, dont 40,3 ms dans le rendu intérieur avec
 ## 28/11/2026 — Publication Villa FTV photoréaliste 2.3.42
 
 Version validée par Donatien : 18 décors, commandes et animations conservées. Intégration avec les autres évolutions de main ; preuves locales dans apps/showcase/docs/verification/2026-11-28-villa-photo/. Publication GitHub/Vercel autorisée, aucun déploiement matériel.
+
+
+## 2.3.44 — 29 novembre 2026 — M/Y Jewel : luminaires synchronisés
+
+Les dix espaces Riviera disposent de deux circuits photographiques indépendants : rubans LED et spots. OFF retire les sources lumineuses dans les plafonds et diffuseurs ; les curseurs font varier chaque circuit de 0 à 100 %, avec blanc chaud/froid. Dix références OFF générées, masques par pièce, surfaces diffuses et transition 260 ms. Rendu WebGL à la demande avec repli Canvas, cache limité à deux pièces ; fenêtres, mer et TV protégées. Simulation showcase uniquement, aucun changement CH5Z, CPZ slot 1 ou LPZ slot 2, aucun déploiement matériel. Sources et limites : apps/showcase/public/showcases/my-jewel/SOURCE.md. Preuves : apps/showcase/docs/verification/2026-11-28-my-jewel-lighting/.

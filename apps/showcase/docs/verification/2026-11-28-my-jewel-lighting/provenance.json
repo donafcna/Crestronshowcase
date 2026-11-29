@@ -1,0 +1,67 @@
+{
+  "tool": "imagegen",
+  "date": "2026-11-28",
+  "purpose": "Références locales tous éclairages électriques éteints, à partir des photos Riviera. Préserver cadrage, mobilier, matériaux et lumière naturelle ; éteindre spots, rubans, éclairage indirect et lampes. Utilisation masquée, sans remplacer la mer ni le mobilier complet.",
+  "entries": [
+    {
+      "id": "Living",
+      "reference": "public/showcases/my-jewel/assets/room-Living-hd.png",
+      "output": "public/showcases/my-jewel/assets/room-Living-all-off.png",
+      "generated": "C:\\Users\\donat\\.codex\\generated_images\\01a220eb-ab2d-7ea1-b0e3-a96e2d6dcf23\\exec-13ed6fef-afa1-4fd2-af78-b182d8c94969.png"
+    },
+    {
+      "id": "Dining",
+      "reference": "public/showcases/my-jewel/assets/room-Dining-hd.png",
+      "output": "public/showcases/my-jewel/assets/room-Dining-all-off.png",
+      "generated": "C:\\Users\\donat\\.codex\\generated_images\\01a220eb-ab2d-7ea1-b0e3-a96e2d6dcf23\\exec-1bd77b49-2faf-44d5-bab5-a9d21f2cf8f0.png"
+    },
+    {
+      "id": "Kitchen",
+      "reference": "public/showcases/my-jewel/assets/room-Kitchen-hd.png",
+      "output": "public/showcases/my-jewel/assets/room-Kitchen-all-off.png",
+      "generated": "C:\\Users\\donat\\.codex\\generated_images\\01a220eb-ab2d-7ea1-b0e3-a96e2d6dcf23\\exec-6200d103-af25-470a-a581-23e6649cfc43.png"
+    },
+    {
+      "id": "Office",
+      "reference": "public/showcases/my-jewel/assets/room-Office-hd.png",
+      "output": "public/showcases/my-jewel/assets/room-Office-all-off.png",
+      "generated": "C:\\Users\\donat\\.codex\\generated_images\\01a220eb-ab2d-7ea1-b0e3-a96e2d6dcf23\\exec-69d02222-7b5f-4d2b-98c7-cfb7e94c985b.png"
+    },
+    {
+      "id": "Cinema",
+      "reference": "public/showcases/my-jewel/assets/room-Cinema-hd.png",
+      "output": "public/showcases/my-jewel/assets/room-Cinema-all-off.png",
+      "generated": "C:\\Users\\donat\\.codex\\generated_images\\01a220eb-ab2d-7ea1-b0e3-a96e2d6dcf23\\exec-048ac6dd-c722-401b-b934-9e9295d20f3e.png"
+    },
+    {
+      "id": "Fitness",
+      "reference": "public/showcases/my-jewel/assets/room-Fitness-hd.png",
+      "output": "public/showcases/my-jewel/assets/room-Fitness-all-off.png",
+      "generated": "C:\\Users\\donat\\.codex\\generated_images\\01a220eb-ab2d-7ea1-b0e3-a96e2d6dcf23\\exec-97943735-bb10-4101-88d2-41f4a0919ca3.png"
+    },
+    {
+      "id": "Entry",
+      "reference": "public/showcases/my-jewel/assets/room-Entry-hd.png",
+      "output": "public/showcases/my-jewel/assets/room-Entry-all-off.png",
+      "generated": "C:\\Users\\donat\\.codex\\generated_images\\01a220eb-ab2d-7ea1-b0e3-a96e2d6dcf23\\exec-714d9c7e-6ae3-43c3-bbc5-b75e2662bdab.png"
+    },
+    {
+      "id": "Master",
+      "reference": "public/showcases/my-jewel/assets/room-Master-hd.png",
+      "output": "public/showcases/my-jewel/assets/room-Master-all-off.png",
+      "generated": "C:\\Users\\donat\\.codex\\generated_images\\01a220eb-ab2d-7ea1-b0e3-a96e2d6dcf23\\exec-9eb0ec8d-532a-4ad9-a373-602e19531702.png"
+    },
+    {
+      "id": "Bedroom",
+      "reference": "public/showcases/my-jewel/assets/room-Bedroom-hd.png",
+      "output": "public/showcases/my-jewel/assets/room-Bedroom-all-off.png",
+      "generated": "C:\\Users\\donat\\.codex\\generated_images\\01a220eb-ab2d-7ea1-b0e3-a96e2d6dcf23\\exec-9b6a3f70-0e23-4a59-9735-2ba00ed1771a.png"
+    },
+    {
+      "id": "Pool",
+      "reference": "public/showcases/my-jewel/assets/room-Pool-hd.png",
+      "output": "public/showcases/my-jewel/assets/room-Pool-all-off.png",
+      "generated": "C:\\Users\\donat\\.codex\\generated_images\\01a220eb-ab2d-7ea1-b0e3-a96e2d6dcf23\\exec-0626ca71-2772-4ef3-ad46-4b1119c5d173.png"
+    }
+  ]
+}

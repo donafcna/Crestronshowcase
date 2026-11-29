@@ -1,0 +1,20 @@
+[
+  {
+    fallback: false,
+    type: 'cct',
+    pass: true,
+    warmRatio: 0.7472864053126042,
+    coldRatio: 0.7580132928554586,
+    renderer: 'webgl'
+  },
+  { fallback: false, type: 'off', pass: true },
+  {
+    fallback: true,
+    type: 'cct',
+    pass: true,
+    warmRatio: 0.7472864053126042,
+    coldRatio: 0.7579128956727402,
+    renderer: 'canvas'
+  },
+  { fallback: true, type: 'off', pass: true }
+]

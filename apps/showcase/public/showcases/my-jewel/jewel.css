@@ -63,3 +63,6 @@ html[data-mode=background] .rv-panel{right:calc((100% - 100vw)/2 + 220px);top:85
  .tv-apple>.card:last-child .btn{height:50px}.tv-apple>.card:last-child .value{font-size:26px!important}
 }
 @media(max-width:600px){html[data-mode=panel] .page.pool-light-controls{grid-template-rows:44px 64px 78px minmax(135px,1fr) 154px}.pool-light-controls>.back-btn{min-height:44px!important;height:44px!important}}
+.jewel-fixture-renderer{position:absolute;inset:0;z-index:0;isolation:isolate;pointer-events:none;overflow:hidden}
+
+.jewel-light-transport{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
