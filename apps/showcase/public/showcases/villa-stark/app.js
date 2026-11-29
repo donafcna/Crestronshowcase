@@ -101,7 +101,7 @@ const POOL_PTS = [[1318, 666], [1672, 671], [1672, 739], [1533, 735]];
 const POOL_CLIP = "polygon(" + POOL_PTS.map(([x, y]) => `${x / 1672 * 100}% ${y / 941 * 100}%`).join(", ") + ")";
 // intérieurs : zones de la baie vitrée et de l'écran TV, en % de la photo
 const INT = {
- Living: { win:[0,6.3,44.4,63.6],winClip:"polygon(0 0,100% 24%,100% 86%,0 100%)", tv:[70.3,21.5,17.5,23.1],tvClip:"polygon(0 17%,100% 0,100% 94%,0 100%)",tvQuad:[[0,.17],[1,0],[1,.94],[0,1]] },
+ Living: { win:[0,6.3,44.4,63.6],winClip:"polygon(0 0,100% 24%,100% 86%,0 100%)", tv:[70.3,21.2,17.7,21.7],tvClip:"polygon(0 17%,100% 0,100% 95%,0 98.5%)",tvQuad:[[0,.17],[1,0],[1,.95],[0,.985]] },
  Dining: { win:[46,1,54,85],winClip:"polygon(0 35%,100% 0,100% 100%,0 68%)" }, Kitchen: { win:[65.5,9,34.5,65],winClip:"polygon(0 22%,100% 0,100% 100%,0 82%)" }, Office: { win:[77,0,23,91],winClip:"polygon(0 21%,100% 0,100% 100%,0 82%)" },
  Cinema: { tv:[56.58,20.62,29.25,31.14], tvClip:"polygon(0 18%,100% 0,100% 100%,0 90%)",tvQuad:[[0,.18],[1,0],[1,1],[0,.9]] }, Fitness: { win:[0,0,48,98],winClip:"polygon(0 0,100% 32%,100% 69%,0 100%)" }, Entry: { win:[86.6,0,13.4,88.3],winClip:"polygon(0 0,100% 0,100% 100%,0 91%)" },
  Master: { win:[50.5,5.3,49.5,68.5],winClip:"polygon(0 24%,100% 0,100% 100%,0 89%)" }, Bedroom: { win:[78.6,11,17.2,48.4],winClip:"polygon(0 11%,100% 0,100% 100%,0 94%)" }, Pool: {},
