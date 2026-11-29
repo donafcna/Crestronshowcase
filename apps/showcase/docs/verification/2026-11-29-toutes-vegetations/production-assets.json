@@ -1,0 +1,134 @@
+[
+  {
+    "path": "assets/video/landscape-living-foliage-v6.mp4",
+    "bytes": 4503260,
+    "sha256": "2f67ec1c92b113521925d6a140d2f223e5075f6cbef49a6c156b677ca4408d4c",
+    "matches": true
+  },
+  {
+    "path": "assets/video/living-foliage-mask-v6.png",
+    "bytes": 47191,
+    "sha256": "384a31a10cb9158c45c1c314a1caf1931ba197b8892fd0f1ff538f8b7bc552a4",
+    "matches": true
+  },
+  {
+    "path": "assets/video/landscape-dining-foliage-v6.mp4",
+    "bytes": 5951586,
+    "sha256": "38c2e868e560a4435ab9a417be1c51b356485d7a08de08e89b6f0f6d373ebd36",
+    "matches": true
+  },
+  {
+    "path": "assets/video/dining-foliage-mask-v6.png",
+    "bytes": 54175,
+    "sha256": "21629c97a1a5cf214b8672cdc656a8edcc6e14c1f67dc3b78cc383f8bdf5b5d3",
+    "matches": true
+  },
+  {
+    "path": "assets/video/landscape-kitchen-foliage-v6.mp4",
+    "bytes": 3139186,
+    "sha256": "195f38f30b5f86dcab1adee09e56479a475dd289e1cdced1488391c3f8854213",
+    "matches": true
+  },
+  {
+    "path": "assets/video/kitchen-foliage-mask-v6.png",
+    "bytes": 38384,
+    "sha256": "744f2816f8dd0f57c08849e749e300bfa0ac09a566192eb66f4e50c2c84aa62d",
+    "matches": true
+  },
+  {
+    "path": "assets/video/landscape-office-foliage-v6.mp4",
+    "bytes": 4989318,
+    "sha256": "c3ae4e245189490127eba3fe55b0a784fccc1f70c20365c043e16c6c078c3923",
+    "matches": true
+  },
+  {
+    "path": "assets/video/office-foliage-mask-v6.png",
+    "bytes": 40706,
+    "sha256": "282558859f05f52b7baf2bbf582e1e994690dbab28d9abea228629b23a799f00",
+    "matches": true
+  },
+  {
+    "path": "assets/video/landscape-fitness-foliage-v6.mp4",
+    "bytes": 5371295,
+    "sha256": "44d21575751d004db2d52ff147a5d8046f916e50857d78c5e63600f72ed5b4ff",
+    "matches": true
+  },
+  {
+    "path": "assets/video/fitness-foliage-mask-v6.png",
+    "bytes": 58420,
+    "sha256": "4c9726ee9cb22ceccb37829c76797a782aa19ce55ec52431cbb8945630f9c54b",
+    "matches": true
+  },
+  {
+    "path": "assets/video/landscape-entry-foliage-v6.mp4",
+    "bytes": 2395382,
+    "sha256": "fa18e681c4fa971dbdec723700e775576c8419546d02f9cd2cebbcade2a54e97",
+    "matches": true
+  },
+  {
+    "path": "assets/video/entry-foliage-mask-v6.png",
+    "bytes": 30752,
+    "sha256": "e312337c1f3391c01153fe363ac16ffc1351f724139fc6716ca79ef0dd47aa32",
+    "matches": true
+  },
+  {
+    "path": "assets/video/landscape-bedroom-foliage-v6.mp4",
+    "bytes": 2454772,
+    "sha256": "3512d69d8cde18012db2416c4ce5648f786084d32ebb1b2a5af10da520e2a1d3",
+    "matches": true
+  },
+  {
+    "path": "assets/video/bedroom-foliage-mask-v6.png",
+    "bytes": 25404,
+    "sha256": "ba6e52a7aea1cd5c5983748449e95933ca181deb54ee30fa8e2e0a362fa77616",
+    "matches": true
+  },
+  {
+    "path": "assets/video/landscape-exterior-foliage-v6.mp4",
+    "bytes": 7578105,
+    "sha256": "8eb1b840c467b109347ce7007887786ad12c83f2b0c782a68d52d8601da72d92",
+    "matches": true
+  },
+  {
+    "path": "assets/video/exterior-foliage-mask-v6.png",
+    "bytes": 76751,
+    "sha256": "f1506f2348390daf89da9604bd15756551e3442566a2d6bbb748454ac3415837",
+    "matches": true
+  },
+  {
+    "path": "assets/video/landscape-pool-foliage-v6.mp4",
+    "bytes": 7827875,
+    "sha256": "a850951b21db9e9dafab199db089942e812bfeb4fe5393ed10f2afeb5adc3152",
+    "matches": true
+  },
+  {
+    "path": "assets/video/pool-foliage-mask-v6.png",
+    "bytes": 74720,
+    "sha256": "a0c0977c06bf7f5ea55b46b188f7d451a2e413ed78464cc484be80d5cbce25e3",
+    "matches": true
+  },
+  {
+    "path": "assets/video/exterior-atmosphere-mask-v6.png",
+    "bytes": 6702,
+    "sha256": "67c9e2f4d58d912a7dadfd79e301833978e3d65d3ab32d49c6fa2bdfdb2270f4",
+    "matches": true
+  },
+  {
+    "path": "assets/video/landscape-master-loop-v6.mp4",
+    "bytes": 5624038,
+    "sha256": "129b9e119b9826741881c3d0a6a83b853976ddc668d2bf66f65b1aae318a2629",
+    "matches": true
+  },
+  {
+    "path": "assets/video/master-foliage-mask-v5.png",
+    "bytes": 55027,
+    "sha256": "0cab5d7bf9a5c1fa881ee8c3ecf67c89468d1081e231ce402c983ddb5e0f7251",
+    "matches": true
+  },
+  {
+    "path": "landscape-scene.js",
+    "bytes": 5412,
+    "sha256": "c7aa9c5b576af208dc7968daf6acf64508ce04b901fce4685e297728dbede20b",
+    "matches": true
+  }
+]

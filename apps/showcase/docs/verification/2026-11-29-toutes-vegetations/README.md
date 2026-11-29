@@ -19,3 +19,7 @@ Dix vues contrôlées après décodage et composition réelle avec leur alpha : 
 Dix vues chargées et en lecture, chacune contrôlée par deux captures après la fin du zoom. Trente points de référence indépendants sur troncs, pierres, marches et montants : différence RGB nulle entre les captures. Le contrôle ignore les captures prises pendant les transitions de caméra. Les calques extérieurs jouent ensemble et s’arrêtent lorsque l’on entre dans une pièce. Piscine vérifiée sur TSW, PC, tablette et smartphone ; trois thèmes parcourus. Aucun message console d’erreur dans la recette finale.
 
 Build, syntaxe et lint validés. Les médias sont muets. Aucune nouvelle génération IA. La publication est contrôlée séparément sur le domaine public.
+
+## Publication vérifiée
+
+Commit efcd93f6451c46eb0f3a217e51d51b23ef1e5713 déployé READY en production. Dix vues parcourues sur crestrongui.vercel.app : chaque vidéo en lecture effective (readyState 4 et temps qui avance). Comparaisons publiques après stabilisation du zoom et du cadrage : trente références rigides identiques, différence RGB maximale = 0. Les deux calques extérieurs jouent ensemble. Aucun message console d’erreur dans la recette publique. Les médias et les masques servis sont identiques aux fichiers contrôlés localement : voir production-assets.json.
