@@ -43,3 +43,8 @@ Preuves : docs/verification/2026-11-29-my-jewel-daylight/. Adresse : https://cre
 ## 2.3.51 — 29 novembre 2026 — M/Y Jewel : calage des trois vitrages du carré
 
 Relevé des bords intérieurs de la photo Dining en pixels 1672 × 941. Les trois occultations suivent maintenant les joints des vitrages : limites hautes abaissées à leur place, bas gauche prolongé jusqu'au joint, bord droit du vitrage central recouvert. Un contour fixe avec angles arrondis contient la toile et sa barre de charge dans chaque vitrage, pour les stores bateau comme pour les rideaux. Les autres pièces et le moteur de déplacement ne changent pas. Les coordonnées sont aussi utilisées par le masque de lumière naturelle. Preuves : docs/verification/2026-11-29-my-jewel-dining-fit/. Aucun changement matériel ni archive Crestron.
+
+
+## 2.3.52 — 29 novembre 2026 — M/Y Jewel : arrondis du bureau capitaine
+
+Les occultations du bureau sont contenues dans un contour de vitrage à courbes cubiques, relevé sur les joints de la photo. Les angles haut gauche et bas gauche laissent désormais visibles les arrondis du cadre ; la barre basse suit le même clip. Le contour fixe utilisé pour le carré est réutilisé comme composant commun sans changer ses coordonnées. Les déplacements, les réglages électriques et la variation de lumière naturelle sont conservés. Preuves : docs/verification/2026-11-29-my-jewel-office-fit/. Aucun changement matériel.

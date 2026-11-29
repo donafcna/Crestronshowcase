@@ -7,7 +7,7 @@
     Living:[[[0,20.8],[11.1,24.2],[11.1,53.1],[0,56.2]],[[15.7,25.1],[33.4,30.6],[33.4,50.1],[15.7,53.4]],[[36.4,31.5],[43,33.7],[43,48.2],[36.4,50]],[[47.5,35],[50.4,35.9],[50.4,46.6],[47.5,47.5]]],
     Dining:[],
     Kitchen:[[[66,25.6],[100,9.2],[100,58.7],[66,48.7]]],
-    Office:[[[27.4,18.3],[93.5,18.3],[93.5,51.3],[27.4,51.3]]],
+    Office:[],
     Cinema:[[[19.8,24.5],[48.8,24.5],[48.8,46.7],[19.8,46.7]]],
     Fitness:[[[0,3.4],[24.6,14.2],[24.6,58.8],[0,65.1]],[[31.9,17.6],[48.9,25.3],[48.9,53.1],[31.9,56.5]],[[55.9,28.6],[58.7,30.1],[58.7,50],[55.9,51.1]],[[61.8,31.2],[64.7,32.6],[64.7,46.5],[61.8,47.7]],[[67.5,34.1],[68.3,34.4],[68.3,45.5],[67.5,45.8]],[[70.5,35.9],[71.6,36.2],[71.6,44.5],[70.5,44.8]]],
     Entry:[[[9.1,31.5],[91.3,31.5],[91.3,65.5],[9.1,65.5]]],
@@ -23,6 +23,8 @@
     {quad:[[1422.8,172],[1672,104.8],[1672,548.4],[1422.8,494.4]],outline:'M1438 167.9L1672 104.8V548.4L1436 497.2Q1422.8 494.4 1422.8 479V193Q1422.8 172 1438 167.9Z'}
   ];
   PANES.Dining=DINING_GLASS.map(({quad})=>quad.map(([x,y])=>[x/16.72,y/9.41]));
+  PANES.Office=[[[460.5,176.5],[1558,176.5],[1558,482],[460.5,482]].map(([x,y])=>[x/16.72,y/9.41])];
+  const GLASS_OUTLINES={Dining:DINING_GLASS.map(p=>p.outline),Office:['M482 176.5H1537.5C1548.822 176.5 1558 185.678 1558 197V461.5C1558 472.822 1548.822 482 1537.5 482H482C470.126 482 460.5 472.374 460.5 460.5V198C460.5 186.126 470.126 176.5 482 176.5Z']};
   // Silhouettes in front of the glazing, not broad rectangles around objects.
   const FOREGROUND={
 
@@ -49,7 +51,7 @@
         if(type==='blackout'&&CURTAINS.has(id)){
           for(let f=0;f<36;f++)pane.append(nodes('polygon',{points:points([project(q,f/36,0),project(q,(f+1)/36,0),project(q,(f+1)/36,1),project(q,f/36,1)]),fill:`url(#${prefix}-fold)`}));
         }else if(type==='roman')for(let f=.16;f<1;f+=.16){const a=project(q,0,f),b=project(q,1,f);pane.append(nodes('path',{d:`M${a[0]*16.72},${a[1]*9.41}L${b[0]*16.72},${b[1]*9.41}`,stroke:'#796f5c','stroke-opacity':'.35','stroke-width':'2.5'}));}
-        const hem=nodes('path',{fill:'none',stroke:type==='roman'?'#99896e':'#5e5547','stroke-width':'3'});if(id==='Dining'){const outer=nodes('clipPath',{id:`${prefix}-${type}-${i}-glass`,clipPathUnits:'userSpaceOnUse'});outer.append(nodes('path',{d:DINING_GLASS[i].outline}));svg.querySelector('defs').append(outer);const glass=nodes('g',{'clip-path':`url(#${prefix}-${type}-${i}-glass)`});glass.append(pane,hem);g.append(glass);}else g.append(pane,hem);root._shadeLayers[type].push({q,edge,hem});
+        const hem=nodes('path',{fill:'none',stroke:type==='roman'?'#99896e':'#5e5547','stroke-width':'3'});if(GLASS_OUTLINES[id]){const outer=nodes('clipPath',{id:`${prefix}-${type}-${i}-glass`,clipPathUnits:'userSpaceOnUse'});outer.append(nodes('path',{d:GLASS_OUTLINES[id][i]}));svg.querySelector('defs').append(outer);const glass=nodes('g',{'clip-path':`url(#${prefix}-${type}-${i}-glass)`});glass.append(pane,hem);g.append(glass);}else g.append(pane,hem);root._shadeLayers[type].push({q,edge,hem});
       });
     }
     root.append(svg);
@@ -79,5 +81,5 @@
       }
     }
   }
-  window.STARK_SHADES={render,panes:PANES,hasCurtain:id=>CURTAINS.has(id),curtainSide:()=> 'right',label:(id,type)=>type==='blackout'?(CURTAINS.has(id)?'RIDEAU':id==='Entry'?'SCREEN OCCULTANT':'BLACKOUT'):id==='Entry'?'SCREEN SOLAIRE':'STORE BATEAU'};
+  window.STARK_SHADES={render,panes:PANES,glassOutlines:GLASS_OUTLINES,hasCurtain:id=>CURTAINS.has(id),curtainSide:()=> 'right',label:(id,type)=>type==='blackout'?(CURTAINS.has(id)?'RIDEAU':id==='Entry'?'SCREEN OCCULTANT':'BLACKOUT'):id==='Entry'?'SCREEN SOLAIRE':'STORE BATEAU'};
 })();

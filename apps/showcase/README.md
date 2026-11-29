@@ -912,3 +912,7 @@ Relevé des bords intérieurs de la photo Dining en pixels 1672 × 941. Les troi
 ## 29/11/2026 — Villa Stark 2.3.52 : mouvement de la végétation de la suite
 
 Suite parentale : remplacement du vent sinusoïdal v4 par des rafales corrélées sur 48 secondes, graminées et arbustes ancrés au pied, support lissé pour conserver la cohérence des branches. Masque alpha réservé au feuillage ; troncs, fourches, pierres, marches et mobilier restent photographiques. Preuves : `docs/verification/2026-11-29-suite-vegetation`.
+
+## 2.3.52 — 29 novembre 2026 — M/Y Jewel : arrondis du bureau capitaine
+
+Les occultations du bureau sont contenues dans un contour de vitrage à courbes cubiques, relevé sur les joints de la photo. Les angles haut gauche et bas gauche laissent désormais visibles les arrondis du cadre ; la barre basse suit le même clip. Le contour fixe utilisé pour le carré est réutilisé comme composant commun sans changer ses coordonnées. Les déplacements, les réglages électriques et la variation de lumière naturelle sont conservés. Preuves : docs/verification/2026-11-29-my-jewel-office-fit/. Aucun changement matériel.
