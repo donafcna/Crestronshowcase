@@ -10,7 +10,7 @@ import { VenueBackground } from '../venues/VenueBackground';
 import { VENUE_PROJECTS } from '../venues/state';
 
 // A deployment changes the module URL, including its dependent assets.
-const PLAN3D_VERSION = "2026-11-29-villa-football-pressing-1";
+const PLAN3D_VERSION = "2026-11-29-window-outline-1";
 
 // Fond de page 3D (Three.js) à la place de la vidéo, pour les projets qui ont un plan 3D
 // (public/plan3d/<id>.json). Le GUI tourne dans son iframe et n'est pas modifié : le module
@@ -181,7 +181,7 @@ const VillaPlan3DBackground = ({ projectId, stageRef, guiFrameRef, tourSessionRe
     const stage = stageRef?.current;
     const hoverFrame=document.createElement('div');
     hoverFrame.dataset.villaWindowHover='';
-    hoverFrame.style.cssText='position:absolute;pointer-events:none;z-index:3;box-shadow:0 0 0 2px #E6CC94;opacity:0;transition:opacity .25s;';
+    hoverFrame.style.cssText='position:absolute;pointer-events:none;z-index:3;box-sizing:border-box;border:2px solid #E6CC94;opacity:0;transition:opacity .25s;';
     if(projectId==='villa-gemini-frequencetv')canvasRef.current?.parentElement?.append(hoverFrame);
     const hideHover=()=>{hoverFrame.style.opacity='0';};
     const hover=(e)=>{

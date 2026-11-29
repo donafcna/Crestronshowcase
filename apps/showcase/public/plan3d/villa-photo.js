@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.min.js';
-import { PHOTO_ROOMS } from './villa-photo-layouts.js?v=2026-11-29-window-fill-1';
+import { PHOTO_ROOMS } from './villa-photo-layouts.js?v=2026-11-29-textile-1';
 import { navigationFrame, navigationDuration, navigationOpacity } from './villa-photo-navigation.js?v=2026-11-29-fullscreen-2';
 
 // One shared renderer, two visible photograph layers during a dissolve, at most
@@ -43,6 +43,7 @@ export function createVillaPhoto(renderer) {
     uniform vec3 motors;
     uniform vec4 windowRect, steamRect, landscapeSource;
     uniform vec2 heatPoint;
+    uniform vec2 foreground[12]; uniform int foregroundCount;
     uniform vec2 water[5]; uniform int waterCount;
     varying vec2 vUv;
     float inside(vec2 p,vec4 r){return step(r.x,p.x)*step(r.y,p.y)*step(p.x,r.x+r.z)*step(p.y,r.y+r.w);}
@@ -50,6 +51,13 @@ export function createVillaPhoto(renderer) {
       if(waterCount<3)return 0.;float hit=0.;
       for(int i=0;i<5;i++){if(i>=waterCount)break;int j=i+1;if(j>=waterCount)j=0;
         vec2 a=water[i],b=water[j];
+        if((a.y>p.y)!=(b.y>p.y) && p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)hit=1.-hit;
+      }return hit;
+    }
+    float foregroundMask(vec2 p){
+      if(foregroundCount<3)return 0.;float hit=0.;
+      for(int i=0;i<12;i++){if(i>=foregroundCount)break;int j=i+1;if(j>=foregroundCount)j=0;
+        vec2 a=foreground[i],b=foreground[j];
         if((a.y>p.y)!=(b.y>p.y) && p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)hit=1.-hit;
       }return hit;
     }
@@ -96,12 +104,33 @@ export function createVillaPhoto(renderer) {
         float closed=1.-(1.-motors.x)*(1.-motors.y*.75)*(1.-motors.z*.7);
         color*=1.-closed*(.28+(1.-lightLevel)*.42);
         color*=.42+.58*naturalLight+.32*lightLevel*(1.-naturalLight);
-        if(windowRect.z>0. && inside(p,windowRect)>.5){
+        if(windowRect.z>0. && inside(p,windowRect)>.5 && foregroundMask(p)<.5){
           vec2 q=(p-windowRect.xy)/windowRect.zw;
           // Shutter slats, woven blind, pleated curtain; movements use room motor feedback.
           if(q.y<motors.x){float slat=.29+.035*sin(q.y*235.);color=vec3(slat)*(.45+.55*max(lightLevel,naturalLight));}
-          if(q.y<motors.y){float weave=.47+.012*sin(q.y*1800.)+.008*sin(q.x*1400.);color=vec3(weave,weave*.94,weave*.81)*(.5+.5*max(lightLevel,naturalLight));}
-          if(q.x<motors.z*.5||q.x>1.-motors.z*.5){float fold=.28+.19*pow(.5+.5*cos(q.x*150.),2.);color=vec3(fold,fold*.91,fold*.76)*(.5+.5*max(lightLevel,naturalLight));}
+          if(q.y<motors.y){
+            // Matte woven roller fabric: low-contrast fibres, soft tension and weighted hem.
+            float thread=.003*sin(p.x*7100.+.7*sin(p.y*271.))+.002*sin(p.y*6200.+sin(p.x*193.));
+            float grain=.008*sin(p.x*293.+p.y*157.)*sin(p.y*347.-p.x*119.);
+            float tension=.012*sin(q.x*9.+.3)*sin(q.y*5.);
+            float edgeShade=.035*(exp(-q.x*55.)+exp(-(1.-q.x)*55.));
+            float bottom=motors.y-q.y;
+            float hem=.045*exp(-bottom*230.)-.018*exp(-pow((bottom-.009)*260.,2.));
+            float fabric=.84+thread+grain+tension-edgeShade-hem;
+            color=vec3(.66,.625,.55)*fabric*(.5+.5*max(lightLevel,naturalLight));
+          }
+          if(q.x<motors.z*.5||q.x>1.-motors.z*.5){
+            // Linen panels: irregular broad folds, soft valleys and subtle woven fibres.
+            float sideX=min(q.x,1.-q.x), panelWidth=max(.001,motors.z*.5);
+            float u=sideX/panelWidth;
+            float phase=u*43.+.65*sin(u*13.+.6)+.22*sin(u*29.)+q.y*q.y*.32*sin(u*17.);
+            float fold=.5+.5*cos(phase);
+            float shade=.68+.24*smoothstep(.08,.95,fold)-.07*pow(1.-fold,3.);
+            float fibres=.007*sin(p.x*8500.+sin(p.y*173.))+.005*sin(p.y*6900.+sin(p.x*131.));
+            float mottling=.013*sin(p.x*247.+p.y*137.)*sin(p.y*329.-p.x*97.);
+            float edge=1.-.12*smoothstep(.94,1.,u);
+            color=vec3(.64,.59,.50)*(shade+fibres+mottling)*edge*(.5+.5*max(lightLevel,naturalLight));
+          }
         }
         if(steam>0. && inside(p,steamRect)>.5){float mist=.5+.5*sin(p.y*22.+time*.4+sin(p.x*35.+time*.25));color=mix(color,vec3(.72),steam*(.05+.09*mist));}
         color+=vec3(.18,.035,.005)*heat*exp(-distance(p,heatPoint)*55.);
@@ -114,7 +143,7 @@ export function createVillaPhoto(renderer) {
       #include <colorspace_fragment>
     }`;
   function layer() {
-    const uniforms = {dayMap:{value:null},offMap:{value:null},opacity:{value:1},lightLevel:{value:1},time:{value:0},naturalLight:{value:1},overview:{value:0},audioLevel:{value:0},hvac:{value:0},heating:{value:0},steam:{value:0},heat:{value:0},motors:{value:new T.Vector3()},windowRect:{value:new T.Vector4()},landscapeSource:{value:new T.Vector4()},steamRect:{value:new T.Vector4()},heatPoint:{value:new T.Vector2()},water:{value:Array.from({length:5},()=>new T.Vector2())},waterCount:{value:0}};
+    const uniforms = {dayMap:{value:null},offMap:{value:null},opacity:{value:1},lightLevel:{value:1},time:{value:0},naturalLight:{value:1},overview:{value:0},audioLevel:{value:0},hvac:{value:0},heating:{value:0},steam:{value:0},heat:{value:0},motors:{value:new T.Vector3()},foreground:{value:Array.from({length:12},()=>new T.Vector2())},foregroundCount:{value:0},windowRect:{value:new T.Vector4()},landscapeSource:{value:new T.Vector4()},steamRect:{value:new T.Vector4()},heatPoint:{value:new T.Vector2()},water:{value:Array.from({length:5},()=>new T.Vector2())},waterCount:{value:0}};
     const material = new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,transparent:true,side:T.DoubleSide,depthTest:false,depthWrite:false,toneMapped:false});
     const mesh = new T.Mesh(geometry,material); mesh.frustumCulled=false; scene.add(mesh);
     const backgroundMaterial=new T.MeshBasicMaterial({color:0x101719,side:T.DoubleSide,transparent:true,depthTest:false,depthWrite:false,toneMapped:false});
@@ -200,6 +229,7 @@ export function createVillaPhoto(renderer) {
     u.lightLevel.value=level;
     u.motors.value.set(clamp(R?.shades?.volet?.pos),clamp(R?.shades?.store?.pos),clamp(R?.shades?.rideau?.pos));
     u.windowRect.value.fromArray(def.window||[0,0,0,0]);
+    u.foregroundCount.value=def.foreground?.length||0;def.foreground?.forEach((p,i)=>u.foreground.value[i].fromArray(p));
     u.landscapeSource.value.fromArray(def.landscapeSource||[0,0,0,0]);
     u.waterCount.value=def.water?.length||0;def.water?.forEach((p,i)=>u.water.value[i].fromArray(p));
     u.steamRect.value.fromArray(def.steam||[0,0,0,0]);u.heatPoint.value.fromArray(def.heat||[0,0]);

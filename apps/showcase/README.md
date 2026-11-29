@@ -1054,3 +1054,18 @@ Stores bateaux et rideaux ivoire perle : fils fins irréguliers, petites fibres 
 ## 2.3.61 — 29 novembre 2026 — Villa FTV : décors plein écran
 
 Les 17 photos de pièces remplissent désormais tout le fond derrière la GUI, avec cadrage proportionnel cover, comme la vue générale. TV et effets restent dans le repère de la photo. Le correctif local 2.3.59 fait passer les changements entre pièces par le dézoom extérieur puis le zoom de destination. Vérification navigateur des 17 pièces en 1280×720 : couverture entière et arrivée fixe ; aucune erreur console. Build et lint terminés sans erreur. Publication autorisée par Donatien après validation locale.
+
+
+## 2.3.68 — Villa FTV : sources vidéo identiques dans toutes les pièces
+
+Correspondance fixe Apple TV → aventure, Sky Q → Formule 1, Swisscom TV → football Runway 20 s, IPTV → tennis. La chaîne mémorisée par les commandes de navigation ne décale plus le programme. Lecteur vidéo et repli canvas utilisent la même correspondance.
+
+
+## 2.3.69 — Films sans flash 3D et matières textiles
+
+Suppression du repli 3D et du dessin canvas des programmes pendant le chargement : écran noir puis film prêt. Rideaux à plis irréguliers et toile de store mate, fibres peu contrastées et ourlet. Masque de premier plan de la suspension de la salle à manger pour les trois motorisations. Contrôle local navigateur sans erreur ; mesure de 3 secondes pendant le mouvement des rideaux : 60,04 fps, P95 16,9 ms, maximum 17,4 ms. Vérification isolée des quatre sources en attente, prêtes et en erreur. Non publié.
+
+
+## 2.3.70 — Cadres des fenêtres et changement de source immédiat
+
+Onze contours de fenêtres recalibrés sur les limites des menuiseries de la photo générale (hors bardage). Bordure intérieure sans débordement ; projection contrôlée sur trois formats. Lors de la sélection TV, remplacement immédiat de la texture avant la prochaine frame TV : noir si le film charge, vidéo si prête. Aucun import des programmes procéduraux dans Villa FTV. Le module canvas partagé par les autres vitrines reste conservé. Non publié.

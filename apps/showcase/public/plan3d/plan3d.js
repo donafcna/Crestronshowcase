@@ -1,4 +1,4 @@
-import { photoHit, photoWindow } from './villa-photo-navigation.js?v=2026-11-29-fullscreen-2';
+import { photoHit, photoWindow } from './villa-photo-navigation.js?v=2026-11-29-window-outline-1';
 /* ===========================================================================
  * Plan3D — fond de page 3D du SITE VITRINE (crestrongui.vercel.app), à la place de la vidéo.
  * Vue d'ensemble de la villa en écorché puis zoom sur la pièce affichée par le GUI, qui tourne
@@ -23,10 +23,9 @@ import { createResidence } from './residence.js?v=2026-11-22-chalet-1';
 import { enrichRoom } from './room-features.js?v=2026-09-27-residence-1';
 import { furnishSpecialRoom } from './special-rooms.js?v=2026-09-17-rooms-1';
 import { createSalonPhoto } from './salon-photo.js?v=2026-11-28-1';
-import { createVillaPhoto } from './villa-photo.js?v=2026-11-29-window-fill-1';
-import { PHOTO_ROOMS } from './villa-photo-layouts.js?v=2026-11-29-window-fill-1';
-import { createTVStage } from './tv-stage.js?v=2026-11-29-runway-5';
-import { drawProgramme } from './tv-programmes.js?v=2026-09-16-estate-2';
+import { createVillaPhoto } from './villa-photo.js?v=2026-11-29-textile-1';
+import { PHOTO_ROOMS } from './villa-photo-layouts.js?v=2026-11-29-textile-1';
+import { createTVStage } from './tv-stage.js?v=2026-11-29-video-loading-1';
 import { addNaturalMotion } from './natural-motion.js?v=2026-11-22-villa-4';
 
 export function createPlan3D(opts) {
@@ -211,7 +210,7 @@ export function createPlan3D(opts) {
                 gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, 'rgba(255,255,255,0.06)'); gr.addColorStop(0.5, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(255,255,255,0.03)');
                 g.fillStyle = gr; g.fillRect(0, 0, W, H); tex.needsUpdate = true; return;
             }
-            if (st.program) { st.programme = drawProgramme(g, st.source, st.tick / 15, st.row); tex.needsUpdate = true; return; }
+            if (st.program) { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); tex.needsUpdate = true; return; }
             if (st.source === 1) {                       // Apple TV : bandeau à la une, rangée d'apps, « Regarder ensuite »
                 gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#2b2f3a'); gr.addColorStop(1, '#0b0d12');
                 g.fillStyle = gr; g.fillRect(0, 0, W, H);
@@ -674,6 +673,14 @@ export function createPlan3D(opts) {
         R.audio.source = src;
         if (!R.tv) return;
         R.tv.source = src; R.tv.screen.st.source = src; R.tv.screen.st.open = null; R.tv.screen.st.program = src > 0; R.tv.screen.st.paused = false; R.audio.paused = false; R.tv.screen.draw();
+        // Replace the previous screen immediately; do not wait for the throttled TV update.
+        if(src>0){
+            tvStage ||= createTVStage();
+            tvStage.render(src,0,0,false);
+            R.tv.on.map=tvStage.texture;
+            R.tv.on.needsUpdate=true;
+            R.tv.lastFrame=0;
+        }
         R.tv.mesh.material = src > 0 ? R.tv.on : R.tv.off;
         R.tv.veille.material.emissiveIntensity = src > 0 ? 0 : 1.2; R.tv.veille.material.color.setHex(src > 0 ? 0x3a0d0b : 0xff3b30);
     }

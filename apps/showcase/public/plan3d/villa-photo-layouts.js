@@ -3,7 +3,7 @@ export const PHOTO_ROOMS = {
   0: { key:'overview', name:'Vue générale', water:[[.748,.55],[.81,.55],[.95,.67],[.85,.67]] },
   1: { key:'salon', name:'Salon', window:[.1555,.2435,.347,.431], tv:[.6035,.3195,.2305,.2315] },
   2: { key:'cuisine', name:'Cuisine', window:[.17,.26,.299,.235], tv:[.632,.329,.155,.149] },
-  3: { key:'repas', name:'Salle à manger', window:[.223,.29,.257,.25], tv:[.615,.322,.207,.197] },
+  3: { key:'repas', name:'Salle à manger', foreground:[[.4085,.303],[.421,.292],[.445,.281],[.48,.274],[.507,.272],[.55,.28],[.601,.302],[.598,.312],[.548,.326],[.504,.329],[.456,.323],[.421,.315]], window:[.223,.29,.257,.25], tv:[.615,.322,.207,.197] },
   4: { key:'suite', name:'Suite parentale', window:[.203,.228,.294,.333], landscapeSource:[.208,.243,.282,.314], tv:[.602,.308,.22,.21] },
   5: { key:'chambre1', name:'Chambre 1', window:[.185,.256,.277,.272], tv:[.605,.314,.202,.196] },
   6: { key:'chambre2', name:'Chambre 2', window:[.218,.273,.273,.272], tv:[.617,.334,.209,.191] },

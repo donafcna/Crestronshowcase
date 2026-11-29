@@ -55,14 +55,17 @@ export function photoHit(x,y,width,height){
 }
 
 // Visible glazing only; hover and click share the same room assignment.
+// Measured outer window-frame edges in the approved 1672 × 941 overview.
+// Keep the measurement in pixels so timber cladding is never part of the outline.
 export const PHOTO_WINDOWS=[
- {id:4,r:[.271,.233,.139,.102]}, {id:9,r:[.474,.233,.052,.102]},
- {id:5,r:[.231,.373,.068,.086]}, {id:7,r:[.352,.373,.070,.086]},
- {id:10,r:[.427,.373,.069,.086]}, {id:6,r:[.550,.373,.077,.086]},
- {id:2,r:[.196,.510,.066,.097]}, {id:1,r:[.308,.510,.157,.097]},
- {id:3,r:[.502,.510,.065,.097]}, {id:14,r:[.573,.510,.059,.097]},
- {id:11,r:[.744,.445,.080,.073]}
-];
+ {id:4,px:[519,219,714,318]}, {id:9,px:[789,219,880,318]},
+ {id:5,px:[430,350,565,435]}, {id:7,px:[641,350,737,435]},
+ {id:10,px:[737,350,834,435]}, {id:6,px:[900,350,1019,435]},
+ {id:2,px:[333,478,481,575]}, {id:1,px:[546,478,831,575]},
+ {id:3,px:[899,478,983,575]}, {id:14,px:[983,478,1064,575]},
+ {id:11,px:[1221,417,1357,491]}
+].map(({id,px:[left,top,right,bottom]})=>({id,r:[left/1672,top/941,(right-left)/1672,(bottom-top)/941]}));
+
 export function photoWindow(x,y,width,height){
  const w=Math.max(width,height*1672/941),h=w*941/1672,left=(width-w)/2,top=(height-h)/2;
  const px=(x-left)/w,py=(y-top)/h;
