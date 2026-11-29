@@ -18,6 +18,7 @@
   // the room centre in view. Photographs without a landmark use a centred move.
   const cameraPose=id=>{
     const exterior=id==='all', scene=scenes[id]||{};
+    if(exterior)return {enterZoom:1.31,settleZoom:1.27,enterX:.045,enterY:0,settleX:.05,settleY:0};
     const points=scene.tv || scene.windows?.[0];
     const valid=Array.isArray(points) ? points.filter(p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1])) : [];
     const focal=valid.length ? valid.reduce((sum,p)=>[sum[0]+p[0]/valid.length,sum[1]+p[1]/valid.length],[0,0]) : [50,50];
@@ -41,8 +42,8 @@
     entry.promise=(async()=>{
       const files=manifest.views[id]?.files;if(!files)throw Error('Photographie non préparée : '+id);
       const bitmaps=await Promise.all(files.map(async file=>{const response=await fetch(new URL(file,location.href),{signal:controller.signal});if(!response.ok)throw Error('Image indisponible : '+file);const bitmap=await createImageBitmap(await response.blob());if(entry.cancelled){bitmap.close();throw new DOMException('Vue remplacée','AbortError');}entry.bitmaps.push(bitmap);return bitmap;}));
-      entry.bitmaps=bitmaps;composite.width=1280;composite.height=Math.round(1280*bitmaps[0].height/bitmaps[0].width);entry.context=composite.getContext('2d',{alpha:false});entry.shade=media.get(id).shade/100;
-      if(scenes[id]?.water){const response=await fetch(`yacht-photo/masks/${id==='all'?'all-profile':id}.png`,{signal:controller.signal});if(!response.ok)throw Error('Masque de mer indisponible');const mask=await createImageBitmap(await response.blob());if(entry.cancelled){mask.close();throw new DOMException('Vue remplacée','AbortError');}entry.mask=mask;entry.water=motion.water(scenes[id],composite.width,composite.height,mask);}
+      entry.bitmaps=bitmaps;composite.width=id==='all'?Math.min(1920,bitmaps[0].width):1280;composite.height=Math.round(composite.width*bitmaps[0].height/bitmaps[0].width);entry.context=composite.getContext('2d',{alpha:false});entry.shade=media.get(id).shade/100;
+      if(scenes[id]?.water){const response=await fetch(`yacht-photo/masks/${id==='all'?'all-tall':id}.png`,{signal:controller.signal});if(!response.ok)throw Error('Masque de mer indisponible');const mask=await createImageBitmap(await response.blob());if(entry.cancelled){mask.close();throw new DOMException('Vue remplacée','AbortError');}entry.mask=mask;entry.water=motion.water(scenes[id],composite.width,composite.height,mask);}
       return entry;
     })().catch(error=>{release(entry);throw error;});return entry.promise;
   }
@@ -60,17 +61,23 @@
       ambient.style.backgroundImage='url('+JSON.stringify(new URL(manifest.views[id].files[0],location.href).href)+')';loading.hidden=true;selection();trim();schedule();
     }catch(error){if(token!==sequence||error.name==='AbortError')return;state.error=error.message;loading.textContent='Cette photographie ne peut pas être chargée.';send('model-error',{message:loading.textContent});}
   }
-  // Each exterior circuit owns a small cached light stamp placed on the photograph.
-  const stamps=new Map();
-  function stamp(color){if(stamps.has(color))return stamps.get(color);const c=document.createElement('canvas');c.width=160;c.height=80;const g=c.getContext('2d');g.translate(80,40);g.scale(2,1);const gradient=g.createRadialGradient(0,0,0,0,0,38);gradient.addColorStop(0,color+'a0');gradient.addColorStop(.25,color+'45');gradient.addColorStop(1,color+'00');g.fillStyle=gradient;g.fillRect(-40,-40,80,80);stamps.set(color,c);if(stamps.size>12)stamps.delete(stamps.keys().next().value);return c;}
+  // Discrete luminaires mapped to the deck edges in the overview photograph.
   function exteriorLights(g,w,h){
-    const values=controller.state().levels,anchors=manifest.exterior;
-    // Additional soft underwater pools follow the hull in the overview.
-    const underwater=Math.max(values.underwater_port||0,values.underwater_starboard||0,values.underwater_bow||0,values.underwater_stern||0)/100;
-    if(underwater>.001){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=underwater*.7;for(const [x,y] of [[.16,.575],[.28,.61],[.40,.64],[.52,.67],[.64,.70],[.76,.72],[.86,.73]])g.drawImage(stamp('#15cfff'),w*(1-(.245+.55*x)-.0385),h*(.258+.66*(.215+.65*y)-.008),w*.077,h*.016);g.restore();}
-    for(const circuit of core.circuits){const a=anchors[circuit.id],amount=values[circuit.id]/100;if(!a||amount<.001)continue;g.save();g.globalAlpha=amount;g.globalCompositeOperation='lighter';
-      const [x,y,radius,stretch=2]=a,color=state.displayTint!=='#ffd7a2'&&['signature','hospitality','party'].includes(circuit.group)?state.displayTint:circuit.color;g.drawImage(stamp(color),w*(x-radius*stretch),h*(y-radius),w*radius*stretch*2,h*radius*2);g.restore();
-    }
+    const values=controller.state().levels;
+    const dot=(x,y,color,level,r=1.5)=>{if(level<=0)return;g.globalAlpha=Math.min(1,level/100);g.fillStyle=color;g.beginPath();g.arc(w*x,h*y,r*w/1672,0,Math.PI*2);g.fill();};
+    const rows=[
+      ['led_roof',.435,.575,.480,9],
+      ['led_sundeck',.40,.605,.516,12],
+      ['led_bridge',.365,.65,.552,15],
+      ['led_owner',.335,.68,.592,18],
+      ['led_main',.315,.705,.635,21],
+      ['led_swim',.248,.335,.666,7]
+    ];
+    g.save();g.globalCompositeOperation='lighter';
+    for(const [id,start,end,y,count] of rows){const level=values[id]||0,color=state.displayTint==='#ffd7a2'?'#ffe2b1':state.displayTint;for(let i=0;i<count;i++)dot(start+(end-start)*i/(count-1),y,color,level,1.8);}
+    const pools=[['underwater_stern',.265],['underwater_stern',.30],['underwater_starboard',.335],['underwater_starboard',.37],['underwater_starboard',.405],['underwater_port',.44],['underwater_port',.475],['underwater_port',.51],['underwater_port',.545],['underwater_port',.58],['underwater_starboard',.615],['underwater_starboard',.65],['underwater_bow',.685],['underwater_bow',.72]];
+    for(const [id,x] of pools)dot(x,.688,'#3ae5ff',values[id]||0,2.8);
+    g.restore();
   }
   function tinted(entry,index){
     if(state.displayTint==='#ffd7a2')return entry.bitmaps[index];
@@ -84,7 +91,7 @@
     if(entry.id==='all')exteriorLights(g,w,h);g.globalAlpha=1;g.globalCompositeOperation='source-over';motion.shades(g,scenes[entry.id],entry.shade,w,h);entry.dirty=false;state.composites++;
   }
   function updateMedia(){const m=media.get(state.room),playing=m?.tv.power?m.tv.playing&&!m.tv.muted&&m.tv.volume>0:m?.playing&&!m.muted&&m.volume>0;mediaLabel.hidden=!m?.playing&&!m?.tv.power;mediaLabel.textContent=m?.tv.power?`${m.tv.source} · ${m.tv.playing?'Lecture':'Pause'} · ${m.tv.muted?'Muet':m.tv.volume+' %'}`:m?.playing?`${m.source} · ${m.muted?'Muet':m.volume+' %'}`:'';mediaLabel.classList.toggle('playing',!!playing);mediaLabel.style.setProperty('--level',String((m?.tv.power?m.tv.volume:m?.volume||0)/100));}
-  function ensureBroadcast(){if(broadcastPromise)return;broadcastPromise=import('../showcases/villa-stark/tv-broadcast.js').then(module=>{broadcast=module.createTVBroadcast();tvRevision++;schedule();}).catch(()=>{state.mediaError='Programme TV indisponible';schedule();});}
+  function ensureBroadcast(){if(broadcastPromise)return;broadcastPromise=import('../showcases/villa-stark/tv-broadcast.js?v=2026-11-29-football-20s').then(module=>{broadcast=module.createTVBroadcast();tvRevision++;schedule();}).catch(()=>{state.mediaError='Programme TV indisponible';schedule();});}
   function paintTV(now){
     const m=media.get(active.id).tv;if(!scenes[active.id]?.tv||!m.power){broadcast?.setActive(false);return false;}
     ensureBroadcast();const fresh=!active.tvFrame||active.tvRevision!==(m.generation||0)||active.engineRevision!==tvRevision;
