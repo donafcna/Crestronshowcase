@@ -903,3 +903,7 @@ Le calque vidéo de la cuisine possède désormais un masque alpha réservé aux
 ## 29/11/2026 — Villa Stark 2.3.50 : troncs et végétation de la salle à manger
 
 Masque alpha précis combiné aux vitres et objets au premier plan ; les troncs, dont le petit bouleau derrière la suspension, restent photographiques. Vent partagé par les groupes de branches et les massifs, réponse locale réduite, boucle lente de 48 secondes. Remplace l’ondulation régulière v4 de Dining. Cuisine v5 conservée. Vérifications : `docs/verification/2026-11-29-salle-manger-vegetation`.
+
+## 2.3.51 — 29 novembre 2026 — M/Y Jewel : calage des trois vitrages du carré
+
+Relevé des bords intérieurs de la photo Dining en pixels 1672 × 941. Les trois occultations suivent maintenant les joints des vitrages : limites hautes abaissées à leur place, bas gauche prolongé jusqu'au joint, bord droit du vitrage central recouvert. Un contour fixe avec angles arrondis contient la toile et sa barre de charge dans chaque vitrage, pour les stores bateau comme pour les rideaux. Les autres pièces et le moteur de déplacement ne changent pas. Les coordonnées sont aussi utilisées par le masque de lumière naturelle. Preuves : docs/verification/2026-11-29-my-jewel-dining-fit/. Aucun changement matériel ni archive Crestron.

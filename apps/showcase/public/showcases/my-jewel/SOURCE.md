@@ -34,3 +34,8 @@ Le journal TV et son affiche réutilisent les médias publics partagés dans `sh
 ## Lumière naturelle — 2.3.47
 
 La référence OFF et les champs de circuits distinguent une composante d'ambiance de la contribution électrique. L'atténuation due aux occultations est appliquée à l'ambiance seulement ; les émissions des spots et rubans, leurs intensités et leur correction de couleur sont recomposées sans cette atténuation. Les positions restent celles du moteur partagé, sans animation de luminosité retardée après un arrêt. Les vitrages enregistrés, zones marines et dalles TV sont exclus ; les encadrements et autres surfaces de la pièce sont inclus. Les textiles SVG suivent l'ambiance avec un faible remplissage lié aux éclairages. Le calcul est identique dans WebGL et Canvas. Transmissions de démonstration : bateau/screen `1 − 0,72 × fermeture`, occultant/rideau `1 − 0,96 × fermeture`, combinées, puis remplissage minimal de présentation (24 % intérieur, 55 % pont arrière, 82 % Beach Club). Ces choix conservent la lisibilité et le caractère ouvert des ponts ; ils ne mesurent pas un éclairement réel.
+
+
+## Calage du carré — 2.3.51
+
+`DINING_GLASS` dans `shade-scene.js` consigne les quadrilatères mesurés sur la photo source et les contours de vitrage arrondis en pixels. La projection de la toile suit ces quadrilatères ; un second clip fixe contient aussi la barre basse dans le verre, en préservant le joint noir et les montants. La lumière naturelle utilise les mêmes quadrilatères actualisés.
