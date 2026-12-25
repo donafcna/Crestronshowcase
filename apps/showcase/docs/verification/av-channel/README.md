@@ -1,5 +1,11 @@
 # Recette AV Channel
 
+## Sélection révisée — 25 décembre 2026 (2.3.72)
+
+Retrait des neuf films demandés et des mentions « Illustration IA » / équivalents EN/DE. Collection : 23 films, 29 versions. Les catégories vides sont masquées. Build et lint réussis (avertissements existants), 66 contrôles navigateur réussis sans erreur JavaScript, dont la lecture des 29 versions, les filtres et l’accès mobile. Quinze vérifications ciblées supplémentaires : catalogue et fiche sans mention dans les trois langues, neuf anciens liens affichant « indisponible ». Les neuf adresses sont absentes du sitemap.
+
+Résultats et captures de cette révision : dossier local `output/av-channel-selection/` de l’espace Montages Videos AI. Les preuves ci-dessous restent celles de la publication initiale et conservent leurs comptes historiques. Thèmes des GUI non applicables à cette modification éditoriale ; leurs sources sont conservées.
+
 ## Résultat local
 
 77 contrôles réussis, aucune erreur JavaScript observée. Catalogue : 32 films, 39 versions. Les 39 médias ont été chargés et lus dans Chrome ; dimensions et durées comparées au catalogue. Lecture HTTP Range vérifiée (206).

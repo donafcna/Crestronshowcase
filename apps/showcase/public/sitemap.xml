@@ -61,11 +61,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://crestrongui.vercel.app/av-channel/stores-montee-descente</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://crestrongui.vercel.app/av-channel/alarme-simulation</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.7</priority>
@@ -77,21 +72,6 @@
   </url>
   <url>
     <loc>https://crestrongui.vercel.app/av-channel/villa-sequence-02</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://crestrongui.vercel.app/av-channel/villa-sequence-03</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://crestrongui.vercel.app/av-channel/villa-sequence-04</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://crestrongui.vercel.app/av-channel/villa-sequence-05</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.7</priority>
   </url>
@@ -147,31 +127,6 @@
   </url>
   <url>
     <loc>https://crestrongui.vercel.app/av-channel/une-journee-connectee</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://crestrongui.vercel.app/av-channel/programme-aventures</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://crestrongui.vercel.app/av-channel/programme-course-automobile</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://crestrongui.vercel.app/av-channel/programme-football</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://crestrongui.vercel.app/av-channel/programme-tennis</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://crestrongui.vercel.app/av-channel/programme-ski-alpin</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.7</priority>
   </url>

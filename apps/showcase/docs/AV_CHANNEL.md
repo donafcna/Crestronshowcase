@@ -4,15 +4,16 @@ Page publique : `/av-channel`. Chaque film possède une adresse `/av-channel/<id
 
 ## Collection initiale
 
-32 films, 39 versions :
+23 films, 29 versions :
 
 - Deux montages du chantier Park Hyatt Zurich, dont « Du plan à la lumière » en paysage et en portrait avec sous-titres incrustés.
-- Neuf films thématiques Frequence TV, soit quatorze formats : éclairage, cinéma, rideaux, stores, télévision et commandes.
-- Quinze séquences du prototype de vie connectée dans la villa.
+- Huit films thématiques Frequence TV, soit douze formats : éclairage, cinéma, rideaux, télévision et commandes.
+- Douze séquences du prototype de vie connectée dans la villa.
 - Le film « Une journée connectée », avec ses deux éditions déjà hébergées sur le site.
-- Cinq programmes illustratifs muets des téléviseurs de démonstration, déjà hébergés sur le site.
 
-Les prises de chantier sont identifiées « Prises réelles ». Les concepts, scènes fictives et simulations sont identifiés « Illustration IA ». Le canal présente les versions de diffusion, pas les captures de conversation, journaux de programmation ou fichiers techniques.
+À la demande de Donatien, les cinq programmes TV (aventures, course automobile, football, tennis, ski), les capsules « Une pause au sauna », « La douche », « Un moment en famille » et les deux versions de « La lumière au rythme des stores » sont exclus du canal. Ce dernier film présentait un bouton Mute incohérent avec la commande des stores. Leurs usages dans les autres démonstrations du site restent indépendants. Les catégories vides ne sont pas affichées.
+
+Les prises de chantier sont identifiées « Prises réelles ». Les mentions « Illustration IA » sont retirées des vignettes et des fiches, dans les trois langues, à la demande de Donatien. Les descriptions propres aux films et les métadonnées internes sont conservées. Le canal présente les versions de diffusion, pas les captures de conversation, journaux de programmation ou fichiers techniques.
 
 ## Utilisation
 

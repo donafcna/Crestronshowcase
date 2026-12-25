@@ -1079,3 +1079,9 @@ Le catalogue partagé des téléviseurs inclut le film d’aventures de 60,125 s
 Ajout du canal vidéo `/av-channel` : 32 films et 39 versions, classés par thème, avec recherche, filtres de format, tris, fiches partageables et lecteur HTML5. Les versions paysage et portrait sont regroupées ; sous-titres français disponibles pour « Du plan à la lumière » et intégrés dans sa version verticale. Les médias locaux de diffusion sont importés en copies web ; sept versions déjà hébergées sont réutilisées. Les illustrations et simulations sont identifiées séparément des prises de chantier.
 
 Accès depuis le menu du site et le catalogue tactile, lien direct fonctionnel sur iPhone/iPad sans redirection vers les interfaces. Aucun téléchargement vidéo ni lecture sonore à l’ouverture de la grille. Page FR/EN/DE, médias dans leur langue originale, logo officiel Frequence TV en couleur. Catalogue extensible et procédure dans `docs/AV_CHANNEL.md`. Build/lint et recette navigateur dédiée : suivi dans `docs/verification/av-channel/`.
+
+## 25 décembre 2026 — Sélection AV Channel (2.3.72)
+
+Retrait demandé des fiches Course automobile, Football, Tennis, Ski alpin, Film d’aventures, Une pause au sauna, La douche, Un moment en famille et des deux versions de La lumière au rythme des stores (bouton Mute incohérent avec la commande représentée). Le canal contient désormais 23 films et 29 versions. Les catégories vides sont masquées ; les neuf adresses de films retirés affichent l’état indisponible et sont exclues du sitemap. Les programmes TV des simulateurs et les originaux locaux sont conservés. Le manifeste local d’import est aligné sur cette sélection pour éviter leur réintroduction.
+
+Les mentions « Illustration IA » et leurs équivalents EN/DE sont retirés des vignettes et des fiches à la demande de Donatien, ainsi que la note générique correspondante. Les descriptions des films sont conservées.
