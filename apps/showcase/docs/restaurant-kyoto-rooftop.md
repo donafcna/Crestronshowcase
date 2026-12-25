@@ -33,3 +33,9 @@ Les quinze cadrages de zone sont relevés pour offrir une vue plongeante plus li
 ## 27/09/2026 — Cadrages rapprochés maximum, vitrine 2.2.10
 
 Les quinze caméras de zone utilisent désormais tout l’espace libre entre le smartphone et le sélecteur de supports. Chaque cible et chaque distance ont été recalculées individuellement afin de conserver le sol dans le cadre tout en rapprochant au maximum le mobilier.
+
+## 25/12/2026 — Décor photo, zone pilote « Salle vitrée »
+
+Sur Smartphone, la Salle vitrée remplace la maquette 3D par une photo dynamique. Deux images générées au même cadrage (lampes éteintes et allumées) et deux cartes de lumière sont recomposées en WebGL par `src/components/restaurantPhoto.js` : suspensions, appliques et corniches, spots plafond et éclairage du jardin suivent les quatre circuits du GUI avec une gradation progressive. Pluie derrière le vitrage et feuillage mobile ; immobiles si le système demande moins d’animations. Molette descendante : domaine complet en 3D ; molette montante : retour à la photo. Sans WebGL, la maquette reste affichée.
+
+Les autres zones gardent la maquette en attendant la validation du pilote. Ajouter une zone : un dossier dans `public/restaurant-photo/` et une entrée dans `PHOTO_ZONES`. Cartes produites par `scripts/prepare-kyoto-photo.py`. Images d’illustration : aucun lieu réel.
