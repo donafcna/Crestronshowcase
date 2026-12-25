@@ -2,8 +2,7 @@
 
 Usage : python3 scripts/prepare-kyoto-photo.py <allumee.png> <eteinte.png>
 Les deux photos (1344 x 756, même cadrage au pixel près) sont des images générées, pas un lieu réel.
-Sorties : les deux photos en WebP, lumieres-interieur.webp (r spots plafond, g appliques et corniches,
-b part « corniche » de l'écart allumé/éteint), jardin.webp (r éclairage, g feuillage mobile, b vitrage).
+Sorties : même rangement que prepare-kyoto-photos.py (eteinte, allumee, repartition, jardin, touches).
 """
 import sys
 from pathlib import Path
@@ -53,5 +52,7 @@ sway=blur(blur(green,3)*inn*np.clip((470-Y)/60,0,1),2.5)
 def im(a):return (np.clip(a,0,1)*255).astype('uint8')
 out=Path(__file__).resolve().parent.parent/'public/restaurant-photo/salle-vitree';out.mkdir(parents=True,exist_ok=True)
 for name,source in (('allumee',sys.argv[1]),('eteinte',sys.argv[2])):Image.open(source).convert('RGB').save(out/f'{name}.webp',quality=90)
-Image.fromarray(np.dstack([im(spot),im(bar),im(right)])).save(out/'lumieres-interieur.webp',quality=90)
+lift=np.clip((X/W-.5)/.45,0,1);lift=lift*lift*(3-2*lift)
+Image.fromarray(np.dstack([im(right),im(right*0),im(right*0)])).save(out/'repartition.webp',quality=90)
+Image.fromarray(np.dstack([im(spot),im(bar),im(lift*.5)])).save(out/'touches.webp',quality=90)
 Image.fromarray(np.dstack([im(gl),im(sway),im(np.maximum(soft,top))])).save(out/'jardin.webp',quality=90)

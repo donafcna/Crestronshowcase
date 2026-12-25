@@ -34,8 +34,12 @@ Les quinze cadrages de zone sont relevés pour offrir une vue plongeante plus li
 
 Les quinze caméras de zone utilisent désormais tout l’espace libre entre le smartphone et le sélecteur de supports. Chaque cible et chaque distance ont été recalculées individuellement afin de conserver le sol dans le cadre tout en rapprochant au maximum le mobilier.
 
-## 25/12/2026 — Décor photo, zone pilote « Salle vitrée »
+## 25/12/2026 — Décors photo : vue globale et seize zones, vitrine 2.3.78
 
-Sur Smartphone, la Salle vitrée remplace la maquette 3D par une photo dynamique. Deux images générées au même cadrage (lampes éteintes et allumées) et deux cartes de lumière sont recomposées en WebGL par `src/components/restaurantPhoto.js` : suspensions, appliques et corniches, spots plafond et éclairage du jardin suivent les quatre circuits du GUI avec une gradation progressive. Pluie derrière le vitrage et feuillage mobile ; immobiles si le système demande moins d’animations. Molette descendante : domaine complet en 3D ; molette montante : retour à la photo. Sans WebGL, la maquette reste affichée.
+Sur Smartphone, la maquette 3D laisse la place à dix-sept photos dynamiques : la vue globale du bâtiment, l’Extérieur et les quinze pavillons. Chaque vue réunit deux images générées au même cadrage (lampes éteintes et allumées) et trois cartes de lumière, recomposées en WebGL par `src/components/restaurantPhoto.js` : les quatre circuits du GUI agissent chacun sur leurs luminaires, avec une gradation progressive. Pluie et feuillage mobile (pas de pluie sur le Rooftop) ; tout est immobile si le système demande moins d’animations.
 
-Les autres zones gardent la maquette en attendant la validation du pilote. Ajouter une zone : un dossier dans `public/restaurant-photo/` et une entrée dans `PHOTO_ZONES`. Cartes produites par `scripts/prepare-kyoto-photo.py`. Images d’illustration : aucun lieu réel.
+La page s’ouvre sur la vue globale. Choisir une zone affiche sa photo ; molette descendante : vue globale ; molette montante : retour à la zone. Dans la vue globale, l’extérieur suit ses quatre circuits et chaque groupe de fenêtres suit l’éclairage d’un pavillon (`ROOMS`, `pieces.png`) ; Jardin suspendu, Rooftop et Pergola sont sur le toit.
+
+Trois photos au plus restent en mémoire. La maquette 3D n’est plus chargée, sauf en secours si une photo ou WebGL est indisponible ; `scripts/test-restaurant-3d.mjs` la teste en bloquant les photos.
+
+Ajouter ou retoucher une vue : `scripts/prepare-kyoto-photos.py` (positions des luminaires par zone) et `scripts/prepare-kyoto-photo.py` pour la Salle vitrée, puis `PHOTO_ZONES`. Originaux 1344 × 756 hors dépôt, dans les fichiers du projet Claude (`decors-3d/kyoto-originaux/`). Images d’illustration : aucun lieu réel.
