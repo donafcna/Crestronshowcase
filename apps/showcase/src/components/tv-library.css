@@ -1,0 +1,6 @@
+.tv-library-tools{display:grid;gap:6px;width:100%;padding:10px;border:1px solid #64748b;border-radius:12px;background:#111827ed;color:#f8fafc}
+.tv-library-tools label{font-size:12px;font-weight:600;line-height:1.5}
+.tv-library-tools select{width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid #94a3b8;border-radius:6px;background:#111827;color:#f8fafc;font:inherit;font-size:12px;cursor:pointer}
+.tv-library-tools select:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+.tv-library-tools select:disabled{cursor:default}
+.tv-library-tools small{color:#cbd5e1;font-size:11px;line-height:1.5}

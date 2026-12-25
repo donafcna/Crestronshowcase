@@ -25,7 +25,8 @@ import { furnishSpecialRoom } from './special-rooms.js?v=2026-09-17-rooms-1';
 import { createSalonPhoto } from './salon-photo.js?v=2026-11-28-1';
 import { createVillaPhoto } from './villa-photo.js?v=2026-11-29-textile-1';
 import { PHOTO_ROOMS } from './villa-photo-layouts.js?v=2026-11-29-textile-1';
-import { createTVStage } from './tv-stage.js?v=2026-11-29-video-loading-1';
+import { createTVStage } from './tv-stage.js?v=2026-12-25-library-1';
+import { TV_PROGRAMMES, getTVProgramme } from './tv-library.js?v=2026-12-25-library-1';
 import { addNaturalMotion } from './natural-motion.js?v=2026-11-22-villa-4';
 
 export function createPlan3D(opts) {
@@ -669,14 +670,16 @@ export function createPlan3D(opts) {
         });
         R.glow.forEach(function (gm, i) { gm.material.opacity = lightLevel(R, i) * 0.12; });
     }
-    function setTv(R, src) {
+    function setTv(R, src, programmeId) {
         R.audio.source = src;
         if (!R.tv) return;
+        const previousProgramme = src === R.tv.source ? R.tv.screen.st.programmeOverride : null;
+        R.tv.screen.st.programmeOverride = src > 0 ? (programmeId === undefined ? previousProgramme : programmeId) : null;
         R.tv.source = src; R.tv.screen.st.source = src; R.tv.screen.st.open = null; R.tv.screen.st.program = src > 0; R.tv.screen.st.paused = false; R.audio.paused = false; R.tv.screen.draw();
         // Replace the previous screen immediately; do not wait for the throttled TV update.
         if(src>0){
             tvStage ||= createTVStage();
-            tvStage.render(src,0,0,false);
+            tvStage.render(src,0,0,false,R.tv.screen.st.programmeOverride);
             R.tv.on.map=tvStage.texture;
             R.tv.on.needsUpdate=true;
             R.tv.lastFrame=0;
@@ -923,7 +926,7 @@ export function createPlan3D(opts) {
                 if(screen.st.program){
                     if(!screen.st.paused)screen.st.tick++;
                     tvStage ||= createTVStage(renderer,{realisticRace:cfg.raceBroadcast!==false,detailedRaceMaterials:cfg.raceMaterials!==false});
-                    screen.st.programme=tvStage.render(screen.st.source,screen.st.tick/15,screen.st.row,screen.st.paused);
+                    screen.st.programme=tvStage.render(screen.st.source,screen.st.tick/15,screen.st.row,screen.st.paused,screen.st.programmeOverride);
                     television.on.map=tvStage.texture;
                 }else television.on.map=screen.tex;
             }
@@ -1041,6 +1044,21 @@ export function createPlan3D(opts) {
         setDay: function(value){fixedDay=value===null?null:Math.max(0,Math.min(1,value));},
         setCircuit: function (roomId, idx, level) { var R = ROOMS[roomId]; if (!R) return; R.levels[idx] = Math.max(0, Math.min(1, level)); targetLights(R); },
         setVideoSource: function (roomId, n) { var R = ROOMS[roomId]; if (R) setTv(R, n); },
+        tvLibrary: function () {
+            const R = selectedRoom;
+            return { programmes: TV_PROGRAMMES, room: R?.id || null,
+                available: !!(R?.tv && boundWin?.Villa?.press),
+                selected: R?.tv ? getTVProgramme(R.tv.source,R.tv.screen.st.programmeOverride)?.id || '' : '' };
+        },
+        selectTVProgramme: function (id) {
+            const R = selectedRoom, programme = TV_PROGRAMMES.find(p => p.id === id);
+            if (!R?.tv || !programme || !boundWin?.Villa?.press) return false;
+            // Use the existing showcase feedback so the GUI shows the actual source.
+            boundWin.Villa.press(String(150 + programme.source));
+            setTv(R,programme.source,programme.id);
+            API.focusSelected();
+            return true;
+        },
         setMusic: function (on) { if(selectedRoom)selectedRoom.audio.music=!!on; }, isMusic: function () { return !!selectedRoom?.audio.music; },
         setSetpoint: function (roomId, deg) { var R = ROOMS[roomId]; if (!R || !R.hvac) return; R.hvac.thermo.st.setpoint = deg; R.hvac.thermo.draw(); },
         setHeating: function (roomId, chauffe) { var R = ROOMS[roomId]; if (!R || !R.hvac) return; R.hvac.thermo.st.chauffe = !!chauffe; R.hvac.thermo.draw(); },

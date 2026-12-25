@@ -1069,3 +1069,7 @@ Suppression du repli 3D et du dessin canvas des programmes pendant le chargement
 ## 2.3.70 — Cadres des fenêtres et changement de source immédiat
 
 Onze contours de fenêtres recalibrés sur les limites des menuiseries de la photo générale (hors bardage). Bordure intérieure sans débordement ; projection contrôlée sur trois formats. Lors de la sélection TV, remplacement immédiat de la texture avant la prochaine frame TV : noir si le film charge, vidéo si prête. Aucun import des programmes procéduraux dans Villa FTV. Le module canvas partagé par les autres vitrines reste conservé. Non publié.
+
+## 25 décembre 2026 — Bibliothèque TV : aventures d’une minute et ski alpin
+
+Le catalogue partagé des téléviseurs inclut le film d’aventures de 60,125 s et le nouveau ski alpin de 10,042 s. Sur Villa FTV Smartphone, un sélecteur Programme TV dans la colonne du site active le programme et la source correspondante dans le GUI simulé. Les quatre sources gardent leur programme par défaut ; le ski est un choix explicite sur IPTV. Pause, reprise, arrêt, lecture muette, boucle et mise en pause des lecteurs cachés sont conservés. Copies web 720p locales, noms versionnés et imports actualisés pour le cache ; anciens médias conservés. Aucun changement de GUI CH5 ni de programme matériel. Validation et suivi de publication : `docs/verification/2026-12-25-tv-library/README.md`.

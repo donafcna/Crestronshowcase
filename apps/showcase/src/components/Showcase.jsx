@@ -1,6 +1,7 @@
 import { VillaStarkBackground, VillaStarkTools } from "./VillaStarkBackground";
 import { HotelBrassusTools } from "./HotelBrassusTools";
 import { VillaFtvTools } from "./VillaFtvTools";
+import { TVLibraryTools } from "./TVLibraryTools";
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Icons as LucideIcons } from "../icons";
 import { useTranslation } from "../context/LanguageContext";
@@ -556,6 +557,7 @@ const ShowcaseInner = ({ sectorId, projectId, device }) => {
                 )}
               </div>
             )}
+            {activeProject.id === "villa-gemini-frequencetv" && viewportDevice === "phone" && <TVLibraryTools />}
           </aside>
         </div>
       </div>

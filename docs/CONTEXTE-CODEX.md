@@ -1,5 +1,10 @@
 # Reprise Codex — Crestron CH5 Cowork
 
+## 25/12/2026 — Bibliothèque TV : aventures et ski
+
+Intégration demandée sur le site : film aventures 60,125 s, nouveau ski 10,042 s. Catalogue partagé et sélecteur Programme TV dans la colonne Villa FTV Smartphone ; source simulée synchronisée, quatre affectations par défaut conservées. Médias web silencieux en 720p. Tests locaux des cinq programmes, pause/reprise/arrêt, trois thèmes et deux modes ; autres supports préservés. Détails et état de publication : apps/showcase/docs/verification/2026-12-25-tv-library/README.md. Aucun déploiement matériel.
+
+
 ## 26/09/2026 — Yacht Asteria
 
 Vue générale recentrée à droite du châssis iPhone. Les vues de zones sont relevées et accompagnées d'un bandeau de coque sous le pont pour matérialiser la hauteur au-dessus de l'eau. La molette offre deux vues : vers le bas, yacht complet ; vers le haut, dernière zone sélectionnée, ou première zone par défaut. Les mouvements de caméra sont ralentis. Cycle environnemental propre au yacht : 30 secondes de jour puis 30 secondes de nuit, avec une seconde de fondu incluse à la fin de chaque phase.
