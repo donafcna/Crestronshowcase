@@ -283,3 +283,8 @@ Recette temporelle dans les huit pièces et suivi des mêmes zones de troncs/roc
 
 ### 28 novembre 2026 — Villa Stark 2.3.43
 Vue extérieure : masques manuels des troncs, grandes branches, rochers, murs, margelles, toiture, marches et paliers dans scripts/stark-exterior-masks.py. Seuls les feuillages et extrémités des fougères sont déformés ; atténuation près des pieds et des contours fixes. La photo originale devient la base, y compris sous le mouvement atmosphérique ; le plan Runway n’est conservé que sur le ciel, la brume et l’eau. Les pixels des structures verrouillées sont restitués depuis la photo avant encodage. Extérieur v4 ; vidéos intérieures v4 conservées. Vérification ciblée : docs/verification/2026-11-28-exterieur-fixe.
+
+## 25/12/2026 — Moteurs des fonds photo Villa Gemini
+Volets, stores et rideaux des vues photo sont rendus par `public/plan3d/shade-materials.js` (matières GLSL + dynamique) et `curtain-reference.js` (rideau à chariots), branchés dans `villa-photo.js` sur le seul retour moteur `R.shades[famille].pos`. Couleurs GLSL en linéaire (la sortie est convertie en sRGB). Toute retouche de réalisme se fait là, jamais par pièce ni dans les photos ; recapturer `docs/verification/2026-12-25-moteurs-photo/` (script de session `rooms.mjs` : démo mise en pause par un clic réel sur le châssis, `__plan3d.shadePos`).
+Rideaux : quand la photo contient des rideaux, ils SONT les rideaux motorisés (`PHOTO_ROOMS[id].curtains` + `<pièce>-curtain-mask.png` régénéré par `scripts/villa-curtain-masks.py`) ; ne jamais ajouter un second rideau dans la baie. Cohérence d'abord : regarder la photo entière avant de dessiner dans une fenêtre.
+

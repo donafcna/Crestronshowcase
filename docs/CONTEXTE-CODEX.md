@@ -790,3 +790,8 @@ Donatien corrige son terme statique en rigide et demande plus de naturel pendant
 ### 25/12/2026 — Troisième passe rideaux : tissu lesté
 
 Reprise dans C:/dev/crestron/gemini-curtain-reference (branche locale, fichiers non commités conservés). Mode `curtainMotion = 2` : chariots cinématiques sur le rail, plis bornés propagés depuis le bord d'attaque, répartition conservée à l'arrêt, vallées relâchées puis détendues, retard d'ourlet réduit. Prototype à trois modes, 11 tests numériques, build/lint réussis, séquence SwiftShader capturée ; validation esthétique attendue de Donatien. Même baie uniquement ; aucun push, aucun matériel.
+
+### 25/12/2026 — Moteurs photoréalistes, lot 1 Villa Gemini
+Donatien valide le rideau lesté du salon (publié 2.3.73) puis demande le réalisme maximal de tous les moteurs des fonds photo, stores compris ; contrat accepté en trois lots (Gemini → Stark → Yacht), chacun validé dans l'aperçu avant push. Lot 1 : `shade-materials.js` (volet lames anthracite avec ajours en course, store screen translucide, dynamique), rideau à chariots étendu aux 11 baies. Preuves `apps/showcase/docs/verification/2026-12-25-moteurs-photo/`.
+Retours du même jour : les rideaux photographiés (8 pièces) sont les rideaux motorisés, meubles détourés par SAM (`scripts/villa-curtain-masks.py`), écrans TV remplissant le panneau photographié. Cuisine/Bar sans rideau photographié gardent les panneaux de baie.
+

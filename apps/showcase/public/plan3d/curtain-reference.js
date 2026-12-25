@@ -54,6 +54,8 @@ export function createCurtainDrape() {
     if(first)restCarriers(panelWidth(position));else{settleCarriers(panelWidth(position));folds.set(foldTargets);}
   }
   return {
+    // New room or new panel : forget the previous pleat distribution entirely.
+    restart(position) { rail=null; reset(clamp(Number(position)||0,0,1)); return this.state(); },
     advance(position,elapsed,enabled=true) {
       position=clamp(Number(position)||0,0,1);
       if(rail===null||!enabled||elapsed>2||!Number.isFinite(elapsed)||elapsed<=0) {
@@ -104,6 +106,12 @@ export const curtainReferenceShader = /* glsl */ `
   uniform float curtainRows[13], curtainSpeeds[13];
   uniform float curtainCarriers[10], curtainFolds[10];
   uniform vec2 curtainSway;
+  // Photographed curtains : the stacks already in the room photo become the motorised panels.
+  uniform float curtainStyle, curtainMaskReady;
+  uniform vec2 curtainSpan;                 // rail y, floor y (photo coordinates)
+  uniform vec4 curtainLeft, curtainRight;   // outer stack edge, inner stack edge, meeting point, texture repeats ; .z==.y = absent
+  uniform vec4 curtainSample;              // optional clean strip of the stack to sample (x0, x1, y0, y1) when a lamp or a seat crosses it
+  uniform sampler2D curtainMaskMap;
 
   // Pleat geometry : screen distance from the jamb -> material coordinate, pleat index and local position.
   void pleatAt(float sideX, float scale, out float materialU, out float local, out float depth) {
@@ -120,7 +128,73 @@ export const curtainReferenceShader = /* glsl */ `
     }
   }
 
+  // One photographed panel. panel = (outer, inner, end, repeat) ; the cloth is drawn from the inner stack edge towards end.
+  vec3 photoPanel(vec3 behind, vec2 p, vec4 panel, float v) {
+    float dir=sign(panel.z-panel.y);
+    float extent=abs(panel.z-panel.y);
+    if(extent<1e-4)return behind;
+    float s=(p.x-panel.y)*dir/extent;                 // 0 at the stack, 1 at the meeting point
+    bool rigid=curtainMotion<.5;                      // a room fading out keeps its own motor, without the shared chain
+    float head=rigid?motors.z:curtainRows[0];
+    float row=v*12.; int index=int(min(row,11.));
+    float drape=rigid?motors.z:mix(curtainRows[index],curtainRows[index+1],fract(row));
+    float cH=clamp(mix(head,drape,.3),0.,1.);
+    float eased=cH*cH*(3.-2.*cH);
+    float widthH=.075+.44*(cH+(eased-cH)*.35);
+    float headWidth=rigid?widthH:curtainCarriers[9];
+    float scale=widthH/max(headWidth,1e-4);
+    float bend=curtainSway.x*pow(v,1.6)+curtainSway.y*sin(v*3.14159)*.7;
+    scale*=1.+bend*.35/max(headWidth,1e-4);
+    float leading=(headWidth*scale-.075)/.44;         // 0..1 along the travel
+    leading+=.012*sin(v*3.14159)*sin(cH*3.14159);
+    if(leading<=.002)return behind;
+    float beyond=s-leading;
+    if(beyond>0.)return behind*(1.-.14*exp(-beyond*extent*90.)*smoothstep(0.,.03,v));
+    if(s<0.)return behind;
+    // Pleat lookup in model units, sheared by the hem lag.
+    float materialU,local,depth;
+    if(rigid){materialU=s/max(leading,1e-4);local=fract(materialU*10.);depth=0.;}
+    else pleatAt((s*.44+.075)/scale,1.,materialU,local,depth);
+    float trail=head-drape;
+    float sag=trail*2.5*sin(local*3.14159)*v*v;
+    materialU=clamp(materialU+sag/10.,0.,1.);
+    // Material : the photographed stack itself, swept across its own width, so lighting and folds are the room's.
+    float sweep=materialU*panel.w;
+    float across=1.-abs(fract(sweep*.5)*2.-1.);
+    float stackW=abs(panel.y-panel.x);
+    float column=min(panel.x,panel.y)+stackW*(.18+.64*across);
+    float hem=(curtainSway.x*.06+trail*.06)*pow(v,5.)*sin(materialU*3.14159);
+    float yy=clamp(p.y+hem*(curtainSpan.y-curtainSpan.x),curtainSpan.x,curtainSpan.y);
+    if(curtainSample.y>curtainSample.x){column=mix(curtainSample.x,curtainSample.y,across);yy=clamp(yy,curtainSample.z,curtainSample.w);}
+    vec2 cuv=vec2(column,1.-yy);
+    vec3 photo=mix(texture2D(offMap,cuv).rgb,texture2D(dayMap,cuv).rgb,lightLevel);
+    // Fine linen grain on top of the photographed shading, never flat.
+    vec3 detail=vec3(1.);
+    if(curtainReady>.5){
+      vec2 luv=vec2(mix(.066,.934,1.-abs(fract(materialU*panel.w*.5+.25)*2.-1.)),1.-mix(.016,.984,v));
+      vec3 cloth=texture2D(curtainMap,luv).rgb;
+      detail=mix(vec3(1.),cloth/vec3(.72,.68,.62),.45);
+    }
+    vec3 textile=photo*detail;
+    float valley=.5-.5*cos(local*6.28318);
+    textile*=1.-.14*depth*valley*smoothstep(0.,.08,v);
+    textile*=1.+.35*curtainSway.y*sin(materialU*16.+v*2.);
+    textile*=1.-.1*exp(-v*70.);                       // heading shadow under the rail
+    float edgeAA=1.-smoothstep(leading-.004,leading,s);
+    return mix(behind,textile,edgeAA);
+  }
+
+  vec3 photoCurtains(vec3 behind, vec2 p) {
+    float v=(p.y-curtainSpan.x)/max(curtainSpan.y-curtainSpan.x,1e-4);
+    if(v<0.||v>1.)return behind;
+    if(curtainMaskReady>.5 && texture2D(curtainMaskMap,vec2(p.x,1.-p.y)).r>.5)return behind;
+    behind=photoPanel(behind,p,curtainLeft,v);
+    behind=photoPanel(behind,p,curtainRight,v);
+    return behind;
+  }
+
   vec3 referenceCurtain(vec3 behind, vec2 p) {
+    if(curtainStyle>.5)return photoCurtains(behind,p);
     vec2 q=(p-curtainRect.xy)/curtainRect.zw;
     float row=clamp(q.y,0.,1.)*12.;
     int index=int(min(row,11.));

@@ -1,7 +1,8 @@
 import * as T from './vendor/three.module.min.js';
-import { PHOTO_ROOMS } from './villa-photo-layouts.js?v=2026-11-29-textile-1';
+import { PHOTO_ROOMS } from './villa-photo-layouts.js?v=2026-12-25-shades-2';
 import { navigationFrame, navigationDuration, navigationOpacity } from './villa-photo-navigation.js?v=2026-11-29-fullscreen-2';
 import { CURTAIN_REFERENCE_ROOM, CURTAIN_REFERENCE_RECT, curtainReferenceShader, createCurtainDrape } from './curtain-reference.js?v=2026-12-25-drape-3';
+import { shadeMaterialsShader, createShadeNoise, createShadeDynamics } from './shade-materials.js?v=2026-12-25-shades-1';
 
 // One shared renderer, two visible photograph layers during a dissolve, at most
 // four decoded pairs retained. No second animation loop or duplicated GUI state.
@@ -34,7 +35,16 @@ export function createVillaPhoto(renderer, { curtainReference = true, curtainMot
   let windMap=emptyWind,windReady=false;
   let clothMap=emptyWind,clothReady=false,clothRequested=false;
   const drape=createCurtainDrape();
-  let drapeState=drape.state(),lastDrapeTime=null;
+  let drapeState=drape.state(),lastDrapeTime=null,lastDrapeRoom=null;
+  const shadeNoise=createShadeNoise(T),dynamics=createShadeDynamics();
+  let dynamicsState=dynamics.state();
+  // Curtain rail and side stacks extend a little beyond the glazing, as measured on the salon reference.
+  function curtainRectOf(def){
+    if(!def?.window)return [0,0,0,0];
+    const [x,y,w,h]=def.window;
+    // Rail above the lintel, stacks on the reveals, hem at the sill : never below the glazing, where furniture stands.
+    return [x-.025*w,y-.05*h,w*1.05,h*1.05];
+  }
   function ensureCurtain() {
     if(!curtainReference||clothRequested)return;
     clothRequested=true;
@@ -67,6 +77,7 @@ export function createVillaPhoto(renderer, { curtainReference = true, curtainMot
     uniform vec2 water[5]; uniform int waterCount;
     varying vec2 vUv;
     ${curtainReferenceShader}
+    ${shadeMaterialsShader}
     float inside(vec2 p,vec4 r){return step(r.x,p.x)*step(r.y,p.y)*step(p.x,r.x+r.z)*step(p.y,r.y+r.w);}
     float waterMask(vec2 p){
       if(waterCount<3)return 0.;float hit=0.;
@@ -125,35 +136,25 @@ export function createVillaPhoto(renderer, { curtainReference = true, curtainMot
         float closed=1.-(1.-motors.x)*(1.-motors.y*.75)*(1.-motors.z*.7);
         color*=1.-closed*(.28+(1.-lightLevel)*.42);
         color*=.42+.58*naturalLight+.32*lightLevel*(1.-naturalLight);
-        if(windowRect.z>0. && inside(p,windowRect)>.5 && foregroundMask(p)<.5){
+        // Furniture standing in front of the glazing (per-room mask) stays in front of every shade.
+        bool occluded=curtainMaskReady>.5 && texture2D(curtainMaskMap,vec2(p.x,1.-p.y)).r>.5;
+        if(windowRect.z>0. && inside(p,windowRect)>.5 && foregroundMask(p)<.5 && !occluded){
           vec2 q=(p-windowRect.xy)/windowRect.zw;
-          // Shutter slats, woven blind, pleated curtain; movements use room motor feedback.
-          if(q.y<motors.x){float slat=.29+.035*sin(q.y*235.);color=vec3(slat)*(.45+.55*max(lightLevel,naturalLight));}
-          if(q.y<motors.y){
-            // Matte woven roller fabric: low-contrast fibres, soft tension and weighted hem.
-            float thread=.003*sin(p.x*7100.+.7*sin(p.y*271.))+.002*sin(p.y*6200.+sin(p.x*193.));
-            float grain=.008*sin(p.x*293.+p.y*157.)*sin(p.y*347.-p.x*119.);
-            float tension=.012*sin(q.x*9.+.3)*sin(q.y*5.);
-            float edgeShade=.035*(exp(-q.x*55.)+exp(-(1.-q.x)*55.));
-            float bottom=motors.y-q.y;
-            float hem=.045*exp(-bottom*230.)-.018*exp(-pow((bottom-.009)*260.,2.));
-            float fabric=.84+thread+grain+tension-edgeShade-hem;
-            color=vec3(.66,.625,.55)*fabric*(.5+.5*max(lightLevel,naturalLight));
-          }
+          // Roller shutter outside, screen blind, then the curtain inside; movements use room motor feedback.
+          color=rollerShutter(color,q,p,motors.x,lightLevel,naturalLight);
+          color=screenBlind(color,q,p,motors.y,lightLevel,naturalLight,time);
           if(curtainReference<.5 && (q.x<motors.z*.5||q.x>1.-motors.z*.5)){
-            // Linen panels: irregular broad folds, soft valleys and subtle woven fibres.
+            // Fallback when the linen texture is unavailable : previous procedural panels.
             float sideX=min(q.x,1.-q.x), panelWidth=max(.001,motors.z*.5);
             float u=sideX/panelWidth;
             float phase=u*43.+.65*sin(u*13.+.6)+.22*sin(u*29.)+q.y*q.y*.32*sin(u*17.);
             float fold=.5+.5*cos(phase);
             float shade=.68+.24*smoothstep(.08,.95,fold)-.07*pow(1.-fold,3.);
-            float fibres=.007*sin(p.x*8500.+sin(p.y*173.))+.005*sin(p.y*6900.+sin(p.x*131.));
-            float mottling=.013*sin(p.x*247.+p.y*137.)*sin(p.y*329.-p.x*97.);
             float edge=1.-.12*smoothstep(.94,1.,u);
-            color=vec3(.64,.59,.50)*(shade+fibres+mottling)*edge*(.5+.5*max(lightLevel,naturalLight));
+            color=vec3(.64,.59,.50)*shade*edge*(.5+.5*max(lightLevel,naturalLight));
           }
         }
-        if(curtainReference>.5 && curtainReady>.5 && foregroundMask(p)<.5)color=referenceCurtain(color,p);
+        if(curtainReference>.5 && (curtainReady>.5||curtainStyle>.5) && foregroundMask(p)<.5)color=referenceCurtain(color,p);
         if(steam>0. && inside(p,steamRect)>.5){float mist=.5+.5*sin(p.y*22.+time*.4+sin(p.x*35.+time*.25));color=mix(color,vec3(.72),steam*(.05+.09*mist));}
         color+=vec3(.18,.035,.005)*heat*exp(-distance(p,heatPoint)*55.);
         // Subtle room air movement, never random simulated feedback.
@@ -170,7 +171,20 @@ export function createVillaPhoto(renderer, { curtainReference = true, curtainMot
     const mesh = new T.Mesh(geometry,material); mesh.frustumCulled=false; scene.add(mesh);
     const backgroundMaterial=new T.MeshBasicMaterial({color:0x101719,side:T.DoubleSide,transparent:true,depthTest:false,depthWrite:false,toneMapped:false});
     const background=new T.Mesh(geometry,backgroundMaterial);background.frustumCulled=false;scene.add(background);
-    const tvMaterial=new T.MeshBasicMaterial({side:T.DoubleSide,transparent:true,depthTest:false,depthWrite:false,toneMapped:false});
+    // Screen content behind the photographed glass : slight inset, darker edges and a soft panel glow, never a pasted rectangle.
+    const tvMaterial=new T.ShaderMaterial({uniforms:{map:{value:null},opacity:{value:1}},vertexShader,transparent:true,side:T.DoubleSide,depthTest:false,depthWrite:false,toneMapped:false,fragmentShader:`
+      uniform sampler2D map; uniform float opacity; varying vec2 vUv;
+      void main(){
+        vec2 e=min(vUv,1.-vUv);
+        float edge=smoothstep(0.,.035,e.x)*smoothstep(0.,.05,e.y);
+        vec3 c=texture2D(map,vUv).rgb;
+        // LCD panel : edges a little darker, corners softer, faint glass sheen from the upper left.
+        c*=mix(.55,1.,edge);
+        c*=.94+.06*smoothstep(1.,0.,length((vUv-vec2(.5))*vec2(1.,1.6)));
+        c+=vec3(.012)*(1.-vUv.y)*(1.-vUv.x);
+        gl_FragColor=vec4(c,opacity);
+        #include <colorspace_fragment>
+      }`});
     const tv=new T.Mesh(geometry,tvMaterial);tv.frustumCulled=false;scene.add(tv);
     return {mesh,tv,material,tvMaterial,uniforms,background,backgroundMaterial};
   }
@@ -189,6 +203,17 @@ export function createVillaPhoto(renderer, { curtainReference = true, curtainMot
     l.uniforms.curtainCarriers={value:drapeState.carriers};
     l.uniforms.curtainFolds={value:drapeState.folds};
     l.uniforms.curtainSway={value:new T.Vector2()};
+    l.uniforms.shadeNoise={value:shadeNoise};
+    l.uniforms.motorSpeeds={value:new T.Vector3()};
+    l.uniforms.shutterSpread={value:0};
+    l.uniforms.windowAspect={value:1};
+    l.uniforms.curtainStyle={value:0};
+    l.uniforms.curtainMaskReady={value:0};
+    l.uniforms.curtainMaskMap={value:emptyWind};
+    l.uniforms.curtainSpan={value:new T.Vector2()};
+    l.uniforms.curtainLeft={value:new T.Vector4()};
+    l.uniforms.curtainRight={value:new T.Vector4()};
+    l.uniforms.curtainSample={value:new T.Vector4()};
   }
   new T.TextureLoader().load(new URL('./villa-photo/overview-foliage-mask.png',import.meta.url).href,texture=>{
     if(disposed){texture.dispose();return;}
@@ -201,7 +226,7 @@ export function createVillaPhoto(renderer, { curtainReference = true, curtainMot
     return new URL(`./villa-photo/${PHOTO_ROOMS[id].key}${suffix==='off'?'-off':''}.jpg`,import.meta.url).href;
   }
   function load(id) {
-    if(id===CURTAIN_REFERENCE_ROOM)ensureCurtain();
+    if(PHOTO_ROOMS[id]?.window)ensureCurtain();
     if(cache.has(id))return Promise.resolve(cache.get(id));
     if(pending.has(id))return pending.get(id);
     if(failures.has(id))return Promise.resolve(null);
@@ -210,23 +235,26 @@ export function createVillaPhoto(renderer, { curtainReference = true, curtainMot
     const maskPromise=hasWindowWind?loader.loadAsync(new URL(`./villa-photo/${PHOTO_ROOMS[id].key}-foliage-mask.png`,import.meta.url).href).then(texture=>{
       texture.generateMipmaps=false;texture.minFilter=T.LinearFilter;texture.colorSpace=T.NoColorSpace;return texture;
     }).catch(()=>{console.warn('[Villa photo] feuillage fixe, masque indisponible',id);return null;}):Promise.resolve(null);
+    const curtainMaskPromise=PHOTO_ROOMS[id]?.curtains?.mask?loader.loadAsync(new URL(`./villa-photo/${PHOTO_ROOMS[id].key}-curtain-mask.png`,import.meta.url).href).then(texture=>{
+      texture.generateMipmaps=false;texture.minFilter=T.LinearFilter;texture.colorSpace=T.NoColorSpace;return texture;
+    }).catch(()=>{console.warn('[Villa photo] masque rideaux indisponible',id);return null;}):Promise.resolve(null);
     const promise=Promise.all([Promise.allSettled(['on','off'].map(async suffix=>{
       const texture=await loader.loadAsync(url(id,suffix));texture.colorSpace=T.SRGBColorSpace;
       texture.generateMipmaps=false;texture.minFilter=T.LinearFilter;return texture;
-    })),maskPromise]).then(async ([results,foliage])=>{
+    })),maskPromise,curtainMaskPromise]).then(async ([results,foliage,curtainMask])=>{
       const textures=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
-      if(disposed||textures.length!==2){textures.forEach(t=>t.dispose());foliage?.dispose();if(!disposed){failures.add(id);console.warn('[Villa photo] décor indisponible',id);}return null;}
-      try{await Promise.all([...textures,...(foliage?[foliage]:[])].map(prepare));}
-      catch(error){textures.forEach(t=>t.dispose());foliage?.dispose();if(!disposed)failures.add(id);return null;}
-      if(disposed){textures.forEach(t=>t.dispose());foliage?.dispose();return null;}
-      const entry={id,on:textures[0],off:textures[1],foliage,used:++serial};cache.set(id,entry);trim();return entry;
+      if(disposed||textures.length!==2){textures.forEach(t=>t.dispose());foliage?.dispose();curtainMask?.dispose();if(!disposed){failures.add(id);console.warn('[Villa photo] décor indisponible',id);}return null;}
+      try{await Promise.all([...textures,...(foliage?[foliage]:[]),...(curtainMask?[curtainMask]:[])].map(prepare));}
+      catch{textures.forEach(t=>t.dispose());foliage?.dispose();curtainMask?.dispose();if(!disposed)failures.add(id);return null;}
+      if(disposed){textures.forEach(t=>t.dispose());foliage?.dispose();curtainMask?.dispose();return null;}
+      const entry={id,on:textures[0],off:textures[1],foliage,curtainMask,used:++serial};cache.set(id,entry);trim();return entry;
     }).finally(()=>pending.delete(id));pending.set(id,promise);return promise;
   }
   function trim() {
     const protectedIds=new Set([current?.id,previous?.id,wanted]);
     for(const entry of [...cache.values()].sort((a,b)=>a.used-b.used)){
       if(cache.size<=4)break;if(protectedIds.has(entry.id))continue;
-      entry.on.dispose();entry.off.dispose();entry.foliage?.dispose();cache.delete(entry.id);
+      entry.on.dispose();entry.off.dispose();entry.foliage?.dispose();entry.curtainMask?.dispose();cache.delete(entry.id);
     }
   }
   function request(id) {
@@ -244,7 +272,7 @@ export function createVillaPhoto(renderer, { curtainReference = true, curtainMot
   }
   function place(mesh,x,y,w,h){mesh.position.set(x+w/2,y+h/2,0);mesh.scale.set(w,-h,1);}
   const clamp=v=>Math.max(0,Math.min(1,Number(v)||0));
-  function paint(layer,entry,alpha,order,rooms,rect,time,day,width,height){
+  function paint(layer,entry,alpha,order,rooms,rect,time,day,width,height,activeId){
     layer.mesh.visible=!!entry;layer.background.visible=!!entry;layer.tv.visible=false;if(!entry)return;
     place(layer.background,0,0,width,height);layer.backgroundMaterial.opacity=alpha;layer.background.renderOrder=order;
     const def=PHOTO_ROOMS[entry.id],R=rooms[entry.id],u=layer.uniforms;
@@ -256,10 +284,27 @@ export function createVillaPhoto(renderer, { curtainReference = true, curtainMot
     place(layer.mesh,x,y,w,h);layer.mesh.renderOrder=order+1;
     u.dayMap.value=entry.on;u.offMap.value=entry.off;u.opacity.value=alpha;u.time.value=time;
     u.naturalLight.value=day;u.overview.value=entry.id===0?1:0;
-    u.curtainReference.value=curtainReference&&clothReady&&entry.id===CURTAIN_REFERENCE_ROOM?1:0;
+    u.curtainReference.value=curtainReference&&(clothReady||def.curtains)&&(def.window||def.curtains)?1:0;
     u.curtainReady.value=clothReady?1:0;
-    u.curtainMotion.value=curtainMotion&&windEnabled?Number(curtainMotion):0;
+    // The drape chain follows the active room ; a room fading out keeps its rigid closure from its own motor.
+    u.curtainMotion.value=curtainMotion&&windEnabled&&entry.id===activeId?Number(curtainMotion):0;
+    u.curtainRect.value.fromArray(entry.id===CURTAIN_REFERENCE_ROOM?CURTAIN_REFERENCE_RECT:curtainRectOf(def));
+    const photographed=def.curtains;
+    u.curtainStyle.value=photographed?1:0;
+    if(photographed){
+      u.curtainSpan.value.set(photographed.rail,photographed.floor);
+      const l=photographed.left,r=photographed.right;
+      u.curtainLeft.value.set(l[0],l[1],l[2],Math.max(1,Math.round(Math.abs(l[2]-l[1])/Math.max(.02,Math.abs(l[1]-l[0]))*.9)));
+      if(r)u.curtainRight.value.set(r[0],r[1],r[2],Math.max(1,Math.round(Math.abs(r[2]-r[1])/Math.max(.02,Math.abs(r[1]-r[0]))*.9)));
+      else u.curtainRight.value.set(0,0,0,1);
+      if(photographed.sample)u.curtainSample.value.fromArray(photographed.sample);else u.curtainSample.value.set(0,0,0,0);
+    }
+    u.curtainMaskMap.value=entry.curtainMask||emptyWind;u.curtainMaskReady.value=entry.curtainMask?1:0;
     u.curtainSway.value.fromArray(drapeState.sway);
+    const active=entry.id===activeId;
+    u.motorSpeeds.value.fromArray(active?dynamicsState.speeds:[0,0,0]);
+    u.shutterSpread.value=active?dynamicsState.spread:0;
+    u.windowAspect.value=def.window?(def.window[2]*1672)/Math.max(1e-3,def.window[3]*941):1;
     u.foliageMap.value=entry.id===0?windMap:(entry.foliage||emptyWind);
     u.windStrength.value=windEnabled&&(entry.id===0?windReady:!!entry.foliage)?1:0;
     const level=R?R.renderLevels.reduce((a,v)=>a+v,0)/Math.max(1,R.renderLevels.length):1;
@@ -276,10 +321,11 @@ export function createVillaPhoto(renderer, { curtainReference = true, curtainMot
     u.audioLevel.value=audio&&(audio.source>0||audio.music)&&!audio.mute&&!(audio.paused&&!audio.music)?clamp(audio.music?audio.mediaVolume:audio.volume):0;
     u.hvac.value=R?.hvac?.enabled?1:0;u.heating.value=R?.hvac?.thermo.st.chauffe?1:0;
     if(def.tv&&R?.tv?.source>0){
-      const [tx,ty,tw,th]=def.tv,screenW=Math.min(tw*w,th*h*16/9),screenH=screenW*9/16;
-      place(layer.tv,x+tx*w+(tw*w-screenW)/2,y+ty*h+(th*h-screenH)/2,screenW,screenH);
-      layer.tv.visible=true;layer.tv.renderOrder=order+2;layer.tvMaterial.opacity=alpha;
-      if(layer.tvMaterial.map!==R.tv.on.map){layer.tvMaterial.map=R.tv.on.map;layer.tvMaterial.needsUpdate=true;}
+      // The photographed panel is the display : fill it (its own perspective is below 3 %), with a 1 % black margin inside the bezel.
+      const [tx,ty,tw,th]=def.tv,inset=.01;
+      place(layer.tv,x+(tx+tw*inset)*w,y+(ty+th*inset*1.6)*h,tw*w*(1-2*inset),th*h*(1-2*inset*1.6));
+      layer.tv.visible=true;layer.tv.renderOrder=order+2;layer.tvMaterial.uniforms.opacity.value=alpha;
+      layer.tvMaterial.uniforms.map.value=R.tv.on.map;
     }
     if(entry===current)lastState={camera:{moving:frame.moving,zoom,x,y,w,h},room:entry.id,name:def.name,level,motors:u.motors.value.toArray(),source:R?.tv?.source||0,paused:!!R?.tv?.screen.st.paused,hvac:u.hvac.value,steam:u.steam.value,heat:u.heat.value};
   }
@@ -292,7 +338,10 @@ export function createVillaPhoto(renderer, { curtainReference = true, curtainMot
       const now=performance.now();
       const elapsed=lastDrapeTime===null?0:(now-lastDrapeTime)/1000;
       lastDrapeTime=now;
-      drapeState=drape.advance(clamp(rooms[CURTAIN_REFERENCE_ROOM]?.shades?.rideau?.pos),elapsed,!!curtainMotion&&windEnabled&&id===CURTAIN_REFERENCE_ROOM);
+      const shades=rooms[id]?.shades;
+      if(id!==lastDrapeRoom){lastDrapeRoom=id;drape.restart(clamp(shades?.rideau?.pos));}
+      drapeState=drape.advance(clamp(shades?.rideau?.pos),elapsed,!!curtainMotion&&windEnabled&&!!PHOTO_ROOMS[id]?.window);
+      dynamicsState=dynamics.advance(id,[shades?.volet?.pos,shades?.store?.pos,shades?.rideau?.pos],windEnabled?elapsed:0);
       if(id!==wanted||(mix===1&&current&&current.id!==wanted))request(id);
       if(!current){request(wanted);uploadOne();return;}
       mix=Math.min(1,mix+dt/(windEnabled?navigationDuration(previous?.id,current?.id):.25));if(mix===1&&previous){previous=null;trim();}
@@ -300,14 +349,14 @@ export function createVillaPhoto(renderer, { curtainReference = true, curtainMot
       // Cover the entire backdrop, including behind the GUI, without stretching.
       const w=Math.max(width,height*1672/941),h=w*941/1672;
       lastRect={x:(width-w)/2,y:(height-h)/2,w,h};
-      paint(layers[0],previous,1,0,rooms,lastRect,time,day,width,height);
+      paint(layers[0],previous,1,0,rooms,lastRect,time,day,width,height,id);
       // Keep the overview visible during the first part of the approach.
       const fade=navigationOpacity(previous?.id,current?.id,mix,windEnabled,clickTargets.get(current?.id===0?previous?.id:current?.id));
-      paint(layers[1],current,fade,3,rooms,lastRect,time,day,width,height);
+      paint(layers[1],current,fade,3,rooms,lastRect,time,day,width,height,id);
       renderer.render(scene,camera);
       uploadOne();
     },
-    metrics(){const foliageReady=current?.id===0?windReady:!!current?.foliage;return {curtainReference:{enabled:curtainReference,ready:clothReady,active:curtainReference&&clothReady&&current?.id===CURTAIN_REFERENCE_ROOM,motion:curtainMotion&&windEnabled?Number(curtainMotion):0,energy:drapeState.energy,hemLag:drapeState.rows[12]-drapeState.rows[0],carriers:[...drapeState.carriers],folds:[...drapeState.folds]},overviewFrame:lastOverviewFrame,preparation:{queued:uploads.length,preparedTextures,lastUploadMs,maxUploadMs},ready:!!current,room:current?.id,wanted,transition:mix,cacheSize:cache.size,pending:pending.size,failed:[...failures],foliage:{ready:foliageReady,enabled:windEnabled,active:foliageReady&&windEnabled},state:lastState,rect:lastRect};},
-    dispose(){disposed=true;uploads.splice(0).forEach(job=>job.reject(new Error('Photo renderer disposed')));reducedMotion.removeEventListener('change',updateMotion);if(windMap!==emptyWind)windMap.dispose();if(clothMap!==emptyWind)clothMap.dispose();emptyWind.dispose();cache.forEach(e=>{e.on.dispose();e.off.dispose();e.foliage?.dispose();});cache.clear();layers.forEach(l=>{l.material.dispose();l.tvMaterial.dispose();l.backgroundMaterial.dispose();});geometry.dispose();},
+    metrics(){const foliageReady=current?.id===0?windReady:!!current?.foliage;return {shades:{speeds:[...dynamicsState.speeds],spread:dynamicsState.spread},curtainReference:{enabled:curtainReference,ready:clothReady,active:curtainReference&&clothReady&&!!PHOTO_ROOMS[current?.id]?.window,motion:curtainMotion&&windEnabled?Number(curtainMotion):0,energy:drapeState.energy,hemLag:drapeState.rows[12]-drapeState.rows[0],carriers:[...drapeState.carriers],folds:[...drapeState.folds]},overviewFrame:lastOverviewFrame,preparation:{queued:uploads.length,preparedTextures,lastUploadMs,maxUploadMs},ready:!!current,room:current?.id,wanted,transition:mix,cacheSize:cache.size,pending:pending.size,failed:[...failures],foliage:{ready:foliageReady,enabled:windEnabled,active:foliageReady&&windEnabled},state:lastState,rect:lastRect};},
+    dispose(){disposed=true;uploads.splice(0).forEach(job=>job.reject(new Error('Photo renderer disposed')));reducedMotion.removeEventListener('change',updateMotion);if(windMap!==emptyWind)windMap.dispose();if(clothMap!==emptyWind)clothMap.dispose();emptyWind.dispose();shadeNoise.dispose();cache.forEach(e=>{e.on.dispose();e.off.dispose();e.foliage?.dispose();e.curtainMask?.dispose();});cache.clear();layers.forEach(l=>{l.material.dispose();l.tvMaterial.dispose();l.backgroundMaterial.dispose();});geometry.dispose();},
   };
 }
