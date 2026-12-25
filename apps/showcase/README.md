@@ -1117,6 +1117,10 @@ Villa Stark : rideau latéral de la Suite animé par le modèle à chariots comm
 
 Demande de Donatien : le menu déroulant « Programme TV » de la colonne Villa FTV Smartphone est retiré (`TVLibraryTools` n'est plus rendu ; composant conservé, non monté). Chaque source retrouve son programme fixe (Apple TV = film d'aventures, source 2 = course automobile, 3 = football, 4 = tennis), comme avant la bibliothèque TV ; l'API `selectTVProgramme` est retirée, le ski alpin reste dans le catalogue sans être sélectionnable. Fiche FR/EN/DE mise à jour.
 
+## 25/12/2026 — Villa Gemini, téléphone : six corrections (vitrine 2.3.77, GUI 1.0.233)
+
+± HVAC lisibles dans les trois thèmes, vues de caméras conformes à leur nom, télécommandes agrandies, circuits pleine largeur avec niveau en %, icônes SVG, mode Chauffage / Climatisation cohérent avec la consigne dans la simulation (`local-feedback.js`, `climateMode`). `sync-villa-crans.py` copie `assets/cameras/`. Planche : `docs/verification/2026-12-25-telephone-corrections/`.
+
 ## 25/12/2026 — Sushi Bar Kyoto en décors photo (vitrine 2.3.78)
 
 Demande de Donatien : remplacer la maquette 3D par des décors photoréalistes et dynamiques, vue globale comprise. Dix-sept vues (bâtiment, Extérieur, quinze pavillons) composées de deux photos générées et de cartes de lumière pilotées par les quatre circuits du GUI ; dans la vue globale, les fenêtres suivent l’éclairage de chaque pavillon. La maquette 3D reste en secours. Détails : `docs/restaurant-kyoto-rooftop.md`.
