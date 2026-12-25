@@ -1112,3 +1112,8 @@ Les grands rideaux déjà présents dans huit photos (plafond → sol) deviennen
 
 Villa Stark : rideau latéral de la Suite animé par le modèle à chariots commun (`curtain-reference.js` importé par `shade-scene.js`) ; stores bateau et blackout retexturés (tissus tuilés locaux, paquet de boucles à la remontée, barre de lest). Villa Gemini : plus de jour sous volets et stores fermés ; **porte de garage sectionnelle motorisée dans le fond photo** (famille `porte`, `garage-door.jpg`, rails du plafond) et GUI Core 1.0.231 (lignes de moteurs selon la configuration, ligne Porte de garage, onglet Source masqué pour Sauna/Hammam, Piscine & Spa, Local technique). Reprise après retours : débord latéral de 0,8 % des volets/stores (plus de jour sur les côtés), fin de course continue de la barre de lest, libellés de familles au singulier et traduits (Core 1.0.232), un moteur par élément photographié dans chaque pièce. Preuves : `docs/verification/2026-12-25-moteurs-photo/lot-2/`.
 
+
+## 25/12/2026 — Sélecteur Programme TV retiré (vitrine 2.3.76)
+
+Demande de Donatien : le menu déroulant « Programme TV » de la colonne Villa FTV Smartphone est retiré (`TVLibraryTools` n'est plus rendu ; composant conservé, non monté). Chaque source retrouve son programme fixe (Apple TV = film d'aventures, source 2 = course automobile, 3 = football, 4 = tennis), comme avant la bibliothèque TV ; l'API `selectTVProgramme` est retirée, le ski alpin reste dans le catalogue sans être sélectionnable. Fiche FR/EN/DE mise à jour.
+

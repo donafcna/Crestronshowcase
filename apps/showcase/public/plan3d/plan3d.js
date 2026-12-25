@@ -1055,15 +1055,7 @@ export function createPlan3D(opts) {
                 available: !!(R?.tv && boundWin?.Villa?.press),
                 selected: R?.tv ? getTVProgramme(R.tv.source,R.tv.screen.st.programmeOverride)?.id || '' : '' };
         },
-        selectTVProgramme: function (id) {
-            const R = selectedRoom, programme = TV_PROGRAMMES.find(p => p.id === id);
-            if (!R?.tv || !programme || !boundWin?.Villa?.press) return false;
-            // Use the existing showcase feedback so the GUI shows the actual source.
-            boundWin.Villa.press(String(150 + programme.source));
-            setTv(R,programme.source,programme.id);
-            API.focusSelected();
-            return true;
-        },
+        // 25/12/2026 : plus de sélection de programme par le site — chaque source garde son programme fixe (demande Donatien).
         setMusic: function (on) { if(selectedRoom)selectedRoom.audio.music=!!on; }, isMusic: function () { return !!selectedRoom?.audio.music; },
         setSetpoint: function (roomId, deg) { var R = ROOMS[roomId]; if (!R || !R.hvac) return; R.hvac.thermo.st.setpoint = deg; R.hvac.thermo.draw(); },
         setHeating: function (roomId, chauffe) { var R = ROOMS[roomId]; if (!R || !R.hvac) return; R.hvac.thermo.st.chauffe = !!chauffe; R.hvac.thermo.draw(); },

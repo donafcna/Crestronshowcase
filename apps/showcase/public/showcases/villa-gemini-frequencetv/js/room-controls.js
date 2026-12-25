@@ -7,7 +7,7 @@
   }
   function row(el,label){
     if(!el||!label)return;
-    var curtain=/rideau|curtain|vorhang|cortina/i.test(label.textContent);
+    var curtain=/rideau|curtain|vorhang|cortina|штор/i.test(label.textContent);
     var buttons=el.querySelectorAll('ch5-button,button.shade-btn-mobile');
     if(buttons.length>=3){mark(buttons[0],'open',curtain);mark(buttons[2],'close',curtain);}
   }

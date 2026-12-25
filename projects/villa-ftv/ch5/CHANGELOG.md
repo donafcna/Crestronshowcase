@@ -6,6 +6,7 @@
 - Même libellé appliqué au sélecteur de famille (smartphone) et aux blocs de presets (dalle) de la fenêtre Moteurs ; une famille absente de la pièce y est masquée.
 - Smartphone : 3 lignes de moteurs par page quand la hauteur le permet (≥ 780 px, iPhone 18 Pro Max), 2 sinon.
 - `window.villaTranslateName` exposé aussi sur smartphone.
+- Smartphone : l'icône animée d'une ligne suit sa famille (`data-famille-row`) et non plus le texte français du libellé — un libellé traduit (« Curtain », « Blind ») affichait l'icône du volet ; détection des noms traduits étendue (EN/DE/ES/RU) dans `motors-controls.js` et `room-controls.js`.
 
 ## v6.3 — 25/12/2026 — lignes de moteurs pilotées par la configuration, porte de garage (GUI 1.0.231)
 

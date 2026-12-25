@@ -6,7 +6,7 @@ const IMG = "/sheets/villa-gemini-frequencetv/";
 export default {
   fr: {
     intro:
-      "L'interface est identique sur la dalle murale Crestron TSW-1070, sur l'iPad et sur le XPanel du PC : une seule page, un seul contrat de signaux vers le processeur Crestron. La version iPhone reprend les mêmes fonctions dans une mise en page verticale. Toutes les commandes agissent sur l'installation en temps réel ; chaque bouton reçoit son état (feedback) depuis le processeur, jamais depuis l'écran. Dans la vitrine web en vue Smartphone, le sélecteur Programme TV propose cinq programmes simulés, dont un film d’aventures d’une minute et du ski alpin ; il sélectionne aussi la source correspondante.",
+      "L'interface est identique sur la dalle murale Crestron TSW-1070, sur l'iPad et sur le XPanel du PC : une seule page, un seul contrat de signaux vers le processeur Crestron. La version iPhone reprend les mêmes fonctions dans une mise en page verticale. Toutes les commandes agissent sur l'installation en temps réel ; chaque bouton reçoit son état (feedback) depuis le processeur, jamais depuis l'écran.",
     sections: [
       {title: "Commandes HVAC accessibles", image: IMG + "01-accueil.png", text: "Sur les dalles et tablettes de faible hauteur, ON/OFF et AUTO/1/2/3 partagent une ligne. Les six commandes restent visibles, sans défilement, avec des cibles tactiles de 44 px de haut. La version 1.0.181 corrige leur coupure après l’ajout des onglets Wellness.", buttons: []},
       {"title": "Sauna électrique", "image": IMG + "19-iphone-sauna.png", "portrait": true, "text": "Dans Sauna & Hammam, les onglets HVAC, Sauna et Hammam commandent trois fonctions indépendantes. HVAC conserve la plage de confort habituelle de 16 à 28 °C. Le sauna dispose de ON/OFF et d’une consigne de 60 à 100 °C, sans ventilation. La température actuelle et la consigne sont distinctes.", "buttons": []},
@@ -184,7 +184,7 @@ export default {
 
   en: {
     intro:
-      "The interface is identical on the Crestron TSW-1070 wall panel, on the iPad and on the PC XPanel: one page, one signal contract to the Crestron processor. The iPhone version offers the same functions in a vertical layout. Every command acts on the installation in real time; each button receives its state (feedback) from the processor, never from the screen. In the web showcase’s Smartphone view, the TV programme selector offers five simulated programmes, including a one-minute adventure film and alpine skiing, and selects the corresponding source.",
+      "The interface is identical on the Crestron TSW-1070 wall panel, on the iPad and on the PC XPanel: one page, one signal contract to the Crestron processor. The iPhone version offers the same functions in a vertical layout. Every command acts on the installation in real time; each button receives its state (feedback) from the processor, never from the screen.",
     sections: [
       {title: "Accessible HVAC controls", image: IMG + "01-accueil.png", text: "On wall panels and tablets with limited height, ON/OFF and AUTO/1/2/3 share one row. All six controls remain visible without scrolling, with 44 px high touch targets. Version 1.0.181 fixes the clipping introduced by the Wellness tabs.", buttons: []},
       {"title": "Electric sauna", "image": IMG + "19-iphone-sauna.png", "portrait": true, "text": "In Sauna & Hammam, the HVAC, Sauna and Hammam tabs control three independent functions. HVAC keeps the usual 16–28 °C comfort range. The sauna has ON/OFF and a 60–100 °C setpoint, with no fan controls. Current temperature and target temperature are separate.", "buttons": []},
@@ -233,7 +233,7 @@ export default {
 
   de: {
     intro:
-      "Die Oberfläche ist auf dem Crestron-Wandpanel TSW-1070, auf dem iPad und auf dem PC-XPanel identisch: eine Seite, ein Signalvertrag zum Crestron-Prozessor. Die iPhone-Version bietet dieselben Funktionen im Hochformat. Jeder Befehl wirkt in Echtzeit auf die Anlage; jede Taste erhält ihren Zustand (Feedback) vom Prozessor, nie vom Bildschirm. In der Smartphone-Ansicht der Web-Demo stehen im TV-Programm-Menü fünf simulierte Programme zur Wahl, darunter ein einminütiger Abenteuerfilm und Ski alpin; dabei wird auch die passende Quelle gewählt.",
+      "Die Oberfläche ist auf dem Crestron-Wandpanel TSW-1070, auf dem iPad und auf dem PC-XPanel identisch: eine Seite, ein Signalvertrag zum Crestron-Prozessor. Die iPhone-Version bietet dieselben Funktionen im Hochformat. Jeder Befehl wirkt in Echtzeit auf die Anlage; jede Taste erhält ihren Zustand (Feedback) vom Prozessor, nie vom Bildschirm.",
     sections: [
       {title: "Erreichbare HVAC-Bedienelemente", image: IMG + "01-accueil.png", text: "Auf Wandpanels und Tablets mit geringer Höhe stehen ON/OFF und AUTO/1/2/3 in einer Zeile. Alle sechs Bedienelemente bleiben ohne Scrollen sichtbar, mit 44 px hohen Touchflächen. Version 1.0.181 behebt das Abschneiden nach Einführung der Wellness-Tabs.", buttons: []},
       {"title": "Elektrische Sauna", "image": IMG + "19-iphone-sauna.png", "portrait": true, "text": "Im Raum Sauna & Hammam steuern die Reiter HVAC, Sauna und Hammam drei unabhängige Funktionen. HVAC behält den Komfortbereich 16–28 °C. Die Sauna bietet ON/OFF und einen Sollwert von 60 bis 100 °C, ohne Lüftersteuerung. Ist- und Solltemperatur werden getrennt angezeigt.", "buttons": []},

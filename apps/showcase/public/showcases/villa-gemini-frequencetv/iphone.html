@@ -4065,8 +4065,8 @@
         // rideaux = bleu ciel et double pan, stores = vert d'eau, volets = cyan, tous deux à lamelles.
         function iconKind(label) {
             var t = (label || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-            if (/rideau/.test(t)) return 'curtain';
-            if (/store/.test(t)) return 'awning';
+            if (/rideau|curtain|vorhang|cortina|штор/.test(t)) return 'curtain';
+            if (/store|blind|rollo|estor|jalousie|рулон/.test(t)) return 'awning';
             return 'slats';
         }
         var ICON_COLORS = {
@@ -4148,8 +4148,11 @@
             var btns = row.querySelectorAll('button.shade-btn-mobile');
             if (btns.length < 3 || !labelEl) return;
             row._motorDone = true;
-            var svg = makeIcon(iconKind(labelEl.textContent));
-            row._motorSvg = svg; row._motorKind = iconKind(labelEl.textContent);
+            // v6.3.1 : la famille de la ligne fait foi (le libellé peut être traduit avant ce branchement)
+            var famille = row.getAttribute('data-famille-row');
+            var kind = { volets: 'slats', rideaux: 'curtain', stores: 'awning' }[famille] || iconKind(labelEl.textContent);
+            var svg = makeIcon(kind);
+            row._motorSvg = svg; row._motorKind = kind;
             labelEl.insertBefore(svg, labelEl.firstChild);
             btns[0].addEventListener('click', function () { setPosition(svg, 0, true); });   // ▲ ouverture
             btns[1].addEventListener('click', function () { stopAt(svg); });                 // ■ arrêt

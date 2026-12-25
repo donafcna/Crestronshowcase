@@ -53,7 +53,7 @@
     if (t === 'volet' || t === 'rideau' || t === 'store' || t === 'porte') return t;
     var n = String((item && item.nom) || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     if (/garage|portail|sectionnel|gate/.test(n)) return 'porte';
-    return /rideau|curtain|vorhang|cortina/.test(n) ? 'rideau' : /store|blind|jalousie/.test(n) ? 'store' : 'volet';
+    return /rideau|curtain|vorhang|cortina|штор/.test(n) ? 'rideau' : /store|blind|rollo|estor|jalousie|рулон/.test(n) ? 'store' : 'volet';
   }
   function tName(n) { return typeof window.villaTranslateName === 'function' ? window.villaTranslateName(n) : n; }
   // Moteurs affichés pour une pièce : les `nombre` premiers de la liste (12 au plus).
