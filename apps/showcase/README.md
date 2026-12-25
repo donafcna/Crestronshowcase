@@ -1107,3 +1107,8 @@ Demande : réalisme maximal de tous les moteurs des fonds photo (texture et mouv
 
 Les grands rideaux déjà présents dans huit photos (plafond → sol) deviennent les rideaux motorisés : ouvert = photo intacte, fermeture du paquet photographié vers le milieu ou le tableau opposé, matière prélevée dans la photo (éclairage jour/éteint compris), plis à chariots conservés, meubles détourés par masques SAM (`scripts/villa-curtain-masks.py`, 26 objets). Ourlet des panneaux de baie arrêté au bas de la baie (Bureau). TV : l'image remplit le panneau photographié avec bords assombris (Bar). Version `2026-12-25-shades-2`. Preuves complétées dans `docs/verification/2026-12-25-moteurs-photo/`.
 
+
+## 25/12/2026 — Lot 2 : retours groupés (vitrine 2.3.75)
+
+Villa Stark : rideau latéral de la Suite animé par le modèle à chariots commun (`curtain-reference.js` importé par `shade-scene.js`) ; stores bateau et blackout retexturés (tissus tuilés locaux, paquet de boucles à la remontée, barre de lest). Villa Gemini : plus de jour sous volets et stores fermés ; **porte de garage sectionnelle motorisée dans le fond photo** (famille `porte`, `garage-door.jpg`, rails du plafond) et GUI Core 1.0.231 (lignes de moteurs selon la configuration, ligne Porte de garage, onglet Source masqué pour Sauna/Hammam, Piscine & Spa, Local technique). Reprise après retours : débord latéral de 0,8 % des volets/stores (plus de jour sur les côtés), fin de course continue de la barre de lest, libellés de familles au singulier et traduits (Core 1.0.232), un moteur par élément photographié dans chaque pièce. Preuves : `docs/verification/2026-12-25-moteurs-photo/lot-2/`.
+

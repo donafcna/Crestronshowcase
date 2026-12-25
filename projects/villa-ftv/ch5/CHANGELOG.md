@@ -1,5 +1,28 @@
 # Villa Crans CH5 — journal des versions
 
+## v6.3.1 — 25/12/2026 — libellés de familles au singulier (GUI 1.0.232)
+
+- Ligne de famille de l'écran principal (dalle et smartphone) : un seul moteur du type dans la pièce → la ligne porte le nom du moteur (« Store », « Rideau », « Volet ext. ») ; plusieurs → pluriel de la famille. Traductions ajoutées (EN « Blind(s) », « Ext. shutter », « Curtain » ; DE/ES/RU) ; la ligne « Stores » n'était pas traduite (« Stores » = magasins en anglais).
+- Même libellé appliqué au sélecteur de famille (smartphone) et aux blocs de presets (dalle) de la fenêtre Moteurs ; une famille absente de la pièce y est masquée.
+- Smartphone : 3 lignes de moteurs par page quand la hauteur le permet (≥ 780 px, iPhone 18 Pro Max), 2 sinon.
+- `window.villaTranslateName` exposé aussi sur smartphone.
+
+## v6.3 — 25/12/2026 — lignes de moteurs pilotées par la configuration, porte de garage (GUI 1.0.231)
+
+- **Écran principal (dalle, XPanel, iPhone)** : les lignes Volets Ext. / Rideaux / Stores n'apparaissent que si la pièce
+  possède au moins un moteur du type dans `pilotages.moteurs.liste` (`js/motors-controls.js`, `syncFamilyRows`,
+  attributs `data-famille-row` / `data-famille-rows` dans les deux HTML). Sans liste de moteurs, les trois familles restent
+  affichées comme avant : aucun changement pour les configurations existantes.
+- **Nouveau type de moteur `porte`** (porte de garage sectionnelle, portail) : icône dédiée, libellés Ouvrir / Arrêter /
+  Fermer, ligne propre sur l'écran principal reliée aux joins du moteur lui-même (81 + 3·(i−1) + k, 129… au-delà de 6) ;
+  reconnu aussi par son nom (garage, portail, sectionnel, gate). Fenêtre Moteurs : même carte que les autres types.
+  Aucun join nouveau, aucun changement SIMPL : le programme pilote déjà douze triplets par pièce.
+- Pager iPhone : les lignes masquées ne comptent plus dans la pagination.
+- Vitrine : `sync-villa-crans.py` masque l'onglet Source des pièces sans écran (Piscine & Spa, Sauna & Hammam, Local
+  technique) et réduit le Garage à son unique moteur « Porte de garage » (demandes de Donatien du 25/12/2026). La
+  configuration physique du client n'est pas modifiée.
+- Non compilé, non déployé : CH5Z à produire par `deploy.ps1` (`-Target web`, `tsw`, `mobile`).
+
 ## Console Web — onglet « Configuration » — 04/10/2026 — éditer villa_config.json, gérer les appareils, envoyer (aucun build CH5)
 
 Le produit remis aux programmeurs devient une page locale (`Console Web.cmd` → http://localhost:8090/#config) au lieu du

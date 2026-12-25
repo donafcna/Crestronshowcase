@@ -23,7 +23,7 @@ import { createResidence } from './residence.js?v=2026-11-22-chalet-1';
 import { enrichRoom } from './room-features.js?v=2026-09-27-residence-1';
 import { furnishSpecialRoom } from './special-rooms.js?v=2026-09-17-rooms-1';
 import { createSalonPhoto } from './salon-photo.js?v=2026-11-28-1';
-import { createVillaPhoto } from './villa-photo.js?v=2026-12-25-shades-1';
+import { createVillaPhoto } from './villa-photo.js?v=2026-12-25-shades-3';
 import { PHOTO_ROOMS } from './villa-photo-layouts.js?v=2026-11-29-textile-1';
 import { createTVStage } from './tv-stage.js?v=2026-12-25-library-1';
 import { TV_PROGRAMMES, getTVProgramme } from './tv-library.js?v=2026-12-25-library-1';
@@ -567,6 +567,10 @@ export function createPlan3D(opts) {
             for (const family of ['volet','store','rideau'])
                 R.shades[family] ||= {mesh:new THREE.Object3D(),pos:0,cible:0,min:0};
         }
+        if (cfg.photoViews && PHOTO_ROOMS[p.id]?.door) {       // porte de garage sectionnelle : fermée au repos comme sur la photo, course 12 s
+            R.shades ||= {};
+            R.shades.porte ||= {mesh:new THREE.Object3D(),pos:1,cible:1,min:0,duration:12};
+        }
         if (p.circuits) configureA10Room(R);
         if(p.type==='sauna'||p.type==='garage'){
             for(const lamp of R.lamps.slice(0,2)){lamp.mesh?.removeFromParent();lamp.extra?.removeFromParent();}
@@ -604,7 +608,7 @@ export function createPlan3D(opts) {
             if (o.led) o.led.material.emissiveIntensity = moving ? 2.2 + Math.sin(idle * 14) * 1.2 : 0.3;   // voyant du moteur
             if (!moving) return;
             if (R === activeRoom) renderer.shadowMap.needsUpdate = true;
-            var step = dt / 4; o.pos = o.pos < o.cible ? Math.min(o.cible, o.pos + step) : Math.max(o.cible, o.pos - step);
+            var step = dt / (o.duration || 4); o.pos = o.pos < o.cible ? Math.min(o.cible, o.pos + step) : Math.max(o.cible, o.pos - step);
             var sc = o.min + (1 - o.min) * o.pos;
             if (o.meshes) o.meshes.forEach(function (m) { m.scale.x = sc; }); else if (o.axis === 'z') o.mesh.scale.z = sc; else o.mesh.scale.y = sc;
             if (o.update) o.update(o, sc);
@@ -637,6 +641,7 @@ export function createPlan3D(opts) {
         var l = pc && pc.pilotages && pc.pilotages.moteurs && pc.pilotages.moteurs.liste;
         var t = l && l[idx - 1] && String((l[idx - 1].type || '') + ' ' + (l[idx - 1].nom || '')).toLowerCase();
         if (t && t.indexOf('banne') >= 0 && R.shades?.banne) return 'banne';
+        if (t && /porte|garage|portail|sectionnel/.test(t) && R.shades?.porte) return 'porte';
         if (!t) return ['volet', 'volet', 'rideau', 'rideau', 'store', 'store'][idx - 1];
         return t.indexOf('rideau') >= 0 ? 'rideau' : (t.indexOf('store') >= 0 ? 'store' : 'volet');
     }

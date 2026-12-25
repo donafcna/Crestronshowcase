@@ -80,6 +80,7 @@ export const shadeMaterialsShader = /* glsl */ `
   // Lacquered aluminium roller shutter. q : window coordinates, closure 0..1 from the top.
   vec3 rollerShutter(vec3 behind, vec2 q, vec2 p, float closure, float light, float natural) {
     if(closure<=0.)return behind;
+    closure=mix(closure,1.02,smoothstep(.9,1.,closure)); // fully down : the rail enters the sill guide, past the measured glazing (continuous, no jump at arrival)
     float pitch=.031;                                   // slat pitch, window height units
     float open=1.+.22*shutterSpread;                    // apron stretched while the motor runs
     float railH=.045;                                   // bottom rail with its rubber seal
@@ -128,10 +129,12 @@ export const shadeMaterialsShader = /* glsl */ `
   // Translucent screen roller blind : openness lets the landscape glow through the weave.
   vec3 screenBlind(vec3 behind, vec2 q, vec2 p, float closure, float light, float natural, float time) {
     if(closure<=0.)return behind;
+    closure=mix(closure,1.012,smoothstep(.9,1.,closure)); // the weight bar settles on the sill (still visible) without a jump
     float speed=motorSpeeds.y;
-    // The cloth sags a little between the guides and ripples while it unrolls.
-    float sag=.007*sin(q.x*3.14159)*(.35+.65*min(1.,abs(speed)*6.));
-    float ripple=.004*min(1.,abs(speed)*5.)*sin(q.x*9.4+time*7.)*sin(time*1.7);
+    // The cloth sags a little between the guides and ripples while it unrolls ; both die out as the bar reaches the sill.
+    float settle=1.-smoothstep(.86,.98,closure);
+    float sag=.007*sin(q.x*3.14159)*(.35+.65*min(1.,abs(speed)*6.)*settle);
+    float ripple=.004*min(1.,speed*speed*25.)*settle*sin(q.x*9.4+time*7.)*sin(time*1.7);
     float edge=closure+sag+ripple;
     float barH=.034;
     float below=q.y-edge;

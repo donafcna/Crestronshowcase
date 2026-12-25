@@ -71,6 +71,7 @@ export function createVillaPhoto(renderer, { curtainReference = true, curtainMot
     uniform float windStrength, detailStrength;
     uniform float opacity, lightLevel, time, naturalLight, overview, audioLevel, hvac, heating, steam, heat;
     uniform vec3 motors;
+    uniform sampler2D doorMap; uniform float doorReady, door; uniform vec4 doorRect, doorTrack;
     uniform vec4 windowRect, steamRect, landscapeSource;
     uniform vec2 heatPoint;
     uniform vec2 foreground[12]; uniform int foregroundCount;
@@ -132,14 +133,51 @@ export function createVillaPhoto(renderer, { curtainReference = true, curtainMot
         // Mild, bounded sharpening only during magnification, no invented detail.
         color+=clamp(color-neighbours*.25,vec3(-.04),vec3(.04))*detailStrength;
       }
+      if(overview<.5&&doorReady>.5&&doorRect.z>0.){
+        // Sectional garage door : the photographed leaf rises into the ceiling tracks, the outside appears beneath it.
+        float lift=1.-door;
+        if(inside(p,doorRect)>.5&&foregroundMask(p)<.5){
+          vec2 q=(p-doorRect.xy)/doorRect.zw;
+          vec3 leafHere=texture2D(doorMap,vec2(q.x,1.-q.y*.5)).rgb;
+          float ratio=dot(color,vec3(1.))/max(dot(onColor,vec3(1.)),1e-3);
+          vec3 pool=max(color-leafHere*ratio,vec3(0.));          // ceiling spots stay where they shine
+          float yy=q.y+lift;
+          if(yy<=1.){
+            vec3 leaf=texture2D(doorMap,vec2(q.x,1.-yy*.5)).rgb*ratio;
+            leaf*=1.-.55*smoothstep(.985,1.,yy)*step(.001,lift);   // rubber seal shadow on the moving edge
+            color=leaf+pool;
+          }else{
+            vec3 outside=texture2D(doorMap,vec2(q.x,.5-q.y*.5)).rgb;
+            outside*=.22+.78*naturalLight;
+            float lip=smoothstep(0.,.03,yy-1.);                      // shadow cast by the leaf just above
+            color=outside*(.55+.45*lip)+pool*.2;
+          }
+        }
+        // Underside of the leaf travelling along the ceiling rails (perspective between the two tracks).
+        if(lift>0.&&p.y>doorTrack.z&&p.y<doorTrack.w){
+          float tt=(doorTrack.w-p.y)/max(1e-3,doorTrack.w-doorTrack.z);
+          float lx=mix(doorRect.x,doorTrack.x,tt),rx=mix(doorRect.x+doorRect.z,doorTrack.y,tt);
+          float tw=lift/1.15, f=tw/(1.9-.9*tw);                      // world travel -> screen fraction (far end foreshortened)
+          float along=1.9*tt/(1.+.9*tt);                             // screen -> world position on the leaf
+          float cover=step(lx,p.x)*step(p.x,rx)*smoothstep(f+.004,f-.004,tt);
+          if(cover>0.){
+            float seam=1.-.45*(1.-smoothstep(0.,.035,abs(fract(along*5.75)-.5)*2.-.9));
+            float side=smoothstep(0.,.03,(p.x-lx)/(rx-lx))*smoothstep(0.,.03,(rx-p.x)/(rx-lx));
+            vec3 slab=vec3(.040,.040,.043)*(.7+.3*tt)*seam*(.35+.65*lightLevel);
+            color=mix(color,slab,cover*(.92+.08*side));
+          }
+        }
+      }
       if(overview<.5){
         float closed=1.-(1.-motors.x)*(1.-motors.y*.75)*(1.-motors.z*.7);
         color*=1.-closed*(.28+(1.-lightLevel)*.42);
         color*=.42+.58*naturalLight+.32*lightLevel*(1.-naturalLight);
         // Furniture standing in front of the glazing (per-room mask) stays in front of every shade.
         bool occluded=curtainMaskReady>.5 && texture2D(curtainMaskMap,vec2(p.x,1.-p.y)).r>.5;
-        if(windowRect.z>0. && inside(p,windowRect)>.5 && foregroundMask(p)<.5 && !occluded){
-          vec2 q=(p-windowRect.xy)/windowRect.zw;
+        // Shades overlap the measured glazing : 0.8 % on each side (guide rails on the reveal) and 1.2 % at the bottom (sill), so a closed shutter or blind never leaves a slit of daylight.
+        vec4 shadeRect=vec4(windowRect.x-windowRect.z*.008,windowRect.y,windowRect.z*1.016,windowRect.w*1.012);
+        if(windowRect.z>0. && inside(p,shadeRect)>.5 && foregroundMask(p)<.5 && !occluded){
+          vec2 q=(p-shadeRect.xy)/vec2(shadeRect.z,windowRect.w);
           // Roller shutter outside, screen blind, then the curtain inside; movements use room motor feedback.
           color=rollerShutter(color,q,p,motors.x,lightLevel,naturalLight);
           color=screenBlind(color,q,p,motors.y,lightLevel,naturalLight,time);
@@ -214,6 +252,11 @@ export function createVillaPhoto(renderer, { curtainReference = true, curtainMot
     l.uniforms.curtainLeft={value:new T.Vector4()};
     l.uniforms.curtainRight={value:new T.Vector4()};
     l.uniforms.curtainSample={value:new T.Vector4()};
+    l.uniforms.doorMap={value:emptyWind};
+    l.uniforms.doorReady={value:0};
+    l.uniforms.door={value:1};
+    l.uniforms.doorRect={value:new T.Vector4()};
+    l.uniforms.doorTrack={value:new T.Vector4()};
   }
   new T.TextureLoader().load(new URL('./villa-photo/overview-foliage-mask.png',import.meta.url).href,texture=>{
     if(disposed){texture.dispose();return;}
@@ -238,23 +281,27 @@ export function createVillaPhoto(renderer, { curtainReference = true, curtainMot
     const curtainMaskPromise=PHOTO_ROOMS[id]?.curtains?.mask?loader.loadAsync(new URL(`./villa-photo/${PHOTO_ROOMS[id].key}-curtain-mask.png`,import.meta.url).href).then(texture=>{
       texture.generateMipmaps=false;texture.minFilter=T.LinearFilter;texture.colorSpace=T.NoColorSpace;return texture;
     }).catch(()=>{console.warn('[Villa photo] masque rideaux indisponible',id);return null;}):Promise.resolve(null);
+    const doorPromise=PHOTO_ROOMS[id]?.door?loader.loadAsync(new URL(`./villa-photo/${PHOTO_ROOMS[id].key}-door.jpg`,import.meta.url).href).then(texture=>{
+      texture.generateMipmaps=false;texture.minFilter=T.LinearFilter;texture.colorSpace=T.SRGBColorSpace;return texture;
+    }).catch(()=>{console.warn('[Villa photo] planche porte indisponible',id);return null;}):Promise.resolve(null);
     const promise=Promise.all([Promise.allSettled(['on','off'].map(async suffix=>{
       const texture=await loader.loadAsync(url(id,suffix));texture.colorSpace=T.SRGBColorSpace;
       texture.generateMipmaps=false;texture.minFilter=T.LinearFilter;return texture;
-    })),maskPromise,curtainMaskPromise]).then(async ([results,foliage,curtainMask])=>{
+    })),maskPromise,curtainMaskPromise,doorPromise]).then(async ([results,foliage,curtainMask,door])=>{
       const textures=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
-      if(disposed||textures.length!==2){textures.forEach(t=>t.dispose());foliage?.dispose();curtainMask?.dispose();if(!disposed){failures.add(id);console.warn('[Villa photo] décor indisponible',id);}return null;}
-      try{await Promise.all([...textures,...(foliage?[foliage]:[]),...(curtainMask?[curtainMask]:[])].map(prepare));}
-      catch{textures.forEach(t=>t.dispose());foliage?.dispose();curtainMask?.dispose();if(!disposed)failures.add(id);return null;}
-      if(disposed){textures.forEach(t=>t.dispose());foliage?.dispose();curtainMask?.dispose();return null;}
-      const entry={id,on:textures[0],off:textures[1],foliage,curtainMask,used:++serial};cache.set(id,entry);trim();return entry;
+      const extras=[foliage,curtainMask,door].filter(Boolean);
+      if(disposed||textures.length!==2){textures.forEach(t=>t.dispose());extras.forEach(t=>t.dispose());if(!disposed){failures.add(id);console.warn('[Villa photo] décor indisponible',id);}return null;}
+      try{await Promise.all([...textures,...extras].map(prepare));}
+      catch{textures.forEach(t=>t.dispose());extras.forEach(t=>t.dispose());if(!disposed)failures.add(id);return null;}
+      if(disposed){textures.forEach(t=>t.dispose());extras.forEach(t=>t.dispose());return null;}
+      const entry={id,on:textures[0],off:textures[1],foliage,curtainMask,door,used:++serial};cache.set(id,entry);trim();return entry;
     }).finally(()=>pending.delete(id));pending.set(id,promise);return promise;
   }
   function trim() {
     const protectedIds=new Set([current?.id,previous?.id,wanted]);
     for(const entry of [...cache.values()].sort((a,b)=>a.used-b.used)){
       if(cache.size<=4)break;if(protectedIds.has(entry.id))continue;
-      entry.on.dispose();entry.off.dispose();entry.foliage?.dispose();entry.curtainMask?.dispose();cache.delete(entry.id);
+      entry.on.dispose();entry.off.dispose();entry.foliage?.dispose();entry.curtainMask?.dispose();entry.door?.dispose();cache.delete(entry.id);
     }
   }
   function request(id) {
@@ -300,6 +347,10 @@ export function createVillaPhoto(renderer, { curtainReference = true, curtainMot
       if(photographed.sample)u.curtainSample.value.fromArray(photographed.sample);else u.curtainSample.value.set(0,0,0,0);
     }
     u.curtainMaskMap.value=entry.curtainMask||emptyWind;u.curtainMaskReady.value=entry.curtainMask?1:0;
+    // Porte de garage sectionnelle : retour moteur R.shades.porte (1 fermée .. 0 ouverte), planche <pièce>-door.jpg (vantail nettoyé + extérieur).
+    u.doorMap.value=entry.door||emptyWind;u.doorReady.value=entry.door&&def.door?1:0;
+    u.doorRect.value.fromArray(def.door?.rect||[0,0,0,0]);u.doorTrack.value.fromArray(def.door?.track||[0,0,0,0]);
+    u.door.value=def.door?clamp(R?.shades?.porte?.pos??1):1;
     u.curtainSway.value.fromArray(drapeState.sway);
     const active=entry.id===activeId;
     u.motorSpeeds.value.fromArray(active?dynamicsState.speeds:[0,0,0]);

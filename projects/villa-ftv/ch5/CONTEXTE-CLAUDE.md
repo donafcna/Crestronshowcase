@@ -1,5 +1,7 @@
 # VillaCrans — contexte pour Claude (lire en premier, économise les tokens)
 
+**v6.3.1 — GUI 1.0.232 (25/12/2026, non compilée ni déployée)** : lignes de familles de l'écran principal pilotées par `pilotages.moteurs` (`syncFamilyRows`), ligne « Porte de garage » (type `porte`, joins du moteur), libellé au singulier quand un seul moteur du type, sélecteur/presets de famille alignés, 3 lignes par page sur grand iPhone. Détail : CHANGELOG v6.3 / v6.3.1.
+
 ## 04/10/2026 — Config v2, phase 1 : schéma + `tools/check-config.mjs` (aucun build) — feuille de route : `docs/10_CONFIG_JSON_V2.md`
 - `villa_config.schema.json` **généré** par `tools/build-config-schema.py` (jamais à la main) ; `x-etat` actif / processeur / inutilisé / prévu.
   `"$schema"` en tête de `villa_config.json` (VS Code). `check-config.mjs` appelé par `deploy.ps1` (erreur = arrêt).

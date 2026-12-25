@@ -40,7 +40,10 @@
       "pieceParDefaut": null
     },
     "rechercheDescription": "Bouton Recherche (actions rapides, v6.2, js/quick-actions.js) a gauche d'Alarme : actif=false le retire ; suggestions=false masque le bloc Suggestions (les dernieres actions restent).",
-    "recherche": { "actif": true, "suggestions": true }
+    "recherche": {
+      "actif": true,
+      "suggestions": true
+    }
   },
   "valeursParDefaut": {
     "iconesDisponibles": {
@@ -2736,7 +2739,12 @@
       "Rideaux": "Curtains",
       "Sauna": "Sauna",
       "Hammam": "Hammam",
-      "Jeux": "Games"
+      "Jeux": "Games",
+      "Stores": "Blinds",
+      "Store": "Blind",
+      "Volet ext.": "Ext. shutter",
+      "Rideau": "Curtain",
+      "Store banne extérieur": "Exterior awning"
     },
     "es": {
       "Salon": "Salón",
@@ -2846,7 +2854,11 @@
       "Rideaux": "Cortinas",
       "Sauna": "Sauna",
       "Hammam": "Hammam",
-      "Jeux": "Juegos"
+      "Jeux": "Juegos",
+      "Stores": "Estores",
+      "Store": "Estor",
+      "Volet ext.": "Persiana ext.",
+      "Rideau": "Cortina"
     },
     "de": {
       "Salon": "Wohnzimmer",
@@ -2956,7 +2968,11 @@
       "Rideaux": "Vorhänge",
       "Sauna": "Sauna",
       "Hammam": "Hamam",
-      "Jeux": "Spiele"
+      "Jeux": "Spiele",
+      "Stores": "Rollos",
+      "Store": "Rollo",
+      "Volet ext.": "Rollladen außen",
+      "Rideau": "Vorhang"
     },
     "ru": {
       "Salon": "Гостиная",
@@ -3066,7 +3082,11 @@
       "Rideaux": "Шторы",
       "Sauna": "Сауна",
       "Hammam": "Хаммам",
-      "Jeux": "Игры"
+      "Jeux": "Игры",
+      "Stores": "Рулонные шторы",
+      "Store": "Рулонная штора",
+      "Volet ext.": "Наружная ставня",
+      "Rideau": "Штора"
     }
   },
   "contrat": {

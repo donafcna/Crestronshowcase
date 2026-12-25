@@ -889,8 +889,8 @@
             </div>
 
             <!-- Stores Rapides -->
-            <div id="iphone-shades-rows" style="display: flex; flex-direction: column; gap: 6px;">
-                <div class="shade-control-row">
+            <div id="iphone-shades-rows" data-famille-rows style="display: flex; flex-direction: column; gap: 6px;">
+                <div class="shade-control-row" data-famille-row="volets">
                     <span class="shade-label" data-tname="Volets Ext.">Volets Ext.</span>
                     <div style="display: flex; gap: 6px;">
                         <button class="shade-btn-mobile" onclick="pressDigital(61)">▲</button>
@@ -898,7 +898,7 @@
                         <button class="shade-btn-mobile" onclick="pressDigital(63)">▼</button>
                     </div>
                 </div>
-                <div class="shade-control-row">
+                <div class="shade-control-row" data-famille-row="rideaux">
                     <span class="shade-label" data-tname="Rideaux">Rideaux</span>
                     <div style="display: flex; gap: 6px;">
                         <button class="shade-btn-mobile" onclick="pressDigital(64)">▲</button>
@@ -907,7 +907,7 @@
                     </div>
                 </div>
                 <!-- Stores groupés (joins 67-69) : la ligne manquait sur smartphone, elle existe sur la dalle -->
-                <div class="shade-control-row">
+                <div class="shade-control-row" data-famille-row="stores">
                     <span class="shade-label">Stores</span>
                     <div style="display: flex; gap: 6px;">
                         <button class="shade-btn-mobile" onclick="pressDigital(67)">▲</button>
@@ -1062,9 +1062,9 @@
              que sur smartphone. -->
         <div id="motors-presets" style="padding: 10px 15px; border-top: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2);">
             <div class="famille-switch" role="tablist">
-                <button type="button" class="famille-btn actif" data-famille="volets" onclick="window.choisirFamilleMoteurs('volets')">Volet</button>
-                <button type="button" class="famille-btn" data-famille="rideaux" onclick="window.choisirFamilleMoteurs('rideaux')">Rideaux</button>
-                <button type="button" class="famille-btn" data-famille="stores" onclick="window.choisirFamilleMoteurs('stores')">Stores</button>
+                <button type="button" class="famille-btn actif" data-famille="volets" data-famille-label="volets" onclick="window.choisirFamilleMoteurs('volets')">Volets Ext.</button>
+                <button type="button" class="famille-btn" data-famille="rideaux" data-famille-label="rideaux" onclick="window.choisirFamilleMoteurs('rideaux')">Rideaux</button>
+                <button type="button" class="famille-btn" data-famille="stores" data-famille-label="stores" onclick="window.choisirFamilleMoteurs('stores')">Stores</button>
             </div>
             <div class="preset-famille-row">
                 <button type="button" class="preset-famille-btn" onclick="window.presetFamilleMoteurs('open')">Tout ouvrir</button>
@@ -3317,6 +3317,7 @@
                     document.querySelectorAll('[data-tname]').forEach(el => { el.textContent = villaTName(el.getAttribute('data-tname')); });
                 };
 
+                window.villaTranslateName = function (n) { return villaTName(n); };
                 function villaTName(name) {
                     const vc = window.villaConfig;
                     if (!vc || !name) return name;
@@ -4583,12 +4584,13 @@
             }
             if (raccourci.parentElement !== cont || cont.lastElementChild !== raccourci) cont.appendChild(raccourci);
         }
-        var PAR_PAGE = 2, page = 0;
+        var page = 0;
+        function parPage() { return window.innerHeight >= 780 ? 3 : 2; }   // v6.3.1 : les 3 familles tiennent sur le grand iPhone
         function lignesMoteurs() {
-            return [].slice.call(document.querySelectorAll('#iphone-shades-rows .shade-control-row'));
+            return [].slice.call(document.querySelectorAll('#iphone-shades-rows .shade-control-row:not([data-famille-hidden])'));
         }
         function rendrePage() {
-            var rows = lignesMoteurs(), nb = Math.max(1, Math.ceil(rows.length / PAR_PAGE));
+            var rows = lignesMoteurs(), PAR_PAGE = parPage(), nb = Math.max(1, Math.ceil(rows.length / PAR_PAGE));
             if (page > nb - 1) page = nb - 1; if (page < 0) page = 0;
             rows.forEach(function (r, i) { r.setAttribute('data-page-cachee', (Math.floor(i / PAR_PAGE) === page) ? '0' : '1'); });
             var pg = document.getElementById('moteurs-pager');

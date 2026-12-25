@@ -1,4 +1,5 @@
 window.villaConfigEmbedded = {
+  "$schema": "./villa_config.schema.json",
   "meta": {
     "projet": "Villa FTV",
     "integrateur": "Fréquence TV",
@@ -241,67 +242,19 @@ window.villaConfigEmbedded = {
         },
         "moteurs": {
           "actif": true,
-          "nombre": 12,
+          "nombre": 3,
           "liste": [
             {
-              "nom": "Volet ext. 1",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Volet ext.",
+              "type": "volet"
             },
             {
-              "nom": "Volet ext. 2",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Rideau",
+              "type": "rideau"
             },
             {
-              "nom": "Rideau ext. 1",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Rideau ext. 2",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 1",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Store banne extérieur",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 3",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 3",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 3",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 4",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 4",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 4",
-              "type": "store",
-              "lamelles": true
+              "nom": "Store",
+              "type": "store"
             }
           ]
         },
@@ -374,67 +327,15 @@ window.villaConfigEmbedded = {
         },
         "moteurs": {
           "actif": true,
-          "nombre": 12,
+          "nombre": 2,
           "liste": [
             {
-              "nom": "Volet ext. 1",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Volet ext.",
+              "type": "volet"
             },
             {
-              "nom": "Volet ext. 2",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 1",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Rideau ext. 2",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 1",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Store banne extérieur",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 3",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 3",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 3",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 4",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 4",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 4",
-              "type": "store",
-              "lamelles": true
+              "nom": "Store",
+              "type": "store"
             }
           ]
         },
@@ -507,67 +408,19 @@ window.villaConfigEmbedded = {
         },
         "moteurs": {
           "actif": true,
-          "nombre": 12,
+          "nombre": 3,
           "liste": [
             {
-              "nom": "Volet ext. 1",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Volet ext.",
+              "type": "volet"
             },
             {
-              "nom": "Volet ext. 2",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Rideau",
+              "type": "rideau"
             },
             {
-              "nom": "Rideau ext. 1",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Rideau ext. 2",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 1",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Store banne extérieur",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 3",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 3",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 3",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 4",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 4",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 4",
-              "type": "store",
-              "lamelles": true
+              "nom": "Store",
+              "type": "store"
             }
           ]
         },
@@ -640,67 +493,19 @@ window.villaConfigEmbedded = {
         },
         "moteurs": {
           "actif": true,
-          "nombre": 12,
+          "nombre": 3,
           "liste": [
             {
-              "nom": "Volet ext. 1",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Volet ext.",
+              "type": "volet"
             },
             {
-              "nom": "Volet ext. 2",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Rideau",
+              "type": "rideau"
             },
             {
-              "nom": "Rideau ext. 1",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Rideau ext. 2",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 1",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Store 2",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 3",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 3",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 3",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 4",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 4",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 4",
-              "type": "store",
-              "lamelles": true
+              "nom": "Store",
+              "type": "store"
             }
           ]
         },
@@ -773,67 +578,19 @@ window.villaConfigEmbedded = {
         },
         "moteurs": {
           "actif": true,
-          "nombre": 12,
+          "nombre": 3,
           "liste": [
             {
-              "nom": "Volet ext. 1",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Volet ext.",
+              "type": "volet"
             },
             {
-              "nom": "Volet ext. 2",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Rideau",
+              "type": "rideau"
             },
             {
-              "nom": "Rideau ext. 1",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Rideau ext. 2",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 1",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Store 2",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 3",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 3",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 3",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 4",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 4",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 4",
-              "type": "store",
-              "lamelles": true
+              "nom": "Store",
+              "type": "store"
             }
           ]
         },
@@ -906,67 +663,19 @@ window.villaConfigEmbedded = {
         },
         "moteurs": {
           "actif": true,
-          "nombre": 12,
+          "nombre": 3,
           "liste": [
             {
-              "nom": "Volet ext. 1",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Volet ext.",
+              "type": "volet"
             },
             {
-              "nom": "Volet ext. 2",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Rideau",
+              "type": "rideau"
             },
             {
-              "nom": "Rideau ext. 1",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Rideau ext. 2",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 1",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Store 2",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 3",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 3",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 3",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 4",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 4",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 4",
-              "type": "store",
-              "lamelles": true
+              "nom": "Store",
+              "type": "store"
             }
           ]
         },
@@ -1039,67 +748,19 @@ window.villaConfigEmbedded = {
         },
         "moteurs": {
           "actif": true,
-          "nombre": 12,
+          "nombre": 3,
           "liste": [
             {
-              "nom": "Volet ext. 1",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Volet ext.",
+              "type": "volet"
             },
             {
-              "nom": "Volet ext. 2",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Rideau",
+              "type": "rideau"
             },
             {
-              "nom": "Rideau ext. 1",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Rideau ext. 2",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 1",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Store 2",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 3",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 3",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 3",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 4",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 4",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 4",
-              "type": "store",
-              "lamelles": true
+              "nom": "Store",
+              "type": "store"
             }
           ]
         },
@@ -1171,70 +832,9 @@ window.villaConfigEmbedded = {
           }
         },
         "moteurs": {
-          "actif": true,
-          "nombre": 12,
-          "liste": [
-            {
-              "nom": "Volet ext. 1",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 2",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 1",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Rideau ext. 2",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 1",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Store 2",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 3",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 3",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 3",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 4",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 4",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 4",
-              "type": "store",
-              "lamelles": true
-            }
-          ]
+          "actif": false,
+          "nombre": 0,
+          "liste": []
         },
         "cvc": {
           "actif": true,
@@ -1305,67 +905,19 @@ window.villaConfigEmbedded = {
         },
         "moteurs": {
           "actif": true,
-          "nombre": 12,
+          "nombre": 3,
           "liste": [
             {
-              "nom": "Volet ext. 1",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Volet ext.",
+              "type": "volet"
             },
             {
-              "nom": "Volet ext. 2",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Rideau",
+              "type": "rideau"
             },
             {
-              "nom": "Rideau ext. 1",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Rideau ext. 2",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 1",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Store 2",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 3",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 3",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 3",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 4",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 4",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 4",
-              "type": "store",
-              "lamelles": true
+              "nom": "Store",
+              "type": "store"
             }
           ]
         },
@@ -1438,67 +990,19 @@ window.villaConfigEmbedded = {
         },
         "moteurs": {
           "actif": true,
-          "nombre": 12,
+          "nombre": 3,
           "liste": [
             {
-              "nom": "Volet ext. 1",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Volet ext.",
+              "type": "volet"
             },
             {
-              "nom": "Volet ext. 2",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Rideau",
+              "type": "rideau"
             },
             {
-              "nom": "Rideau ext. 1",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Rideau ext. 2",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 1",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Store 2",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 3",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 3",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 3",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 4",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 4",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 4",
-              "type": "store",
-              "lamelles": true
+              "nom": "Store",
+              "type": "store"
             }
           ]
         },
@@ -1571,67 +1075,19 @@ window.villaConfigEmbedded = {
         },
         "moteurs": {
           "actif": true,
-          "nombre": 12,
+          "nombre": 3,
           "liste": [
             {
-              "nom": "Volet ext. 1",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Volet ext.",
+              "type": "volet"
             },
             {
-              "nom": "Volet ext. 2",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Rideau",
+              "type": "rideau"
             },
             {
-              "nom": "Rideau ext. 1",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Rideau ext. 2",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 1",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Store 2",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 3",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 3",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 3",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 4",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 4",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 4",
-              "type": "store",
-              "lamelles": true
+              "nom": "Store",
+              "type": "store"
             }
           ]
         },
@@ -1703,70 +1159,9 @@ window.villaConfigEmbedded = {
           }
         },
         "moteurs": {
-          "actif": true,
-          "nombre": 12,
-          "liste": [
-            {
-              "nom": "Volet ext. 1",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 2",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 1",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Rideau ext. 2",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 1",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Store 2",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 3",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 3",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 3",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 4",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 4",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 4",
-              "type": "store",
-              "lamelles": true
-            }
-          ]
+          "actif": false,
+          "nombre": 0,
+          "liste": []
         },
         "cvc": {
           "actif": true,
@@ -1795,7 +1190,7 @@ window.villaConfigEmbedded = {
           "partitionsAlarme": 4
         },
         "audioVideo": {
-          "actif": true,
+          "actif": false,
           "sources": [
             1,
             2,
@@ -1836,70 +1231,9 @@ window.villaConfigEmbedded = {
           }
         },
         "moteurs": {
-          "actif": true,
-          "nombre": 12,
-          "liste": [
-            {
-              "nom": "Volet ext. 1",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 2",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 1",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Rideau ext. 2",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 1",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Store 2",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 3",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 3",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 3",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 4",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 4",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 4",
-              "type": "store",
-              "lamelles": true
-            }
-          ]
+          "actif": false,
+          "nombre": 0,
+          "liste": []
         },
         "cvc": {
           "actif": true,
@@ -1928,7 +1262,7 @@ window.villaConfigEmbedded = {
           "partitionsAlarme": 4
         },
         "audioVideo": {
-          "actif": true,
+          "actif": false,
           "sources": [
             1,
             2,
@@ -1986,67 +1320,15 @@ window.villaConfigEmbedded = {
         },
         "moteurs": {
           "actif": true,
-          "nombre": 12,
+          "nombre": 2,
           "liste": [
             {
-              "nom": "Volet ext. 1",
-              "type": "volet",
-              "lamelles": true
+              "nom": "Volet ext.",
+              "type": "volet"
             },
             {
-              "nom": "Volet ext. 2",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 1",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Rideau ext. 2",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 1",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Store banne extérieur",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 3",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 3",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 3",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 4",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 4",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 4",
-              "type": "store",
-              "lamelles": true
+              "nom": "Store",
+              "type": "store"
             }
           ]
         },
@@ -2119,67 +1401,11 @@ window.villaConfigEmbedded = {
         },
         "moteurs": {
           "actif": true,
-          "nombre": 12,
+          "nombre": 1,
           "liste": [
             {
-              "nom": "Volet ext. 1",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 2",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 1",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Rideau ext. 2",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 1",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Store 2",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 3",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 3",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 3",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 4",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 4",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 4",
-              "type": "store",
-              "lamelles": true
+              "nom": "Porte de garage",
+              "type": "porte"
             }
           ]
         },
@@ -2251,70 +1477,9 @@ window.villaConfigEmbedded = {
           }
         },
         "moteurs": {
-          "actif": true,
-          "nombre": 12,
-          "liste": [
-            {
-              "nom": "Volet ext. 1",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 2",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 1",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Rideau ext. 2",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 1",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Store 2",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 3",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 3",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 3",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 4",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 4",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 4",
-              "type": "store",
-              "lamelles": true
-            }
-          ]
+          "actif": false,
+          "nombre": 0,
+          "liste": []
         },
         "cvc": {
           "actif": true,
@@ -2384,70 +1549,9 @@ window.villaConfigEmbedded = {
           }
         },
         "moteurs": {
-          "actif": true,
-          "nombre": 12,
-          "liste": [
-            {
-              "nom": "Volet ext. 1",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 2",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 1",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Rideau ext. 2",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 1",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Store 2",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 3",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 3",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 3",
-              "type": "store",
-              "lamelles": true
-            },
-            {
-              "nom": "Volet ext. 4",
-              "type": "volet",
-              "lamelles": true
-            },
-            {
-              "nom": "Rideau ext. 4",
-              "type": "rideau",
-              "lamelles": false
-            },
-            {
-              "nom": "Store 4",
-              "type": "store",
-              "lamelles": true
-            }
-          ]
+          "actif": false,
+          "nombre": 0,
+          "liste": []
         },
         "cvc": {
           "actif": true,
@@ -2476,7 +1580,7 @@ window.villaConfigEmbedded = {
           "partitionsAlarme": 4
         },
         "audioVideo": {
-          "actif": true,
+          "actif": false,
           "sources": [
             1,
             2,
@@ -2593,9 +1697,15 @@ window.villaConfigEmbedded = {
       "Rideaux": "Curtains",
       "Sauna": "Sauna",
       "Hammam": "Hammam",
+      "Stores": "Blinds",
+      "Store": "Blind",
+      "Volet ext.": "Ext. shutter",
+      "Rideau": "Curtain",
+      "Store banne extérieur": "Exterior awning",
       "APPLE TV": "APPLE TV",
       "SKY Q": "SKY Q",
-      "SWISSCOM TV": "SWISSCOM TV"
+      "SWISSCOM TV": "SWISSCOM TV",
+      "Porte de garage": "Garage door"
     },
     "es": {
       "Salon": "Salón",
@@ -2700,9 +1810,14 @@ window.villaConfigEmbedded = {
       "Rideaux": "Cortinas",
       "Sauna": "Sauna",
       "Hammam": "Hammam",
+      "Stores": "Estores",
+      "Store": "Estor",
+      "Volet ext.": "Persiana ext.",
+      "Rideau": "Cortina",
       "APPLE TV": "APPLE TV",
       "SKY Q": "SKY Q",
-      "SWISSCOM TV": "SWISSCOM TV"
+      "SWISSCOM TV": "SWISSCOM TV",
+      "Porte de garage": "Puerta de garaje"
     },
     "de": {
       "Salon": "Wohnzimmer",
@@ -2807,9 +1922,14 @@ window.villaConfigEmbedded = {
       "Rideaux": "Vorhänge",
       "Sauna": "Sauna",
       "Hammam": "Hamam",
+      "Stores": "Rollos",
+      "Store": "Rollo",
+      "Volet ext.": "Rollladen außen",
+      "Rideau": "Vorhang",
       "APPLE TV": "APPLE TV",
       "SKY Q": "SKY Q",
-      "SWISSCOM TV": "SWISSCOM TV"
+      "SWISSCOM TV": "SWISSCOM TV",
+      "Porte de garage": "Garagentor"
     },
     "ru": {
       "Salon": "Гостиная",
@@ -2914,9 +2034,14 @@ window.villaConfigEmbedded = {
       "Rideaux": "Шторы",
       "Sauna": "Сауна",
       "Hammam": "Хаммам",
+      "Stores": "Рулонные шторы",
+      "Store": "Рулонная штора",
+      "Volet ext.": "Наружная ставня",
+      "Rideau": "Штора",
       "APPLE TV": "APPLE TV",
       "SKY Q": "SKY Q",
-      "SWISSCOM TV": "SWISSCOM TV"
+      "SWISSCOM TV": "SWISSCOM TV",
+      "Porte de garage": "Гаражные ворота"
     }
   },
   "contrat": {

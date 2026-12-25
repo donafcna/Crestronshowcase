@@ -36,17 +36,71 @@
     const u=cfg.side==='left'?end:start,l=xy(project(q,u,0)),r=xy(project(q,u,1));
     return out+`<path d="M${l}L${r}" stroke="#3d3024" stroke-opacity=".25" stroke-width="2"/>`;
   }
+  // Rideau à chariots (même modèle que la Villa Gemini) : dix plis portés par des chariots,
+  // déploiement depuis le bord d'attaque, ourlet lesté en retard, repos stable. Chargé à la
+  // demande ; sans lui, l'ancien panneau à largeur variable sert de secours.
+  let drapeLib=null;
+  import('/plan3d/curtain-reference.js?v=2026-12-25-drape-3').then(m=>{drapeLib=m;}).catch(()=>{drapeLib=false;});
+  const drapes={},PLEATS=10,SUB=3;
+  function pleatUnits(st,level){
+    // Position des chariots (0 = paquet, 1 = course complète), cisaillée par le retard de l'ourlet.
+    const head=st.rows[0],row=st.rows[level],cH=Math.min(1,Math.max(0,head+(row-head)*.3));
+    const headWidth=st.carriers[PLEATS-1],widthH=drapeLib.panelWidth(cH),scale=widthH/Math.max(1e-4,headWidth);
+    const u=[0];for(let k=0;k<PLEATS;k++)u.push(Math.min(1,Math.max(0,(st.carriers[k]*scale-.075)/.44)));
+    return u;
+  }
   function renderCurtain(el,id,p){
     const cfg=CURTAINS[id],q=cfg.quad.map(([x,y])=>[x/16.72,y/9.41]);
-    if(!el.dataset.textured){
-      const key='curtain-travel-'+id;
-      el.innerHTML=`<defs><clipPath id="${key}"><polygon data-curtain-travel/></clipPath></defs><g clip-path="url(#${key})">${curtain(id,1)}</g><path data-curtain-edge fill="none" stroke="#3d3024" stroke-opacity=".25" stroke-width="2"/>`;
-      el.dataset.textured='true';
+    if(!drapeLib){
+      if(!el.dataset.textured){
+        const key='curtain-travel-'+id;
+        el.innerHTML=`<defs><clipPath id="${key}"><polygon data-curtain-travel/></clipPath></defs><g clip-path="url(#${key})">${curtain(id,1)}</g><path data-curtain-edge fill="none" stroke="#3d3024" stroke-opacity=".25" stroke-width="2"/>`;
+        el.dataset.textured='true';
+      }
+      const a=cfg.side==='left'?0:1-p,b=cfg.side==='left'?p:1;
+      el.querySelector('[data-curtain-travel]').setAttribute('points',points([project(q,a,0),project(q,b,0),project(q,b,1),project(q,a,1)]));
+      const u=cfg.side==='left'?b:a;
+      el.querySelector('[data-curtain-edge]').setAttribute('d',p>0?'M'+xy(project(q,u,0))+'L'+xy(project(q,u,1)):'');
+      return;
     }
-    const a=cfg.side==='left'?0:1-p,b=cfg.side==='left'?p:1;
-    el.querySelector('[data-curtain-travel]').setAttribute('points',points([project(q,a,0),project(q,b,0),project(q,b,1),project(q,a,1)]));
-    const u=cfg.side==='left'?b:a;
-    el.querySelector('[data-curtain-edge]').setAttribute('d',p>0?'M'+xy(project(q,u,0))+'L'+xy(project(q,u,1)):'');
+    let d=drapes[id];
+    if(!d||d.el!==el||el.dataset.textured!=='pleats'){
+      const [tx,ty,tw,th]=cfg.texture;let html='<defs>';
+      for(let n=0;n<PLEATS*SUB;n++)html+=`<clipPath id="pleat-${id}-${n}"><polygon/></clipPath>`;
+      html+='</defs>';
+      for(let n=0;n<PLEATS*SUB;n++)html+=`<g data-pleat="${n}" clip-path="url(#pleat-${id}-${n})"><svg x="0" y="0" width="1" height="1" viewBox="${tx+(n%6)*tw/6} ${ty} ${tw/6} ${th}" preserveAspectRatio="none"><image href="assets/original/room-${id}.webp" width="1672" height="941"/></svg><polygon data-valley fill="#1a140d"/></g>`;
+      html+='<path data-curtain-edge fill="none" stroke="#3d3024" stroke-opacity=".25" stroke-width="2"/>';
+      el.innerHTML=html;el.dataset.textured='pleats';
+      d=drapes[id]={el,drape:drapeLib.createCurtainDrape(),ts:null,p,raf:0};
+      d.drape.restart(p);
+    }
+    const now=performance.now(),dt=d.ts===null?0:(now-d.ts)/1000;d.ts=now;d.p=p;
+    const st=dt>0?d.drape.advance(p,dt,!matchMedia('(prefers-reduced-motion: reduce)').matches):d.drape.state();
+    const top=pleatUnits(st,0),mid=pleatUnits(st,6),bot=pleatUnits(st,12);
+    const map=u=>cfg.side==='left'?u:1-u;
+    const groups=el.querySelectorAll('[data-pleat]'),clips=el.querySelectorAll('clipPath polygon');
+    for(let k=0;k<PLEATS;k++){
+      for(let j=0;j<SUB;j++){
+        const n=k*SUB+j,f0=j/SUB,f1=(j+1)/SUB;
+        const aT=map(top[k]+(top[k+1]-top[k])*f0),bT=map(top[k]+(top[k+1]-top[k])*f1);
+        const aM=map(mid[k]+(mid[k+1]-mid[k])*f0),bM=map(mid[k]+(mid[k+1]-mid[k])*f1);
+        const aB=map(bot[k]+(bot[k+1]-bot[k])*f0),bB=map(bot[k]+(bot[k+1]-bot[k])*f1);
+        const poly=[project(q,aT,0),project(q,bT,0),project(q,bM,.5),project(q,bB,1),project(q,aB,1),project(q,aM,.5)].map(xy);
+        const g=groups[n],visible=Math.abs(bT-aT)>1e-4||Math.abs(bB-aB)>1e-4;
+        g.style.display=visible?'':'none';if(!visible)continue;
+        clips[n].setAttribute('points',poly.map(v=>v.join(',')).join(' '));
+        const xs=poly.map(v=>v[0]),ys=poly.map(v=>v[1]),left=Math.min(...xs),topY=Math.min(...ys),w=Math.max(...xs)-left,h=Math.max(...ys)-topY;
+        const svg=g.firstElementChild;svg.setAttribute('x',left);svg.setAttribute('y',topY);svg.setAttribute('width',w+1);svg.setAttribute('height',h+1);
+        // Vallée du pli : plus sombre au centre d'un pli comprimé, détendue après relâchement.
+        const valley=g.querySelector('[data-valley]');valley.setAttribute('points',poly.map(v=>v.join(',')).join(' '));
+        valley.setAttribute('opacity',(j===1?.16:.05)*st.folds[k]+.02);
+      }
+    }
+    const lead=map(top[PLEATS]),leadB=map(bot[PLEATS]);
+    el.querySelector('[data-curtain-edge]').setAttribute('d',top[PLEATS]>.002?'M'+xy(project(q,lead,0))+'L'+xy(project(q,leadB,1)):'');
+    // Le tissu finit de se poser après l'arrêt du moteur : quelques images de plus, puis repos.
+    cancelAnimationFrame(d.raf);
+    if(st.energy>1e-4)d.raf=requestAnimationFrame(()=>{if(drapes[id]===d&&el.isConnected)renderCurtain(el,id,d.p);});
   }
   function project(q,u,v){
     const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1;
@@ -55,19 +109,55 @@
   }
   function quad(rect,clip){const nums=[...clip.matchAll(/([\d.]+)%?\s+([\d.]+)%?/g)].map(m=>[+m[1],+m[2]]);return nums.map(([x,y])=>[rect[0]+rect[2]*x/100,rect[1]+rect[3]*y/100]);}
   function panel(q,a,b){const gap=.003;return [lerp(q[0],q[1],a+gap),lerp(q[0],q[1],b-gap),lerp(q[3],q[2],b-gap),lerp(q[3],q[2],a+gap)];}
+  // Store bateau et blackout : tissu texturé dans le plan du vitrage, plis gagnés
+  // à la remontée (bateau), barre de lest et ombre portée. Hauteur de section d'un
+  // bateau réel : ~1/5 de la course ; chaque section repliée forme une boucle.
+  const ROMAN_SECTION=.2, ROMAN_LOOP=.046;
+  function band(q,a,b){return points([project(q,0,a),project(q,1,a),project(q,1,b),project(q,0,b)]);}
   function cloth(q,p,type,key){
     if(p<=0)return '';
-    const bottom=[project(q,0,p),project(q,1,p)];
-    let out=`<polygon points="${points([q[0],q[1],bottom[1],bottom[0]])}" fill="url(#${key}-cloth)"/>`;
-    out+=`<polygon points="${points([q[0],q[1],bottom[1],bottom[0]])}" fill="url(#shade-weave)" opacity=".16"/>`;
-    // Pliures en perspective et paquet de plis qui s'accumule à la remontée.
+    const fabric=`url(#${key}-fabric)`;
+    let out='';
     if(type==='roman'){
-      for(let f=.16;f<p-.035;f+=.16){const l=xy(project(q,0,f)),r=xy(project(q,1,f));out+=`<path d="M${l} Q${(l[0]+r[0])/2},${(l[1]+r[1])/2+3} ${r}" fill="none" stroke="#655b4c" stroke-opacity=".24" stroke-width="2"/>`;}
-      const folds=Math.ceil((1-p)*5);
-      for(let n=0;n<folds;n++){const f=Math.max(.002,p-n*.012),l=xy(project(q,0,f)),r=xy(project(q,1,f));out+=`<path d="M${l} L${r}" stroke="#b3a58e" stroke-width="5"/><path d="M${l[0]},${l[1]+2} L${r[0]},${r[1]+2}" stroke="#776b58" stroke-opacity=".45" stroke-width="1"/>`;}
+      const gathered=(1-p)/ROMAN_SECTION;                        // sections déjà repliées (fractionnaire)
+      const loops=Math.floor(gathered), partial=gathered-loops;
+      const stackTop=Math.max(0,p-loops*ROMAN_LOOP-partial*ROMAN_LOOP*.8);
+      // Pan tendu : tissu, lumière traversante, creux de chaque baguette.
+      out+=`<polygon points="${band(q,0,stackTop)}" fill="${fabric}"/><polygon points="${band(q,0,stackTop)}" fill="url(#${key}-light)"/>`;
+      for(let f=ROMAN_SECTION;f<stackTop-.02;f+=ROMAN_SECTION){
+        const l=xy(project(q,0,f)),r=xy(project(q,1,f)),m=[(l[0]+r[0])/2,(l[1]+r[1])/2+2.5];
+        out+=`<path d="M${l} Q${m} ${r}" fill="none" stroke="#5a4f40" stroke-opacity=".22" stroke-width="2.2"/><path d="M${l[0]},${l[1]-1.6} Q${m[0]},${m[1]-1.6} ${r[0]},${r[1]-1.6}" fill="none" stroke="#fff6e6" stroke-opacity=".28" stroke-width="1.4"/>`;
+      }
+      // Paquet de plis : boucles empilées sous le pan, la plus récente en cours de formation.
+      let v=stackTop;
+      for(let n=loops;n>=0;n--){
+        const h=n===loops?ROMAN_LOOP*partial*.8:ROMAN_LOOP; if(h<.002)continue;
+        out+=`<polygon points="${band(q,v,v+h)}" fill="${fabric}"/><polygon points="${band(q,v,v+h)}" fill="url(#${key}-loop)"/>`;
+        v+=h;
+      }
+      const bl=xy(project(q,0,p)),br=xy(project(q,1,p));
+      out+=`<path d="M${bl[0]},${bl[1]+3} L${br[0]},${br[1]+3}" stroke="#141109" stroke-opacity=".38" stroke-width="7"/><path d="M${bl} L${br}" stroke="#8a7c66" stroke-width="2.6"/><path d="M${bl[0]},${bl[1]-1} L${br[0]},${br[1]-1}" stroke="#f3e9d6" stroke-opacity=".55" stroke-width=".9"/>`;
+      return out;
     }
-    const l=xy(bottom[0]),r=xy(bottom[1]);
-    return out+`<path d="M${l[0]},${l[1]+2} L${r[0]},${r[1]+2}" stroke="#181610" stroke-opacity=".3" stroke-width="5"/><path d="M${l} L${r}" stroke="${type==='roman'?'#a99b83':'#797267'}" stroke-width="2.4"/>`;
+    // Blackout : toile opaque lisse, légère ondulation verticale, barre de lest aluminium.
+    out+=`<polygon points="${band(q,0,p)}" fill="${fabric}"/><polygon points="${band(q,0,p)}" fill="url(#${key}-ripple)"/><polygon points="${band(q,0,Math.min(p,.06))}" fill="url(#${key}-cassette)"/>`;
+    const bl=xy(project(q,0,p)),br=xy(project(q,1,p));
+    out+=`<path d="M${bl[0]},${bl[1]+4} L${br[0]},${br[1]+4}" stroke="#0e0c08" stroke-opacity=".34" stroke-width="7"/><path d="M${bl} L${br}" stroke="url(#${key}-bar)" stroke-width="4.2"/><path d="M${bl[0]},${bl[1]-1.4} L${br[0]},${br[1]-1.4}" stroke="#ffffff" stroke-opacity=".32" stroke-width=".8"/>`;
+    return out;
+  }
+  function fabricDefs(key,type){
+    const img=type==='roman'?'assets/textile/roman-linen.png':'assets/textile/blackout-twill.png',size=type==='roman'?34:28;
+    let d=`<pattern id="${key}-fabric" width="${size}" height="${size}" patternUnits="userSpaceOnUse"><image href="${img}" width="${size}" height="${size}" preserveAspectRatio="none"/></pattern>`;
+    if(type==='roman'){
+      d+=`<linearGradient id="${key}-light" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#2a2218" stop-opacity=".30"/><stop offset=".08" stop-color="#6b5a44" stop-opacity=".10"/><stop offset=".5" stop-color="#6b5a44" stop-opacity=".04"/><stop offset=".92" stop-color="#6b5a44" stop-opacity=".12"/><stop offset="1" stop-color="#2a2218" stop-opacity=".32"/></linearGradient>`;
+      d+=`<linearGradient id="${key}-loop" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#000" stop-opacity=".36"/><stop offset=".22" stop-color="#fff6e4" stop-opacity=".16"/><stop offset=".55" stop-color="#fff6e4" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".46"/></linearGradient>`;
+    }else{
+      const stops=[];for(let i=0;i<=16;i++){const t=i/16,w=Math.sin(t*Math.PI*5.5)*.5+Math.sin(t*Math.PI*2.3+1)*.5;stops.push(`<stop offset="${t}" stop-color="${w>0?'#ffffff':'#000000'}" stop-opacity="${(Math.abs(w)*.11+(i===0||i===16?.2:0)).toFixed(3)}"/>`);}
+      d+=`<linearGradient id="${key}-ripple" x1="0" y1="0" x2="1" y2="0">${stops.join('')}</linearGradient>`;
+      d+=`<linearGradient id="${key}-cassette" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#000" stop-opacity=".34"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>`;
+      d+=`<linearGradient id="${key}-bar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9d6cf"/><stop offset=".45" stop-color="#8f8a82"/><stop offset="1" stop-color="#3b3833"/></linearGradient>`;
+    }
+    return d;
   }
   function build(root,id,rect,clip,foreground){
     root.innerHTML='';root.dataset.sceneRoom=id;
@@ -90,7 +180,7 @@
     root._shadePanels=PHOTO_PANES[id]?PHOTO_PANES[id].map(pane=>pane.map(([x,y])=>[x/16.72,y/9.41])):stops.slice(0,-1).map((a,i)=>panel(q,a,stops[i+1]));
     for(const type of (CURTAINS[id]?['roman','blackout']:['blackout','roman'])){
       const key='shade-'+type;
-      svg.querySelector('defs').insertAdjacentHTML('beforeend',`<linearGradient id="${key}-cloth" x1="0" y1="0" x2="1" y2="0"><stop stop-color="${type==='roman'?'#a99b83':'#655f56'}"/><stop offset=".08" stop-color="${type==='roman'?'#d2c5ab':'#8b8274'}"/><stop offset=".55" stop-color="${type==='roman'?'#c3b69c':'#7d7569'}"/><stop offset="1" stop-color="${type==='roman'?'#b1a388':'#5d574f'}"/></linearGradient>`);
+      svg.querySelector('defs').insertAdjacentHTML('beforeend',fabricDefs(key,type));
       const g=document.createElementNS(NS,'g');g.dataset.shade=type;g.setAttribute('mask','url(#shade-foreground)');svg.appendChild(g);
     }root.appendChild(svg);
   }

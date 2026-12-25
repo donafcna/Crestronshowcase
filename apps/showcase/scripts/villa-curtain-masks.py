@@ -29,7 +29,7 @@ ROOMS={
  'invites': {'zone':[300,185,800,700], 'objects':[
     {'name':'canape','rect':[85,545,505,805],'pts':[[300,650],[200,700],[420,620],[150,760]]},
     {'name':'table','rect':[545,640,795,765],'pts':[[670,720],[600,700]]},
-    {'name':'plante','rect':[585,535,755,675],'pts':[[665,640],[640,580],[700,560]]},
+    {'name':'plante','rect':[585,535,755,675],'pts':[[665,640],[640,580],[700,560]],'vase_from':603},
     {'name':'lit','rect':[0,750,1300,941],'pts':[[600,850],[300,880],[900,900]]}]},
  'poolhouse': {'zone':[110,200,840,665], 'objects':[
     {'name':'lampe','rect':[35,365,135,540],'pts':[[85,450],[85,400]]},
@@ -64,9 +64,21 @@ for key in only:
         m=np.load(f)
         # Fill seams and small holes inside an object (cushion piping, dark folds) ; keep its outline.
         from scipy import ndimage
-        m=ndimage.binary_closing(m,structure=np.ones((7,7)))
-        m=ndimage.binary_fill_holes(m)
-        m=ndimage.binary_opening(m,structure=np.ones((3,3)))
+        if o['name']=='plante':
+            # Plante : pas de remplissage (le jardin ou le mur entre les branches n'est pas la plante).
+            # Feuillage = pixels verdâtres dans le blob SAM dilaté ; le vase = blob SAM sous le haut du vase.
+            rgb=np.array(im).astype(int); R,G,B=rgb[...,0],rgb[...,1],rgb[...,2]
+            green=(G>=R-4)&(G>=B+5)&(np.maximum(R,np.maximum(G,B))<215)&(np.maximum(R,np.maximum(G,B))>48)
+            area=ndimage.binary_dilation(m,iterations=2)
+            x1,y1,x2,y2=o['rect']; vase_from=o.get('vase_from',y1+int(.6*(y2-y1)))
+            vase=m.copy(); vase[:vase_from]=False
+            vase=ndimage.binary_fill_holes(ndimage.binary_closing(vase,structure=np.ones((7,7))))
+            m=(green&area)|vase
+            m=ndimage.binary_closing(m,structure=np.ones((3,3)))
+        else:
+            m=ndimage.binary_closing(m,structure=np.ones((7,7)))
+            m=ndimage.binary_fill_holes(m)
+            m=ndimage.binary_opening(m,structure=np.ones((3,3)))
         total|=m
     mask=Image.fromarray((total*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(.8))
     mask.save(f'{OUT}/{key}-curtain-mask.png',optimize=True)

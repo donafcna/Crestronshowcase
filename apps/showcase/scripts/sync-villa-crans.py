@@ -99,6 +99,26 @@ def strip_admin_monitors_js(src: Path, dest: Path) -> None:
     dest.write_text(txt, encoding="utf-8")
 
 
+# Cohérence vitrine / photos (demande de Donatien du 25/12/2026) : pas d'onglet Source sans écran
+# (12 Piscine & Spa, 13 Sauna & Hammam, 17 Local technique) ; le Garage n'a qu'une porte sectionnelle motorisée.
+SHOWCASE_PILOTAGES = {12: {"audioVideo": False}, 13: {"audioVideo": False}, 17: {"audioVideo": False}}
+def _moteurs(*items):
+    liste = [{"nom": n, "type": t} for n, t in items]
+    return {"actif": bool(liste), "nombre": len(liste), "liste": liste}
+
+V, S = ("Volet ext.", "volet"), ("Store", "store")
+R1, R2 = ("Rideau", "rideau"), ("Rideau", "rideau")   # paire de panneaux = un moteur, libellé au singulier (demande Donatien)
+# Un moteur par élément visible sur la photo de la pièce (cohérence fond photo <-> GUI) :
+# volet + store sur chaque baie, rideau simple ou paire selon la photo, rien dans les pièces sans fenêtre.
+SHOWCASE_MOTEURS = {
+    1: _moteurs(V, R2, S), 2: _moteurs(V, S), 3: _moteurs(V, R1, S), 4: _moteurs(V, R1, S),
+    5: _moteurs(V, R2, S), 6: _moteurs(V, R2, S), 7: _moteurs(V, R1, S), 8: _moteurs(),
+    9: _moteurs(V, R2, S), 10: _moteurs(V, R2, S), 11: _moteurs(V, R1, S), 12: _moteurs(),
+    13: _moteurs(), 14: _moteurs(V, S), 15: _moteurs(("Porte de garage", "porte")), 16: _moteurs(), 17: _moteurs(),
+}
+GARAGE_DOOR_NAMES = {"en": "Garage door", "de": "Garagentor", "es": "Puerta de garaje", "ru": "Гаражные ворота"}
+
+
 def clean_config(src: Path) -> dict:
     c = json.loads(src.read_text(encoding="utf-8"))
     c["meta"]["version"] = c["meta"].get("version", "1.0.0") + "-showcase"
@@ -135,12 +155,19 @@ def clean_config(src: Path) -> dict:
             m['lamelles'] = m.get('type') in ('volet', 'store')
         for k in ("moteurs", "cvc", "controlesGeneraux", "audioVideo"):
             pl[k]["actif"] = True
+        # Cohérence avec les photos de la vitrine (25/12/2026) : pas de sources sans écran, pas de moteurs sans baie.
+        for k, actif in SHOWCASE_PILOTAGES.get(p["id"], {}).items():
+            pl[k]["actif"] = actif
+        if p["id"] in SHOWCASE_MOTEURS:
+            pl["moteurs"] = copy.deepcopy(SHOWCASE_MOTEURS[p["id"]])
     for lang, d in c.get("traductions", {}).items():
         for k in list(d):
             if any(t in k.lower() or t in str(d[k]).lower() for t in TEST_TERMS):
                 del d[k]
         for s in SOURCES:
             d.setdefault(s["nom"], s["nom"])
+        if lang in GARAGE_DOOR_NAMES:
+            d["Porte de garage"] = GARAGE_DOOR_NAMES[lang]
     return c
 
 

@@ -19,7 +19,8 @@
   var COLORS = {
     volet:  { stroke: '#00b4c5', fill: 'rgba(0, 180, 197, 0.45)' },
     rideau: { stroke: '#38bdf8', fill: 'rgba(56, 189, 248, 0.6)' },
-    store:  { stroke: '#a7f3d0', fill: 'rgba(167, 243, 208, 0.5)' }
+    store:  { stroke: '#a7f3d0', fill: 'rgba(167, 243, 208, 0.5)' },
+    porte:  { stroke: '#f5b86b', fill: 'rgba(245, 184, 107, 0.5)' }   // v6.3 : porte de garage sectionnelle
   };
   var T = {
     fr: { cw: 'Lamelles sens horaire', stop: 'Arrêt lamelles', ccw: 'Lamelles sens antihoraire', up: 'Monter', mstop: 'Arrêt', down: 'Descendre', open: 'Ouvrir', close: 'Fermer', prev: 'Moteurs précédents', next: 'Moteurs suivants' },
@@ -49,8 +50,9 @@
   }
   function kindOf(item) {
     var t = String((item && item.type) || '').toLowerCase();
-    if (t === 'volet' || t === 'rideau' || t === 'store') return t;
+    if (t === 'volet' || t === 'rideau' || t === 'store' || t === 'porte') return t;
     var n = String((item && item.nom) || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    if (/garage|portail|sectionnel|gate/.test(n)) return 'porte';
     return /rideau|curtain|vorhang|cortina/.test(n) ? 'rideau' : /store|blind|jalousie/.test(n) ? 'store' : 'volet';
   }
   function tName(n) { return typeof window.villaTranslateName === 'function' ? window.villaTranslateName(n) : n; }
@@ -91,6 +93,11 @@
       g.appendChild(el('line', { x1: 6, y1: 5, x2: 6, y2: 20, stroke: 'rgba(255,255,255,0.3)', 'stroke-width': 0.7 }));
       g.appendChild(el('rect', { id: 'curtain-right-' + m.i, x: 16, y: 5, width: 4, height: 15, fill: col.fill, class: 'mc-fill', style: 'transition: width 1.5s ease-in-out, x 1.5s ease-in-out;' }));
       g.appendChild(el('line', { x1: 18, y1: 5, x2: 18, y2: 20, stroke: 'rgba(255,255,255,0.3)', 'stroke-width': 0.7 }));
+    } else if (m.type === 'porte') {
+      // Porte sectionnelle : quatre panneaux qui remontent dans le rail ; le rectangle se vide par le haut.
+      g.appendChild(el('rect', { id: 'blind-slats-' + m.i, x: 4, y: 4, width: 16, height: 16, fill: col.fill, class: 'mc-fill', style: 'transition: height 1.5s ease-in-out; height: 16px;' }));
+      [8, 12, 16].forEach(function (y) { g.appendChild(el('line', { x1: 4, y1: y, x2: 20, y2: y, stroke: 'rgba(0,0,0,0.35)', 'stroke-width': 0.9 })); });
+      g.appendChild(el('rect', { x: 10.5, y: 13.5, width: 3, height: 1.2, rx: .4, fill: 'rgba(255,255,255,0.55)' }));
     } else {
       g.appendChild(el('rect', { id: 'blind-slats-' + m.i, x: 4, y: 4, width: 16, height: 16, fill: col.fill, class: 'mc-fill', style: 'transition: height 1.5s ease-in-out; height: 8px;' }));
       [7, 10, 13, 16, 19].forEach(function (y) { g.appendChild(el('line', { x1: 4, y1: y, x2: 20, y2: y, stroke: 'rgba(255,255,255,0.2)', 'stroke-width': 0.7 })); });
@@ -212,8 +219,8 @@
     var ctr = document.createElement('div'); ctr.className = 'mc-controls';
     var row = document.createElement('div'); row.className = 'mc-row mc-move';
     row.appendChild(motorIcon(m));
-    var cur = m.type === 'rideau';
-    [['up', '▲', cur ? 'open' : 'up'], ['stop', '■', 'mstop'], ['down', '▼', cur ? 'close' : 'down']].forEach(function (x, k) {
+    var cur = m.type === 'rideau', door = m.type === 'porte';
+    [['up', '▲', cur || door ? 'open' : 'up'], ['stop', '■', 'mstop'], ['down', '▼', cur || door ? 'close' : 'down']].forEach(function (x, k) {
       var hc = ['mc-btn'];
       if (cur && k === 0) hc.push('curtain-open'); if (cur && k === 2) hc.push('curtain-close');
       row.appendChild(button({ join: moveJoin(m.i, k), label: (cur && k !== 1) ? '' : x[1], aria: d[x[2]], hostClass: hc,
@@ -316,8 +323,79 @@
     list.forEach(function (m) { box.appendChild(card(m)); });
     relayout();
   }
+  // ---------- Lignes de familles de l'écran principal (v6.3) ----------
+  // Volets Ext. / Rideaux / Stores n'apparaissent que si la pièce possède un moteur du type ;
+  // une porte de garage (type 'porte') reçoit sa propre ligne Ouvrir / Arrêter / Fermer sur ses joins.
+  function setRowHidden(row, hide) {
+    // Les lignes de la dalle portent un display:flex en ligne : l'attribut hidden ne suffit pas.
+    if (hide) { if (!row.hasAttribute('data-famille-display')) row.setAttribute('data-famille-display', row.style.display || ''); row.style.display = 'none'; row.setAttribute('data-famille-hidden', '1'); }
+    else if (row.hasAttribute('data-famille-hidden')) { row.style.display = row.getAttribute('data-famille-display') || ''; row.removeAttribute('data-famille-hidden'); }
+  }
+  function syncFamilyRows() {
+    var rows = document.querySelectorAll('[data-famille-row]'); if (!rows.length) return;
+    var list = motorsOf(currentRoomId()), present = {};
+    list.forEach(function (m) { present[m.type] = true; });
+    var any = list.length > 0;
+    var tr = window.villaTranslateName || function (n) { return n; };
+    rows.forEach(function (row) {
+      var f = row.getAttribute('data-famille-row');
+      if (f === 'porte') return;
+      var type = f === 'volets' ? 'volet' : f === 'rideaux' ? 'rideau' : 'store';
+      // Sans configuration de moteurs, l'historique s'applique : les trois familles restent visibles.
+      setRowHidden(row, any && !present[type]);
+      // v6.3.1 : un seul moteur du type dans la pièce -> la ligne porte son nom (singulier : « Store », « Rideau »,
+      // « Volet ext. ») ; plusieurs -> le pluriel de la famille. Les clés françaises passent par la table de traductions.
+      var ofType = list.filter(function (m) { return m.type === type; });
+      var text = ofType.length === 1 ? tr(ofType[0].nom.replace(/\s+\d+$/, '')) : tr({ volet: 'Volets Ext.', rideau: 'Rideaux', store: 'Stores' }[type]);
+      var label = row.querySelector('.shade-label') || row.querySelector('span');
+      if (label && ofType.length) {
+        var nodes = Array.prototype.filter.call(label.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+        var node = nodes[nodes.length - 1];
+        if (!node) { node = document.createTextNode(''); label.appendChild(node); }
+        if (node.textContent.trim() !== text) node.textContent = (node.textContent.match(/^\s*/) || [''])[0] + text + (node.textContent.match(/\s*$/) || [''])[0];
+        label.removeAttribute('data-tname');
+      }
+      // Sélecteur / blocs de presets par famille de la fenêtre Moteurs : même libellé, masqués si la famille est absente.
+      document.querySelectorAll('[data-famille-label="' + f + '"]').forEach(function (el) {
+        if (ofType.length && el.textContent.trim() !== text) el.textContent = text;
+        var block = el.closest('.famille-btn') || (el.parentElement && el.parentElement.parentElement);
+        if (block) setRowHidden(block, any && !present[type]);
+      });
+    });
+    var doors = list.filter(function (m) { return m.type === 'porte'; });
+    var host = document.querySelector('[data-famille-rows]');
+    var existing = document.querySelectorAll('[data-famille-row="porte"]');
+    var sig = doors.map(function (m) { return m.i + ':' + m.nom; }).join('|') + '|' + lang();
+    if (existing.length && existing[0].getAttribute('data-sig') === sig) return;
+    existing.forEach(function (e) { e.remove(); });
+    if (!doors.length || !host) return;
+    var model = document.querySelector('[data-famille-row="volets"]'); if (!model) return;
+    var last = Array.prototype.slice.call(host.querySelectorAll('[data-famille-row]')).pop() || model;
+    doors.forEach(function (m) {
+      var row = model.cloneNode(true), d = dict();
+      setRowHidden(row, false); row.setAttribute('data-famille-row', 'porte'); row.setAttribute('data-sig', sig); row.removeAttribute('data-page-cachee');
+      var label = row.querySelector('.shade-label, span');
+      if (label) {
+        label.textContent = ''; label.removeAttribute('data-tname'); label.style.whiteSpace = 'nowrap';
+        if (!MOBILE) { var ic = motorIcon(m); ic.setAttribute('width', '42'); ic.setAttribute('height', '42'); ic.classList.remove('mc-icon'); ic.style.cssText = 'margin-right:4px;flex-shrink:0;'; label.appendChild(ic); }
+        label.appendChild(document.createTextNode(m.nom));
+      }
+      var holder = row.querySelector('div'); if (!holder) return;
+      holder.innerHTML = '';
+      [['up', '▲', 'open'], ['stop', '■', 'mstop'], ['down', '▼', 'close']].forEach(function (x, k) {
+        var b = button({ join: moveJoin(m.i, k), label: x[1], aria: d[x[2]], hostClass: MOBILE ? [] : ['btn-motor-' + x[0]],
+          onPress: function () { var s = document.getElementById('blind-slats-' + m.i); if (s) { s.style.transition = x[0] === 'stop' ? 'none' : 'height 1.5s ease-in-out'; if (x[0] !== 'stop') s.style.height = (x[0] === 'up' ? 0 : 16) + 'px'; } } });
+        if (!MOBILE) b.setAttribute('customStyle', 'width: 50px; height: 40px; margin: 0;');
+        holder.appendChild(b);
+      });
+      last.insertAdjacentElement('afterend', row); last = row;
+    });
+    if (typeof window.rendrePageMoteurs === 'function') window.rendrePageMoteurs();
+  }
+
   window.VillaMotors = {
     render: function () { render(true); },
+    syncFamilyRows: syncFamilyRows,
     relayout: relayout,
     motors: function () { return motorsOf(currentRoomId()); },
     moveJoin: moveJoin, slatsJoin: slatsJoin,
@@ -333,17 +411,21 @@
   function start() {
     var overlay = document.getElementById('motors-overlay');
     if (overlay) overlay.classList.add(MOBILE ? 'mc-phone' : 'mc-large');   // pas de :has() (navigateur des TSW)
-    render(true);
+    render(true); syncFamilyRows();
     if (overlay && window.MutationObserver) new MutationObserver(function () {
       if (!overlayVisible()) return;
       if (state.dirty) render(false); else relayout();   // render() relance relayout()
     }).observe(overlay, { attributes: true, attributeFilter: ['style', 'class'] });
     window.addEventListener('resize', relayout);
-    window.addEventListener('villa-config-loaded', function () { render(true); });
+    window.addEventListener('villa-config-loaded', function () { render(true); syncFamilyRows(); });
     var sel = document.getElementById('room-select');
-    if (sel) sel.addEventListener('change', function () { render(false); });
+    if (sel) sel.addEventListener('change', function () { render(false); syncFamilyRows(); });
     // Pièce ou langue changée par un autre chemin (menu des pièces, QR, applyLanguage) : on suit.
-    setInterval(function () { if (currentRoomId() !== state.room || lang() !== state.lang) render(false); }, 400);
+    var familyRoom = null, familyLang = null;
+    setInterval(function () {
+      if (currentRoomId() !== state.room || lang() !== state.lang) render(false);
+      if (currentRoomId() !== familyRoom || lang() !== familyLang) { familyRoom = currentRoomId(); familyLang = lang(); syncFamilyRows(); }
+    }, 400);
     document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('[onclick*="changeTheme"], #theme-select')) relayout(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
