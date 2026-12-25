@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Villa Gemini — Rideaux du salon</title>
+  <link rel="stylesheet" href="./preview.css">
+</head>
+<body>
+  <header>
+    <div><p class="eyebrow">VILLA GEMINI · SALON</p><h1>Le mouvement du lin.</h1></div>
+    <div class="comparison" role="group" aria-label="Comparer les rendus">
+      <button id="before" data-motion="0" aria-pressed="false">Mouvement précédent</button><button id="after" data-motion="1" aria-pressed="false">Tissu souple</button><button id="weighted" data-motion="2" aria-pressed="true">Tissu lesté</button>
+    </div>
+  </header>
+  <main>
+    <section class="controls" aria-label="Commandes de l’aperçu">
+      <div class="motor-controls" role="group" aria-label="Mouvement des rideaux">
+        <button id="open">Ouvrir</button><button id="stop">Arrêter</button><button id="half">Mi-course</button><button id="close">Fermer</button>
+      </div>
+      <label class="position">Position <output id="position">50 % fermé</output><input id="closure" type="range" min="0" max="100" value="50" aria-label="Fermeture des rideaux"></label>
+      <div class="ambience" role="group" aria-label="Ambiance"><button id="day" aria-pressed="true">Jour</button><button id="night" aria-pressed="false">Soir</button></div>
+    </section>
+    <section class="photograph" aria-label="Grande baie du salon, rideaux animés">
+      <canvas id="scene" aria-label="Aperçu des rideaux du salon"></canvas>
+      <span class="scene-tag" id="scene-tag">TISSU LESTÉ</span>
+      <span class="loading" id="loading" role="status">Préparation de la matière…</span>
+    </section>
+    <footer><span>Une fenêtre de référence. Même matière ; plis sur chariots, ourlet lesté, repos stable.</span><a href="/interfaces/residentiel/villa-gemini-frequencetv/phone">Voir dans la Villa Gemini ↗</a></footer>
+  </main>
+  <script type="module" src="./preview.js"></script>
+</body>
+</html>

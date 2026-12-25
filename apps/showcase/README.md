@@ -1085,3 +1085,16 @@ Accès depuis le menu du site et le catalogue tactile, lien direct fonctionnel s
 Retrait demandé des fiches Course automobile, Football, Tennis, Ski alpin, Film d’aventures, Une pause au sauna, La douche, Un moment en famille et des deux versions de La lumière au rythme des stores (bouton Mute incohérent avec la commande représentée). Le canal contient désormais 23 films et 29 versions. Les catégories vides sont masquées ; les neuf adresses de films retirés affichent l’état indisponible et sont exclues du sitemap. Les programmes TV des simulateurs et les originaux locaux sont conservés. Le manifeste local d’import est aligné sur cette sélection pour éviter leur réintroduction.
 
 Les mentions « Illustration IA » et leurs équivalents EN/DE sont retirés des vignettes et des fiches à la demande de Donatien, ainsi que la note générique correspondante. Les descriptions des films sont conservées.
+
+## 25/12/2026 — Villa Gemini : référence rideaux du salon, candidat local
+
+Une seule baie : matière photographique de lin grège, plis resserrés à l'ouverture, paquets latéraux persistants, ourlet, raccord central et ombres adoucies. Même état moteur et même renderer. Aperçu Avant/Nouveau rendu avec ouverture, arrêt, mi-course, fermeture et jour/soir : public/prototypes/gemini-curtain-reference/index.html. Trois thèmes smartphone, Mode normal/Scène, contrôlés. Stores, volets, autres pièces et programmes matériels préservés. Essai local à valider avant généralisation ; non publié. Preuves, prompt et limites : docs/verification/2026-12-25-gemini-curtain-reference/README.md.
+
+
+## 25/12/2026 — Rideaux salon, deuxième essai : souplesse du tissu
+
+Retour de Donatien : matière améliorée, mouvement encore rigide. Ajout d'une inertie visuelle verticale amortie (tête pilotée par le rail, retard de l'ourlet, flexion et déformation locale des plis), sans oscillation de repos ni changement de feedback moteur. Comparaison Mouvement précédent/Tissu souple, même matière. Six tests de dynamique réussis, build/lint réussis, shader et retour au repos contrôlés dans le navigateur ; validation visuelle de la course à faire dans l'aperçu actif. Même fenêtre seulement, non publié. Rapport complété : docs/verification/2026-12-25-gemini-curtain-reference/README.md.
+
+## 25/12/2026 — Rideaux salon, troisième essai : tissu lesté sur chariots (vitrine 2.3.73)
+
+Diagnostic de la deuxième passe : largeur appliquée en bloc à tout le panneau et retard d'ourlet uniforme (effet voile). Nouveau mode : dix chariots par panneau, plis bornés, déploiement/compression propagés depuis le bord d'attaque, paquet au montant conservé à l'arrêt, détente locale des vallées, retard d'ourlet réduit, dérive de texture par vitesse supprimée. Comparateur à trois modes dans le prototype ; mode 2 branché sur la seule pièce 1 du fond photographique. 11 tests numériques, build/lint réussis, séquence navigateur capturée (`v3-strip.jpg`, `v3-sequence.gif`) ; validé par Donatien dans l'aperçu actif après correction d'un échantillonnage du lin hors de la baie ; version `2026-12-25-salon-drape-3`, publié sur main → Vercel.

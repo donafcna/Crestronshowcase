@@ -1,10 +1,12 @@
 import * as T from './vendor/three.module.min.js';
 import { PHOTO_ROOMS } from './villa-photo-layouts.js?v=2026-11-29-textile-1';
 import { navigationFrame, navigationDuration, navigationOpacity } from './villa-photo-navigation.js?v=2026-11-29-fullscreen-2';
+import { CURTAIN_REFERENCE_ROOM, CURTAIN_REFERENCE_RECT, curtainReferenceShader, createCurtainDrape } from './curtain-reference.js?v=2026-12-25-drape-3';
 
 // One shared renderer, two visible photograph layers during a dissolve, at most
 // four decoded pairs retained. No second animation loop or duplicated GUI state.
-export function createVillaPhoto(renderer) {
+// curtainMotion : 0 / false = rigid panel, 1 / true = soft v2 deformation, 2 = weighted traverse-track pleats (v3).
+export function createVillaPhoto(renderer, { curtainReference = true, curtainMotion = 2 } = {}) {
   const scene = new T.Scene();
   const camera = new T.OrthographicCamera(0, 1, 0, 1, -1, 1);
   const geometry = new T.PlaneGeometry(1, 1);
@@ -30,6 +32,24 @@ export function createVillaPhoto(renderer) {
   const emptyWind = new T.DataTexture(new Uint8Array([0,0,0,255]),1,1);
   emptyWind.needsUpdate=true;
   let windMap=emptyWind,windReady=false;
+  let clothMap=emptyWind,clothReady=false,clothRequested=false;
+  const drape=createCurtainDrape();
+  let drapeState=drape.state(),lastDrapeTime=null;
+  function ensureCurtain() {
+    if(!curtainReference||clothRequested)return;
+    clothRequested=true;
+    new T.TextureLoader().load(new URL('./villa-photo/linen-curtain-reference.png',import.meta.url).href,async texture=>{
+      if(disposed){texture.dispose();return;}
+      texture.colorSpace=T.SRGBColorSpace;
+      texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+      try {
+        await prepare(texture);
+        if(disposed){texture.dispose();return;}
+        clothMap=texture;clothReady=true;
+        layers.forEach(l=>{l.uniforms.curtainMap.value=texture;});
+      } catch { texture.dispose(); }
+    },undefined,()=>console.warn('[Villa photo] matière rideau indisponible, rendu précédent conservé'));
+  }
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   let windEnabled=!reducedMotion.matches;
   const updateMotion=()=>{windEnabled=!reducedMotion.matches;};
@@ -46,6 +66,7 @@ export function createVillaPhoto(renderer) {
     uniform vec2 foreground[12]; uniform int foregroundCount;
     uniform vec2 water[5]; uniform int waterCount;
     varying vec2 vUv;
+    ${curtainReferenceShader}
     float inside(vec2 p,vec4 r){return step(r.x,p.x)*step(r.y,p.y)*step(p.x,r.x+r.z)*step(p.y,r.y+r.w);}
     float waterMask(vec2 p){
       if(waterCount<3)return 0.;float hit=0.;
@@ -119,7 +140,7 @@ export function createVillaPhoto(renderer) {
             float fabric=.84+thread+grain+tension-edgeShade-hem;
             color=vec3(.66,.625,.55)*fabric*(.5+.5*max(lightLevel,naturalLight));
           }
-          if(q.x<motors.z*.5||q.x>1.-motors.z*.5){
+          if(curtainReference<.5 && (q.x<motors.z*.5||q.x>1.-motors.z*.5)){
             // Linen panels: irregular broad folds, soft valleys and subtle woven fibres.
             float sideX=min(q.x,1.-q.x), panelWidth=max(.001,motors.z*.5);
             float u=sideX/panelWidth;
@@ -132,6 +153,7 @@ export function createVillaPhoto(renderer) {
             color=vec3(.64,.59,.50)*(shade+fibres+mottling)*edge*(.5+.5*max(lightLevel,naturalLight));
           }
         }
+        if(curtainReference>.5 && curtainReady>.5 && foregroundMask(p)<.5)color=referenceCurtain(color,p);
         if(steam>0. && inside(p,steamRect)>.5){float mist=.5+.5*sin(p.y*22.+time*.4+sin(p.x*35.+time*.25));color=mix(color,vec3(.72),steam*(.05+.09*mist));}
         color+=vec3(.18,.035,.005)*heat*exp(-distance(p,heatPoint)*55.);
         // Subtle room air movement, never random simulated feedback.
@@ -157,6 +179,16 @@ export function createVillaPhoto(renderer) {
     l.uniforms.foliageMap={value:emptyWind};
     l.uniforms.windStrength={value:0};
     l.uniforms.detailStrength={value:0};
+    l.uniforms.curtainMap={value:emptyWind};
+    l.uniforms.curtainReference={value:0};
+    l.uniforms.curtainReady={value:0};
+    l.uniforms.curtainRect={value:new T.Vector4(...CURTAIN_REFERENCE_RECT)};
+    l.uniforms.curtainMotion={value:0};
+    l.uniforms.curtainRows={value:drapeState.rows};
+    l.uniforms.curtainSpeeds={value:drapeState.speeds};
+    l.uniforms.curtainCarriers={value:drapeState.carriers};
+    l.uniforms.curtainFolds={value:drapeState.folds};
+    l.uniforms.curtainSway={value:new T.Vector2()};
   }
   new T.TextureLoader().load(new URL('./villa-photo/overview-foliage-mask.png',import.meta.url).href,texture=>{
     if(disposed){texture.dispose();return;}
@@ -169,6 +201,7 @@ export function createVillaPhoto(renderer) {
     return new URL(`./villa-photo/${PHOTO_ROOMS[id].key}${suffix==='off'?'-off':''}.jpg`,import.meta.url).href;
   }
   function load(id) {
+    if(id===CURTAIN_REFERENCE_ROOM)ensureCurtain();
     if(cache.has(id))return Promise.resolve(cache.get(id));
     if(pending.has(id))return pending.get(id);
     if(failures.has(id))return Promise.resolve(null);
@@ -223,6 +256,10 @@ export function createVillaPhoto(renderer) {
     place(layer.mesh,x,y,w,h);layer.mesh.renderOrder=order+1;
     u.dayMap.value=entry.on;u.offMap.value=entry.off;u.opacity.value=alpha;u.time.value=time;
     u.naturalLight.value=day;u.overview.value=entry.id===0?1:0;
+    u.curtainReference.value=curtainReference&&clothReady&&entry.id===CURTAIN_REFERENCE_ROOM?1:0;
+    u.curtainReady.value=clothReady?1:0;
+    u.curtainMotion.value=curtainMotion&&windEnabled?Number(curtainMotion):0;
+    u.curtainSway.value.fromArray(drapeState.sway);
     u.foliageMap.value=entry.id===0?windMap:(entry.foliage||emptyWind);
     u.windStrength.value=windEnabled&&(entry.id===0?windReady:!!entry.foliage)?1:0;
     const level=R?R.renderLevels.reduce((a,v)=>a+v,0)/Math.max(1,R.renderLevels.length):1;
@@ -248,8 +285,14 @@ export function createVillaPhoto(renderer) {
   }
   request(0);
   return {
+    setCurtainReference(enabled){curtainReference=!!enabled;if(curtainReference)ensureCurtain();},
+    setCurtainMotion(mode){curtainMotion=mode===true?1:mode===false?0:Math.max(0,Math.min(2,Number(mode)||0));},
     setClickTarget(id,point){clickTargets.set(id,[...point]);},
     render(rooms,id,rect,width,height,dt,time,day){
+      const now=performance.now();
+      const elapsed=lastDrapeTime===null?0:(now-lastDrapeTime)/1000;
+      lastDrapeTime=now;
+      drapeState=drape.advance(clamp(rooms[CURTAIN_REFERENCE_ROOM]?.shades?.rideau?.pos),elapsed,!!curtainMotion&&windEnabled&&id===CURTAIN_REFERENCE_ROOM);
       if(id!==wanted||(mix===1&&current&&current.id!==wanted))request(id);
       if(!current){request(wanted);uploadOne();return;}
       mix=Math.min(1,mix+dt/(windEnabled?navigationDuration(previous?.id,current?.id):.25));if(mix===1&&previous){previous=null;trim();}
@@ -264,7 +307,7 @@ export function createVillaPhoto(renderer) {
       renderer.render(scene,camera);
       uploadOne();
     },
-    metrics(){const foliageReady=current?.id===0?windReady:!!current?.foliage;return {overviewFrame:lastOverviewFrame,preparation:{queued:uploads.length,preparedTextures,lastUploadMs,maxUploadMs},ready:!!current,room:current?.id,wanted,transition:mix,cacheSize:cache.size,pending:pending.size,failed:[...failures],foliage:{ready:foliageReady,enabled:windEnabled,active:foliageReady&&windEnabled},state:lastState,rect:lastRect};},
-    dispose(){disposed=true;uploads.splice(0).forEach(job=>job.reject(new Error('Photo renderer disposed')));reducedMotion.removeEventListener('change',updateMotion);if(windMap!==emptyWind)windMap.dispose();emptyWind.dispose();cache.forEach(e=>{e.on.dispose();e.off.dispose();e.foliage?.dispose();});cache.clear();layers.forEach(l=>{l.material.dispose();l.tvMaterial.dispose();l.backgroundMaterial.dispose();});geometry.dispose();},
+    metrics(){const foliageReady=current?.id===0?windReady:!!current?.foliage;return {curtainReference:{enabled:curtainReference,ready:clothReady,active:curtainReference&&clothReady&&current?.id===CURTAIN_REFERENCE_ROOM,motion:curtainMotion&&windEnabled?Number(curtainMotion):0,energy:drapeState.energy,hemLag:drapeState.rows[12]-drapeState.rows[0],carriers:[...drapeState.carriers],folds:[...drapeState.folds]},overviewFrame:lastOverviewFrame,preparation:{queued:uploads.length,preparedTextures,lastUploadMs,maxUploadMs},ready:!!current,room:current?.id,wanted,transition:mix,cacheSize:cache.size,pending:pending.size,failed:[...failures],foliage:{ready:foliageReady,enabled:windEnabled,active:foliageReady&&windEnabled},state:lastState,rect:lastRect};},
+    dispose(){disposed=true;uploads.splice(0).forEach(job=>job.reject(new Error('Photo renderer disposed')));reducedMotion.removeEventListener('change',updateMotion);if(windMap!==emptyWind)windMap.dispose();if(clothMap!==emptyWind)clothMap.dispose();emptyWind.dispose();cache.forEach(e=>{e.on.dispose();e.off.dispose();e.foliage?.dispose();});cache.clear();layers.forEach(l=>{l.material.dispose();l.tvMaterial.dispose();l.backgroundMaterial.dispose();});geometry.dispose();},
   };
 }

@@ -776,3 +776,17 @@ Les quatre pièces à rideaux (Living, Dining, Master, Bedroom) conservent un no
 
 ## M/Y Jewel 2.3.59 — texture photo uniquement
 À la demande de Donatien, affiner la matière des stores bateaux et rideaux dans la scène photo, sans modifier les aperçus du GUI. La trame ivoire perle SVG possède des fils fins irréguliers et fibres déterministes (graine fixe), un éclairage vertical doux et des reflets de plis légèrement variables. Fonctions de déplacement et contours inchangés. Aucun média externe.
+
+
+## 25/12/2026 — Rideaux photoréalistes : une fenêtre de référence Villa Gemini
+
+Demande active de Donatien : commencer par la baie du salon, présenter l'essai avant extension. Branche locale codex/gemini-curtain-reference dans C:/dev/crestron/gemini-curtain-reference. Shader photo + matière lin transparente, rendu branché uniquement sur la pièce 1. Prototype local sur le port 5178, comparaison Avant/Nouveau rendu. Build/lint et recette navigateur effectués ; fluidité à apprécier dans l'aperçu actif, pas de mesure FPS probante. Aucun push ni déploiement. Rapport : apps/showcase/docs/verification/2026-12-25-gemini-curtain-reference/README.md.
+
+
+### 25/12/2026 — Complément rideaux : rigidité du mouvement
+
+Donatien corrige son terme statique en rigide et demande plus de naturel pendant la course. Deuxième passe locale : déformation visuelle amortie sur 13 points, plis et ourlet en retard sur le rail ; repos stable et réduction des animations respectés. Prototype compare maintenant Mouvement précédent/Tissu souple sur la même matière. Six tests numériques réussis ; validation esthétique en mouvement non acquise. Aucun élargissement à d'autres fenêtres et aucune publication.
+
+### 25/12/2026 — Troisième passe rideaux : tissu lesté
+
+Reprise dans C:/dev/crestron/gemini-curtain-reference (branche locale, fichiers non commités conservés). Mode `curtainMotion = 2` : chariots cinématiques sur le rail, plis bornés propagés depuis le bord d'attaque, répartition conservée à l'arrêt, vallées relâchées puis détendues, retard d'ourlet réduit. Prototype à trois modes, 11 tests numériques, build/lint réussis, séquence SwiftShader capturée ; validation esthétique attendue de Donatien. Même baie uniquement ; aucun push, aucun matériel.
