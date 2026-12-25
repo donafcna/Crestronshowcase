@@ -61,3 +61,108 @@ body#app-body.theme-light #power-off-btn-mobile.power-off-btn-mobile.selected {
     border: 2px solid var(--av-off-active-border) !important;
     box-shadow: var(--av-off-glow) !important;
 }
+
+/* Pictogrammes des télécommandes et du lecteur : masques SVG teintés par la couleur du libellé (jamais
+   d'emoji, dont le dessin dépend de l'appareil). Le libellé texte reste dans le DOM, à taille nulle. */
+body#app-body ch5-button#src-btn-rew .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-ip-rew .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-sw-rew .cb-btn .ch5-button--label,
+body#app-body ch5-button[label="MIC"] .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-fwd .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-ip-fwd .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-sw-fwd .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-play .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-ip-play .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-sw-play .cb-btn .ch5-button--label,
+body#app-body ch5-button[data-join="251"] .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-pause .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-ip-pause .cb-btn .ch5-button--label,
+body#app-body ch5-button[data-join="253"] .cb-btn .ch5-button--label,
+body#app-body ch5-button[data-join="252"] .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-up .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-ip-up .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-sw-up .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-apple-up .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-right .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-ip-right .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-sw-right .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-apple-right .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-down .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-ip-down .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-sw-down .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-apple-down .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-left .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-ip-left .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-sw-left .cb-btn .ch5-button--label,
+body#app-body ch5-button#src-btn-apple-left .cb-btn .ch5-button--label { font-size:0!important; }
+body#app-body ch5-button#src-btn-rew .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-ip-rew .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-sw-rew .cb-btn .ch5-button--label::before,
+body#app-body ch5-button[label="MIC"] .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-fwd .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-ip-fwd .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-sw-fwd .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-play .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-ip-play .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-sw-play .cb-btn .ch5-button--label::before,
+body#app-body ch5-button[data-join="251"] .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-pause .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-ip-pause .cb-btn .ch5-button--label::before,
+body#app-body ch5-button[data-join="253"] .cb-btn .ch5-button--label::before,
+body#app-body ch5-button[data-join="252"] .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-up .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-ip-up .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-sw-up .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-apple-up .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-right .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-ip-right .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-sw-right .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-apple-right .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-down .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-ip-down .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-sw-down .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-apple-down .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-left .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-ip-left .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-sw-left .cb-btn .ch5-button--label::before,
+body#app-body ch5-button#src-btn-apple-left .cb-btn .ch5-button--label::before {
+    content:"";display:block;width:var(--rc-ico,26px);height:var(--rc-ico,26px);flex:none;background:currentColor;
+    -webkit-mask:var(--rc-mask) center/contain no-repeat;mask:var(--rc-mask) center/contain no-repeat;
+}
+body#app-body ch5-button#src-btn-rew,
+body#app-body ch5-button#src-btn-ip-rew,
+body#app-body ch5-button#src-btn-sw-rew { --rc-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M12 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 12 18z'/%3E%3Cpath d='M22 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 22 18z'/%3E%3C/svg%3E"); }
+body#app-body ch5-button#src-btn-fwd,
+body#app-body ch5-button#src-btn-ip-fwd,
+body#app-body ch5-button#src-btn-sw-fwd { --rc-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M12 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 12 18z'/%3E%3Cpath d='M2 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 2 18z'/%3E%3C/svg%3E"); }
+body#app-body ch5-button#src-btn-play,
+body#app-body ch5-button#src-btn-ip-play { --rc-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z'/%3E%3C/svg%3E"); }
+body#app-body ch5-button#src-btn-sw-play,
+body#app-body ch5-button[data-join="251"] { --rc-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M3 5.5v13l10-6.5z'/%3E%3Crect x='15' y='5' width='2.6' height='14' rx='1'/%3E%3Crect x='19.4' y='5' width='2.6' height='14' rx='1'/%3E%3C/svg%3E"); }
+body#app-body ch5-button#src-btn-pause,
+body#app-body ch5-button#src-btn-ip-pause { --rc-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Crect x='14' y='3' width='5' height='18' rx='1'/%3E%3Crect x='5' y='3' width='5' height='18' rx='1'/%3E%3C/svg%3E"); }
+body#app-body ch5-button[data-join="253"] { --rc-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z'/%3E%3Cpath d='M2 4h2v16H2z'/%3E%3C/svg%3E"); }
+body#app-body ch5-button[data-join="252"] { --rc-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M20 4h2v16h-2z'/%3E%3Cpath d='M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z'/%3E%3C/svg%3E"); }
+body#app-body ch5-button#src-btn-up,
+body#app-body ch5-button#src-btn-ip-up,
+body#app-body ch5-button#src-btn-sw-up,
+body#app-body ch5-button#src-btn-apple-up { --rc-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='rotate(0 12 12)'%3E%3Cpath d='m18 15-6-6-6 6'/%3E%3C/g%3E%3C/svg%3E"); }
+body#app-body ch5-button#src-btn-right,
+body#app-body ch5-button#src-btn-ip-right,
+body#app-body ch5-button#src-btn-sw-right,
+body#app-body ch5-button#src-btn-apple-right { --rc-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='rotate(90 12 12)'%3E%3Cpath d='m18 15-6-6-6 6'/%3E%3C/g%3E%3C/svg%3E"); }
+body#app-body ch5-button#src-btn-down,
+body#app-body ch5-button#src-btn-ip-down,
+body#app-body ch5-button#src-btn-sw-down,
+body#app-body ch5-button#src-btn-apple-down { --rc-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='rotate(180 12 12)'%3E%3Cpath d='m18 15-6-6-6 6'/%3E%3C/g%3E%3C/svg%3E"); }
+body#app-body ch5-button#src-btn-left,
+body#app-body ch5-button#src-btn-ip-left,
+body#app-body ch5-button#src-btn-sw-left,
+body#app-body ch5-button#src-btn-apple-left { --rc-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='rotate(270 12 12)'%3E%3Cpath d='m18 15-6-6-6 6'/%3E%3C/g%3E%3C/svg%3E"); }
+body#app-body ch5-button[id^="src-btn-apple-"] { --rc-ico:64px; }
+body#app-body ch5-button[label="MIC"] { --rc-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19v3M19 10v2a7 7 0 0 1-14 0v-2'/%3E%3Crect x='9' y='2' width='6' height='13' rx='3'/%3E%3C/svg%3E"); }
+
+/* Thème Clair : les touches translucides gardent un texte sombre, les touches anthracite un texte clair. */
+body#app-body.theme-light #source-control-overlay ch5-button:is([customStyle*="#2c2c2e"], [customStyle*="#4a4a4c"], #src-btn-apple-up, #src-btn-apple-down, #src-btn-apple-left, #src-btn-apple-right, #src-btn-apple-ok) .cb-btn .ch5-button--label { color: #ffffff !important; }
+body#app-body#app-body #source-control-overlay ch5-button[customStyle*="background: transparent"] .ch5-button,
+body#app-body#app-body #source-control-overlay ch5-button[customStyle*="background: transparent"] .cb-btn { background-color: transparent !important; border-color: transparent !important; }

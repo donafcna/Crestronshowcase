@@ -107,17 +107,17 @@
   }
   var rooms = {
     1: makeRoom(21.5, 22.0, "CHAUFFAGE", 1, 32768, "53"),
-    2: makeRoom(22.1, 21.0, "CHAUFFAGE", 0, 20000, "54"),
-    3: makeRoom(21.8, 21.5, "CHAUFFAGE", 3, 28000, "53"),
-    4: makeRoom(20.6, 20.0, "CHAUFFAGE", 2, 24000, "52"),
-    5: makeRoom(20.2, 19.5, "CHAUFFAGE", 0, 18000, "51"),
-    6: makeRoom(20.4, 19.5, "CHAUFFAGE", 0, 18000, "51"),
+    2: makeRoom(20.8, 21.0, "CHAUFFAGE", 0, 20000, "54"),
+    3: makeRoom(21.3, 21.5, "CHAUFFAGE", 3, 28000, "53"),
+    4: makeRoom(19.8, 20.0, "CHAUFFAGE", 2, 24000, "52"),
+    5: makeRoom(19.3, 19.5, "CHAUFFAGE", 0, 18000, "51"),
+    6: makeRoom(19.2, 19.5, "CHAUFFAGE", 0, 18000, "51"),
     7: makeRoom(22.4, 21.0, "CLIMATISATION", 4, 26000, "54"),
     8: makeRoom(19.8, 20.0, "CHAUFFAGE", 1, 40000, "52"),
-    9: makeRoom(20.1, 19.5, "CHAUFFAGE", 0, 18000, "51"),
+    9: makeRoom(19.4, 19.5, "CHAUFFAGE", 0, 18000, "51"),
     10: makeRoom(21.0, 21.0, "CHAUFFAGE", 5, 22000, "53"),
     11: makeRoom(24.2, 22.0, "CLIMATISATION", 5, 30000, "54"),
-    12: makeRoom(28.5, 28.0, "CHAUFFAGE", 5, 26000, "53"),
+    12: makeRoom(27.7, 28.0, "CHAUFFAGE", 5, 26000, "53"),
     13: makeRoom(22.0, 22.0, "CHAUFFAGE", 0, 12000, "52"),
     14: makeRoom(23.1, 22.0, "CLIMATISATION", 2, 34000, "54"),
     15: makeRoom(17.4, 16.0, "HORS GEL", 0, 10000, "51"),
@@ -349,10 +349,16 @@
     }, 250);
   }
 
+  // On chauffe sous la consigne, on refroidit au-dessus ; à l'équilibre le mode ne change pas.
+  function climateMode(r) {
+    if (r.setpoint === r.temp) return r.mode === "CLIMATISATION" ? "CLIMATISATION" : "CHAUFFAGE";
+    return r.setpoint < r.temp ? "CLIMATISATION" : "CHAUFFAGE";
+  }
+
   function adjustSetpoint(delta) {
     var r = rooms[activeRoom];
     r.setpoint = Math.max(16, Math.min(28, Math.round((r.setpoint + delta) * 2) / 2));
-    if (r.mode !== "HORS GEL") r.mode = r.setpoint < r.temp - 0.4 ? "CLIMATISATION" : "CHAUFFAGE";
+    if (r.mode !== "HORS GEL") r.mode = climateMode(r);
     publishHvac(r);
     exclusive(Object.keys(SIG.HVAC_MODES), null);
   }
@@ -386,7 +392,7 @@
       var r = rooms[k];
       r.hvacOn = true;
       r.setpoint = SIG.HVAC_MODES[id][1];
-      r.mode = id === "409" ? "HORS GEL" : (r.setpoint < r.temp - 0.4 ? "CLIMATISATION" : "CHAUFFAGE");
+      r.mode = id === "409" ? "HORS GEL" : climateMode(r);
     });
     publishHvac(rooms[activeRoom]);
   }
@@ -512,7 +518,7 @@
     if (id === SIG.MEDIA_VOLUME) r.mediaVolume = value;
     if (id === SIG.SETPOINT_X10) {
       if (r.setpoint !== value / 10) exclusive(Object.keys(SIG.HVAC_MODES), null);
-      r.setpoint = Math.max(16,Math.min(28,value / 10)); publishHvac(r);
+      r.setpoint = Math.max(16,Math.min(28,value / 10)); if (r.mode !== "HORS GEL") r.mode = climateMode(r); publishHvac(r);
     }
     var ci = SIG.CIRCUITS.indexOf(id);
     if (ci !== -1) {

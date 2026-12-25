@@ -1,5 +1,14 @@
 # Villa Crans CH5 — journal des versions
 
+## v6.3.2 — 25/12/2026 — smartphone : lisibilité et cohérence (GUI 1.0.233, non compilée)
+
+- **± de la consigne** (joins 49 / 50) : mêmes jetons `--hvac-*` que ON/OFF et la ventilation (`themes/room-controls.css`). Symboles illisibles en thème Clair et coins bleus en Sombre / Verre dépoli supprimés.
+- **Télécommandes** : CH5 figeait les libellés à 14 px et dans la couleur du thème, les tailles du `customStyle` n'atteignaient jamais le texte. Smartphone : le libellé hérite du bouton. Tous châssis (`themes/av-controls.css`) : flèches et transport en masques SVG, texte clair sur les touches anthracite en thème Clair, plus de rectangles gris derrière les flèches. L'Apple TV garde ses six boutons (décision du 15.09.2026) ; joins 211-216 inchangés.
+- **Circuits** : curseur sur toute la largeur de la carte, niveau en % à côté du nom, lu sur le retour du join du circuit.
+- **Caméras** (dalle et smartphone) : dix vues de démonstration locales `assets/cameras/cam-01…10.jpg`, recadrées dans les photos de la villa ; plus d'appel à un site externe.
+- **Icônes** : emojis du smartphone remplacés par des SVG (tracés Lucide) ; noms de thèmes sans emoji sur tous les châssis. Restent des emojis sur la dalle (pièces, titres de fenêtres).
+- Bouton Réglages du smartphone : nom accessible. Aucun join ajouté ni modifié.
+
 ## v6.3.1 — 25/12/2026 — libellés de familles au singulier (GUI 1.0.232)
 
 - Ligne de famille de l'écran principal (dalle et smartphone) : un seul moteur du type dans la pièce → la ligne porte le nom du moteur (« Store », « Rideau », « Volet ext. ») ; plusieurs → pluriel de la famille. Traductions ajoutées (EN « Blind(s) », « Ext. shutter », « Curtain » ; DE/ES/RU) ; la ligne « Stores » n'était pas traduite (« Stores » = magasins en anglais).
