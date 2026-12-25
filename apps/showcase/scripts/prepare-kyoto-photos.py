@@ -151,7 +151,8 @@ ZONES = {
 FLOORS = [[(205, 126), (495, 138), (520, 138), (570, 130)], [(205, 154), (505, 179), (570, 161)], [(205, 183), (505, 223), (570, 197)], [(205, 215), (505, 268), (570, 238)]]
 BAYS = (205, 278, 371, 429, 570)
 PIERS = ((209, 218), (242, 252), (280, 289), (322, 332), (371, 383), (429, 440), (494, 508))
-ROOFS = (([(215, 84), (330, 84), (330, 118), (215, 116)], 13), ([(330, 84), (480, 84), (480, 121), (330, 118)], 14), ([(480, 84), (575, 84), (575, 118), (480, 121)], 15))
+ROOF = [(215, 90), (575, 90), (575, 117), (500, 120), (215, 114)]
+CANOPY = [[(283, 207), (322, 200), (374, 208), (374, 212), (337, 223), (283, 212)], [(305, 214), (312, 214), (312, 242), (305, 242)], [(347, 216), (355, 216), (355, 249), (347, 249)]]
 
 
 def gauss(sources):
@@ -180,19 +181,21 @@ def byte(a):
 
 
 def rooms():
-    ids = np.zeros((H, W), np.uint8)
+    """Pavillon de chaque point de la façade (bords nets, cachés par le masque) et masque progressif des vitrages."""
     y, x = np.mgrid[0:H, 0:W].astype(np.float32) * (640 / W)
     edges = [np.interp(x, *zip(*line)) for line in FLOORS]
-    for floor in range(3):
-        for bay in range(4):
-            ids[(y > edges[floor]) & (y <= edges[floor + 1]) & (x >= BAYS[bay]) & (x < BAYS[bay + 1])] = floor * 4 + bay + 1
+    floor = (y > edges[1]).astype(int) + (y > edges[2])
+    bay = np.searchsorted(BAYS[1:-1], x, side='right')
+    ids = np.where(y > edges[0] - 6, floor * 4 + bay + 1, 13 + (x > 330) + (x > 480)).astype(np.uint8)
+    facade = (x >= BAYS[0]) & (x < BAYS[-1])
+    mask = ((y > edges[0]) & (y < edges[3]) & facade).astype(np.float32)
     for a, b in PIERS:
-        ids[(x >= a) & (x < b)] = 0
-    ids[polygon([(281, 206), (320, 201), (374, 208), (374, 213), (338, 224), (283, 214)], size=(W, H)) > 0] = 0
-    ids[(polygon([(300, 220), (372, 214), (372, 250), (300, 236)], size=(W, H)) > 0) & (y > 233)] = 0
-    for points, value in ROOFS:
-        ids[(polygon(points, size=(W, H)) > 0) & (y < edges[0] - 6)] = value
-    return ids
+        mask[(x >= a) & (x < b)] = 0
+    # Lueur des salles du rez-de-chaussée sur le sol, puis auvent et poteaux, éclairés par l'extérieur.
+    mask = np.maximum(mask, .5 * np.exp(-np.clip(y - edges[3], 0, None) / 9) * (y >= edges[3]) * np.clip((x - 205) / 15, 0, 1) * np.clip((560 - x) / 40, 0, 1))
+    for points in CANOPY:
+        mask[polygon(points, size=(W, H)) > 0] = 0
+    return ids, np.maximum(blurred(mask, 1.6), polygon(ROOF, blur=9, size=(W, H)) * (y < edges[0] - 4))
 
 
 def prepare(name, source, out):
@@ -225,7 +228,7 @@ def prepare(name, source, out):
     if 'sky' in z:
         glow *= 1 - blurred(light, 1)
     if name == 'vue-globale':
-        building = blurred(rooms()[::2, ::2] > 0, 1)
+        building = rooms()[1][::2, ::2]
         sway *= .5 * (1 - building)
         glow *= 1 - building
 
@@ -233,10 +236,12 @@ def prepare(name, source, out):
     on.save(out / 'allumee.webp', quality=88)
     Image.fromarray(byte(off)).save(out / 'eteinte.webp', quality=88)
     maps = {'repartition': share[1:], 'jardin': (glow, sway, opening), 'touches': [np.clip(gauss(z.get(key, [])), 0, 1) for key in ('pool', 'wall', 'lift')]}
+    if name == 'vue-globale':
+        maps['touches'][1] = building  # pas d'appliques ajoutées ici : le canal porte le masque des vitrages
     for file, layers in maps.items():
         Image.fromarray(np.dstack([byte(layer) for layer in layers])).save(out / f'{file}.webp', quality=88)
     if name == 'vue-globale':
-        Image.fromarray(rooms() * 16).save(out / 'pieces.png', optimize=True)
+        Image.fromarray(rooms()[0] * 16).save(out / 'pieces.png', optimize=True)
 
 
 if __name__ == '__main__':

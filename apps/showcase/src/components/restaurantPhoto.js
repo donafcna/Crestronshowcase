@@ -33,7 +33,7 @@ const CIRCUITS = ['tables', 'bar', 'pergola', 'plants'];
 const VERTEX = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
 // i1 : part de l'écart allumé/éteint qui revient aux circuits bar, pergola et plants (le reste va à tables).
 // i2 : r = éclairage du jardin, g = feuillage mobile, b = ouverture (.4 papier, .6 plein air, 1 vitrage ou ciel).
-// i3 : lumière ajoutée par les spots (r), les appliques (g) et les suspensions (b).
+// i3 : lumière ajoutée par les spots (r), les appliques (g, ou masque des vitrages en vue globale) et les suspensions (b).
 // ids : pavillon visible dans chaque fenêtre de la vue globale.
 const FRAGMENT = `
 precision highp float;
@@ -66,8 +66,8 @@ void main(){
   if(hasRooms>.5){
     float id=floor(texture2D(ids,uv).r*255./16.+.5);
     for(int i=1;i<16;i++)if(abs(id-float(i))<.5)room=rooms[i];
-    if(id>.5)gain=room;
-    roof=step(12.5,id);
+    gain=mix(gain,room,add.g);
+    roof=step(12.5,id)*add.g;add.g=0.;
   }
   vec3 c=dark*mix(vec3(.13,.15,.19),vec3(.62,.72,.92),glass);
   c+=lamps*gain;
@@ -181,7 +181,7 @@ export async function createRestaurantPhoto(canvas, zone, { reducedMotion = fals
       CIRCUITS.forEach((key, i) => { target[i] = dim(levels[key]); });
       zone.rooms?.forEach((id, i) => {
         const { tables, bar, pergola, plants } = zoneLevels[id] || {};
-        target[5 + i] = dim(.5 * (tables || 0) + .2 * (bar || 0) + .2 * (pergola || 0) + .1 * (plants || 0));
+        target[5 + i] = Math.sqrt(dim(.5 * (tables || 0) + .2 * (bar || 0) + .2 * (pergola || 0) + .1 * (plants || 0))); // une salle tamisée reste bien visible de loin
       });
       wake();
     },

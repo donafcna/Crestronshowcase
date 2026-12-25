@@ -38,7 +38,7 @@ Les quinze caméras de zone utilisent désormais tout l’espace libre entre le 
 
 Sur Smartphone, la maquette 3D laisse la place à dix-sept photos dynamiques : la vue globale du bâtiment, l’Extérieur et les quinze pavillons. Chaque vue réunit deux images générées au même cadrage (lampes éteintes et allumées) et trois cartes de lumière, recomposées en WebGL par `src/components/restaurantPhoto.js` : les quatre circuits du GUI agissent chacun sur leurs luminaires, avec une gradation progressive. Pluie et feuillage mobile (pas de pluie sur le Rooftop) ; tout est immobile si le système demande moins d’animations.
 
-La page s’ouvre sur la vue globale. Choisir une zone affiche sa photo ; molette descendante : vue globale ; molette montante : retour à la zone. Dans la vue globale, l’extérieur suit ses quatre circuits et chaque groupe de fenêtres suit l’éclairage d’un pavillon (`ROOMS`, `pieces.png`) ; Jardin suspendu, Rooftop et Pergola sont sur le toit.
+La page s’ouvre sur la vue globale, bâtiment entièrement illuminé (extérieur en « Tout allumé », pavillons en « Accueil », voir `openingScene`) ; la démo automatique y revient après la fermeture. Choisir une zone affiche sa photo ; molette descendante : vue globale ; molette montante : retour à la zone. Dans la vue globale, l’extérieur suit ses quatre circuits et chaque groupe de fenêtres suit l’éclairage d’un pavillon (`ROOMS`, `pieces.png`) ; Jardin suspendu, Rooftop et Pergola sont sur le toit.
 
 Trois photos au plus restent en mémoire. La maquette 3D n’est plus chargée, sauf en secours si une photo ou WebGL est indisponible ; `scripts/test-restaurant-3d.mjs` la teste en bloquant les photos.
 
