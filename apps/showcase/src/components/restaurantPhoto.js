@@ -30,7 +30,7 @@ const FILES = ['eteinte.webp', 'allumee.webp', 'repartition.webp', 'jardin.webp'
 const SAMPLERS = ['off', 'on', 'i1', 'i2', 'i3', 'ids'];
 const CIRCUITS = ['tables', 'bar', 'pergola', 'plants'];
 
-const VERTEX = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+export const VERTEX = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
 // i1 : part de l'écart allumé/éteint qui revient aux circuits bar, pergola et plants (le reste va à tables).
 // i2 : r = éclairage du jardin, g = feuillage mobile, b = ouverture (.4 papier, .6 plein air, 1 vitrage ou ciel).
 // i3 : lumière ajoutée par les spots (r), les appliques (g, ou masque des vitrages en vue globale) et les suspensions (b).
@@ -81,16 +81,16 @@ void main(){
   gl_FragColor=vec4(c,1.);
 }`;
 
-const image = src => new Promise((resolve, reject) => {
+export const image = src => new Promise((resolve, reject) => {
   const element = new Image();
   element.onload = () => resolve(element);
   element.onerror = () => reject(new Error(`Image indisponible : ${src}`));
   element.src = src;
 });
 
-function compile(gl) {
+export function compile(gl, vertex = VERTEX, fragment = FRAGMENT) {
   const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
     const shader = gl.createShader(type);
     gl.shaderSource(shader, source);
     gl.compileShader(shader);

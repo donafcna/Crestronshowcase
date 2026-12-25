@@ -1,5 +1,7 @@
 import { HotelBrassusBackground } from './HotelBrassusBackground';
 import { RestaurantBackground } from './RestaurantBackground';
+import { DayPhotoLayer } from './DayPhotoLayer';
+import { DAY_PHOTOS } from './dayPhoto';
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BackgroundVideo } from "./BackgroundVideo";
 import { LuxuryBackground } from "../ftv-luxury/LuxuryBackground";
@@ -213,6 +215,7 @@ const VillaPlan3DBackground = ({ projectId, stageRef, guiFrameRef, tourSessionRe
     <><div className="plan3d-bg-container villa-entry-background" data-ready={ready} aria-hidden="true">
       <canvas ref={canvasRef} className="plan3d-bg-canvas" style={{ opacity: ready ? 1 : 0 }} />
       {!ready && <span className="luxury-background-loading">Chargement du décor…</span>}
+      {ready && DAY_PHOTOS[projectId] && <DayPhotoLayer projectId={projectId} stageRef={stageRef} guiFrameRef={guiFrameRef} tourSessionRef={tourSessionRef} />}
     </div>
     {projectId === 'villa-gemini-frequencetv' && ready && <button type="button" onClick={() => apiRef.current?.overview()} style={{position:'absolute',right:240,top:76,zIndex:4,padding:'8px 14px',borderRadius:20,border:'1px solid #ffffff35',background:'#141c24cc',color:'white',cursor:'pointer'}}>Vue générale</button>}
     </>
