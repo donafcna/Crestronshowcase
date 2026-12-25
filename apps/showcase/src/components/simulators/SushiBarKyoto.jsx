@@ -13,6 +13,8 @@ const sceneLevels = {
   welcome:{tables:72,bar:76,pergola:45,plants:55}, dinner:{tables:48,bar:62,pergola:35,plants:40},
   rooftop:{tables:60,bar:52,pergola:88,plants:82}, cleaning:{tables:100,bar:100,pergola:100,plants:65}, closed:{tables:0,bar:8,pergola:0,plants:18},
 };
+// À l'ouverture, tout le bâtiment est illuminé : circuits extérieurs à 100 %, pavillons en scène Accueil.
+const openingScene = id => id==='exterior' ? 'cleaning' : 'welcome';
 const circuitLabels = {
   exterior:[['tables','Appliques de façade et clôture'],['bar','Lampadaires et lanternes'],['pergola','Spots de sol'],['plants','Chemins et jardins']],
   default:[['tables','Suspensions et lustres'],['bar','Appliques et corniches'],['pergola','Spots plafond'],['plants','Balises et éclairage décoratif']],
@@ -22,8 +24,8 @@ const Icon = ({name,size=17}) => { const C=Icons[name]||Icons.Circle; return <C 
 export const SushiBarKyoto = ({deviceType}) => {
   const phone=deviceType==='phone';
   const [tab,setTab]=useState('lights'),[zone,setZone]=useState('exterior');
-  const [zoneScenes,setZoneScenes]=useState(()=>Object.fromEntries(zones.map(([id])=>[id,'closed'])));
-  const [zoneLevels,setZoneLevels]=useState(()=>Object.fromEntries(zones.map(([id])=>[id,{...sceneLevels.closed}]))),[temperature,setTemperature]=useState(21.5),[music,setMusic]=useState(38),[service,setService]=useState('Fluide'),[time,setTime]=useState('20:30');
+  const [zoneScenes,setZoneScenes]=useState(()=>Object.fromEntries(zones.map(([id])=>[id,openingScene(id)])));
+  const [zoneLevels,setZoneLevels]=useState(()=>Object.fromEntries(zones.map(([id])=>[id,{...sceneLevels[openingScene(id)]}]))),[temperature,setTemperature]=useState(21.5),[music,setMusic]=useState(38),[service,setService]=useState('Fluide'),[time,setTime]=useState('20:30');
   const scene=zoneScenes[zone]||'welcome';
   const levels=zoneLevels[zone]||sceneLevels.welcome;
   const sceneOptions=zone==='exterior'?exteriorScenes:scenes;
@@ -33,7 +35,7 @@ export const SushiBarKyoto = ({deviceType}) => {
   const applyScene=id=>{setZoneScenes(all=>({...all,[zone]:id}));setZoneLevels(all=>({...all,[zone]:{...sceneLevels[id]}}))};
   const applyAllScene=id=>{setZoneScenes(Object.fromEntries(zones.map(([zoneId])=>[zoneId,id])));setZoneLevels(Object.fromEntries(zones.map(([zoneId])=>[zoneId,{...sceneLevels[id]}])))};
   const changeLevel=(key,value)=>{setZoneScenes(all=>({...all,[zone]:'custom'}));setZoneLevels(all=>({...all,[zone]:{...(all[zone]||sceneLevels.welcome),[key]:Number(value)}}))};
-  useEffect(()=>{const api={zones:zones.map(([id,name])=>({id,name})),selectZone:setZone,applyAllScene};window.__restaurantGui=api;return()=>{if(window.__restaurantGui===api)delete window.__restaurantGui}},[]);
+  useEffect(()=>{const openAll=()=>{setZoneScenes(Object.fromEntries(zones.map(([id])=>[id,openingScene(id)])));setZoneLevels(Object.fromEntries(zones.map(([id])=>[id,{...sceneLevels[openingScene(id)]}])))};const api={openAll,zones:zones.map(([id,name])=>({id,name})),selectZone:setZone,applyAllScene};window.__restaurantGui=api;return()=>{if(window.__restaurantGui===api)delete window.__restaurantGui}},[]);
 
   return <div className={`rk-ui ${phone?'phone':'panel'}`}>
     <header className="rk-header"><div><span className="rk-kicker">FRÉQUENCE TV · HOSPITALITY</span><h1>Kyoto Gardens</h1><p>Restaurant gastronomique · 15 pavillons</p></div><div className="rk-clock"><Icon name="Clock3" size={14}/><b>{time}</b></div></header>
