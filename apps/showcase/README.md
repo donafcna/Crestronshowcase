@@ -1073,3 +1073,9 @@ Onze contours de fenêtres recalibrés sur les limites des menuiseries de la pho
 ## 25 décembre 2026 — Bibliothèque TV : aventures d’une minute et ski alpin
 
 Le catalogue partagé des téléviseurs inclut le film d’aventures de 60,125 s et le nouveau ski alpin de 10,042 s. Sur Villa FTV Smartphone, un sélecteur Programme TV dans la colonne du site active le programme et la source correspondante dans le GUI simulé. Les quatre sources gardent leur programme par défaut ; le ski est un choix explicite sur IPTV. Pause, reprise, arrêt, lecture muette, boucle et mise en pause des lecteurs cachés sont conservés. Copies web 720p locales, noms versionnés et imports actualisés pour le cache ; anciens médias conservés. Aucun changement de GUI CH5 ni de programme matériel. Validation et suivi de publication : `docs/verification/2026-12-25-tv-library/README.md`.
+
+## 25 décembre 2026 — AV Channel (2.3.71)
+
+Ajout du canal vidéo `/av-channel` : 32 films et 39 versions, classés par thème, avec recherche, filtres de format, tris, fiches partageables et lecteur HTML5. Les versions paysage et portrait sont regroupées ; sous-titres français disponibles pour « Du plan à la lumière » et intégrés dans sa version verticale. Les médias locaux de diffusion sont importés en copies web ; sept versions déjà hébergées sont réutilisées. Les illustrations et simulations sont identifiées séparément des prises de chantier.
+
+Accès depuis le menu du site et le catalogue tactile, lien direct fonctionnel sur iPhone/iPad sans redirection vers les interfaces. Aucun téléchargement vidéo ni lecture sonore à l’ouverture de la grille. Page FR/EN/DE, médias dans leur langue originale, logo officiel Frequence TV en couleur. Catalogue extensible et procédure dans `docs/AV_CHANNEL.md`. Build/lint et recette navigateur dédiée : suivi dans `docs/verification/av-channel/`.

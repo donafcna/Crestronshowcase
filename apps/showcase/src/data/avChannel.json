@@ -1,0 +1,1100 @@
+[
+  {
+    "id": "du-plan-a-la-lumiere",
+    "title": "Du plan à la lumière",
+    "description": "Park Hyatt Zurich : de la conception dans Lutron Designer aux essais des commandes sur chantier. Voix off française et musique originale.",
+    "category": "chantier",
+    "nature": "documentaire",
+    "series": null,
+    "published": "2026-12-25",
+    "tags": [
+      "Park Hyatt Zurich",
+      "Lutron",
+      "programmation",
+      "éclairage"
+    ],
+    "featured": true,
+    "variants": [
+      {
+        "id": "horizontal",
+        "label": "16:9",
+        "url": "/videos/av-channel/du-plan-a-la-lumiere-horizontal-6b5f23bf44.mp4",
+        "poster": "/videos/av-channel/du-plan-a-la-lumiere-horizontal-6b5f23bf44.jpg",
+        "playerPoster": "/videos/av-channel/du-plan-a-la-lumiere-horizontal-6b5f23bf44-player.jpg",
+        "duration": 54,
+        "width": 1280,
+        "height": 720,
+        "audio": true,
+        "bytes": 7220341,
+        "sha256": "2b0232d4e2904279ce8f622b05783341be1a361603e6fe9977eca1a650029579",
+        "captions": "/videos/av-channel/du-plan-a-la-lumiere-horizontal-6b5f23bf44.vtt",
+        "burnedCaptions": false
+      },
+      {
+        "id": "vertical",
+        "label": "9:16 · ST FR",
+        "url": "/videos/av-channel/du-plan-a-la-lumiere-vertical-a5d2bebd8b.mp4",
+        "poster": "/videos/av-channel/du-plan-a-la-lumiere-vertical-a5d2bebd8b.jpg",
+        "playerPoster": "/videos/av-channel/du-plan-a-la-lumiere-vertical-a5d2bebd8b-player.jpg",
+        "duration": 54,
+        "width": 720,
+        "height": 1280,
+        "audio": true,
+        "bytes": 4693307,
+        "sha256": "cecdc4be8bdf4c2a88993ff62df11fe9e79103ea987e978cc7a71cf1c2d91dc9",
+        "burnedCaptions": true
+      }
+    ]
+  },
+  {
+    "id": "phz-un-geste-une-ambiance",
+    "title": "Un geste, une ambiance",
+    "description": "Au chevet et dans la salle de bains : une première capsule de démonstration des commandes sur le chantier Park Hyatt Zurich.",
+    "category": "chantier",
+    "nature": "documentaire",
+    "series": null,
+    "published": "2026-12-12",
+    "tags": [
+      "Park Hyatt Zurich",
+      "éclairage",
+      "commandes"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "horizontal",
+        "label": "16:9",
+        "url": "/videos/av-channel/phz-un-geste-une-ambiance-horizontal-190186912c.mp4",
+        "poster": "/videos/av-channel/phz-un-geste-une-ambiance-horizontal-190186912c.jpg",
+        "playerPoster": "/videos/av-channel/phz-un-geste-une-ambiance-horizontal-190186912c-player.jpg",
+        "duration": 34.6,
+        "width": 1280,
+        "height": 720,
+        "audio": true,
+        "bytes": 7822653,
+        "sha256": "b76b0b683e4767b5e07be185d9ee207d7515d0c4873e75711d33038984680f20",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "salon-au-crepuscule",
+    "title": "Salon au crépuscule",
+    "description": "Éclairage et rideaux dans un intérieur fictif, du crépuscule à une ambiance chaleureuse.",
+    "category": "eclairage",
+    "nature": "illustration",
+    "series": null,
+    "published": "2026-11-27",
+    "tags": [
+      "Frequence TV",
+      "éclairage"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "horizontal",
+        "label": "16:9",
+        "url": "/videos/av-channel/salon-au-crepuscule-horizontal-e4adf7b67a.mp4",
+        "poster": "/videos/av-channel/salon-au-crepuscule-horizontal-e4adf7b67a.jpg",
+        "playerPoster": "/videos/av-channel/salon-au-crepuscule-horizontal-e4adf7b67a-player.jpg",
+        "duration": 10,
+        "width": 1280,
+        "height": 720,
+        "audio": true,
+        "bytes": 1704898,
+        "sha256": "6532f70a7eb9b8f517e17dae37de3685fa87d36c1136ddce3d66fa9f72d20fa4",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "cinema-integre",
+    "title": "Cinéma intégré · Lutron Alisse",
+    "description": "Une séquence illustrée autour de la commande et de la toile de projection.",
+    "category": "eclairage",
+    "nature": "illustration",
+    "series": null,
+    "published": "2026-11-27",
+    "tags": [
+      "Frequence TV",
+      "éclairage"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "vertical",
+        "label": "9:16",
+        "url": "/videos/av-channel/cinema-integre-vertical-3bbf4288b6.mp4",
+        "poster": "/videos/av-channel/cinema-integre-vertical-3bbf4288b6.jpg",
+        "playerPoster": "/videos/av-channel/cinema-integre-vertical-3bbf4288b6-player.jpg",
+        "duration": 10,
+        "width": 720,
+        "height": 1280,
+        "audio": true,
+        "bytes": 2458773,
+        "sha256": "d0a31ba38cf5991ddcd749b5ba50a6b493319da6ded93942acef5a35b241d0bd",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "reveil-dans-une-suite",
+    "title": "Réveil dans une suite",
+    "description": "Ouverture des rideaux et lumière du matin dans une suite fictive.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": null,
+    "published": "2026-11-27",
+    "tags": [
+      "Frequence TV",
+      "éclairage"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "horizontal",
+        "label": "16:9",
+        "url": "/videos/av-channel/reveil-dans-une-suite-horizontal-b1509d6b08.mp4",
+        "poster": "/videos/av-channel/reveil-dans-une-suite-horizontal-b1509d6b08.jpg",
+        "playerPoster": "/videos/av-channel/reveil-dans-une-suite-horizontal-b1509d6b08-player.jpg",
+        "duration": 10,
+        "width": 1280,
+        "height": 720,
+        "audio": true,
+        "bytes": 2096207,
+        "sha256": "11e7aa5d496dc82804e0dfde6500d56269bac814b9f8f17bdc3e54a876b73674",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "commande-et-lumiere",
+    "title": "Commande et lumière · Lutron Palladiom",
+    "description": "Une illustration du geste sur un clavier et de l’ambiance lumineuse.",
+    "category": "eclairage",
+    "nature": "illustration",
+    "series": null,
+    "published": "2026-11-27",
+    "tags": [
+      "Frequence TV",
+      "éclairage"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "vertical",
+        "label": "9:16",
+        "url": "/videos/av-channel/commande-et-lumiere-vertical-526bfaadce.mp4",
+        "poster": "/videos/av-channel/commande-et-lumiere-vertical-526bfaadce.jpg",
+        "playerPoster": "/videos/av-channel/commande-et-lumiere-vertical-526bfaadce-player.jpg",
+        "duration": 10,
+        "width": 720,
+        "height": 1280,
+        "audio": true,
+        "bytes": 1691630,
+        "sha256": "ae5611737b1d0cc6acc5848f5cd4db80a888d9d2cce499a3626f0ac227b69657",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "crestron-une-ambiance",
+    "title": "Une ambiance en un seul geste",
+    "description": "Une interface Crestron réelle réincrustée dans une scène illustrative. Les commandes sont simulées.",
+    "category": "interfaces",
+    "nature": "illustration",
+    "series": null,
+    "published": "2026-11-27",
+    "tags": [
+      "Frequence TV",
+      "Crestron"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "horizontal",
+        "label": "16:9",
+        "url": "/videos/av-channel/crestron-une-ambiance-horizontal-16b82b61d5.mp4",
+        "poster": "/videos/av-channel/crestron-une-ambiance-horizontal-16b82b61d5.jpg",
+        "playerPoster": "/videos/av-channel/crestron-une-ambiance-horizontal-16b82b61d5-player.jpg",
+        "duration": 10,
+        "width": 1280,
+        "height": 720,
+        "audio": true,
+        "bytes": 1885265,
+        "sha256": "b1d307239e1c48f84e766126e1a085a1d7c1ca8c06035b5598ae841666e6cebb",
+        "burnedCaptions": false
+      },
+      {
+        "id": "social",
+        "label": "4:5",
+        "url": "/videos/av-channel/crestron-une-ambiance-social-c7d45036d6.mp4",
+        "poster": "/videos/av-channel/crestron-une-ambiance-social-c7d45036d6.jpg",
+        "playerPoster": "/videos/av-channel/crestron-une-ambiance-social-c7d45036d6-player.jpg",
+        "duration": 10,
+        "width": 720,
+        "height": 900,
+        "audio": true,
+        "bytes": 891685,
+        "sha256": "a96a9f5afeb6b08a737faa113145173fb85da1fbf99cdef4ef3a3d960c2379a2",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "tv-escamotable",
+    "title": "La télévision se révèle",
+    "description": "Téléviseur escamotable et journal fictif : une démonstration illustrée du scénario audiovisuel.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": null,
+    "published": "2026-11-27",
+    "tags": [
+      "Frequence TV",
+      "éclairage"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "horizontal",
+        "label": "16:9",
+        "url": "/videos/av-channel/tv-escamotable-horizontal-3bbfb47ecf.mp4",
+        "poster": "/videos/av-channel/tv-escamotable-horizontal-3bbfb47ecf.jpg",
+        "playerPoster": "/videos/av-channel/tv-escamotable-horizontal-3bbfb47ecf-player.jpg",
+        "duration": 10,
+        "width": 1280,
+        "height": 720,
+        "audio": true,
+        "bytes": 1427758,
+        "sha256": "f27195826cdcbe767b9332756a07742b168b88b6b3ce5dc9a20f969b8e622d4e",
+        "burnedCaptions": false
+      },
+      {
+        "id": "social",
+        "label": "4:5",
+        "url": "/videos/av-channel/tv-escamotable-social-eb1582d6e8.mp4",
+        "poster": "/videos/av-channel/tv-escamotable-social-eb1582d6e8.jpg",
+        "playerPoster": "/videos/av-channel/tv-escamotable-social-eb1582d6e8-player.jpg",
+        "duration": 10,
+        "width": 720,
+        "height": 900,
+        "audio": true,
+        "bytes": 577287,
+        "sha256": "90be45f3f619d68fb9813d4b203012d45b799d92f009f0215e868eb1b9a142c6",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "rideaux-ouverture-fermeture",
+    "title": "Les rideaux, du jour à l’intimité",
+    "description": "Ouverture puis fermeture des rideaux, avec une interface de démonstration.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": null,
+    "published": "2026-11-27",
+    "tags": [
+      "Frequence TV",
+      "éclairage"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "horizontal",
+        "label": "16:9",
+        "url": "/videos/av-channel/rideaux-ouverture-fermeture-horizontal-1df2852d93.mp4",
+        "poster": "/videos/av-channel/rideaux-ouverture-fermeture-horizontal-1df2852d93.jpg",
+        "playerPoster": "/videos/av-channel/rideaux-ouverture-fermeture-horizontal-1df2852d93-player.jpg",
+        "duration": 10,
+        "width": 1278,
+        "height": 720,
+        "audio": true,
+        "bytes": 1949707,
+        "sha256": "a1e8c771308de2f3b6d8640c4daed07e8b067c1125b67dff4dbc7e4fa4fd1ab0",
+        "burnedCaptions": false
+      },
+      {
+        "id": "social",
+        "label": "4:5",
+        "url": "/videos/av-channel/rideaux-ouverture-fermeture-social-1ab829747c.mp4",
+        "poster": "/videos/av-channel/rideaux-ouverture-fermeture-social-1ab829747c.jpg",
+        "playerPoster": "/videos/av-channel/rideaux-ouverture-fermeture-social-1ab829747c-player.jpg",
+        "duration": 10,
+        "width": 720,
+        "height": 900,
+        "audio": true,
+        "bytes": 926527,
+        "sha256": "73b1afb23f93b9351d4e1fe0f709bcd9be8d43aeee27c4a3f2bf0830923c6ffc",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "stores-montee-descente",
+    "title": "La lumière au rythme des stores",
+    "description": "Une séquence illustrative de montée et de descente des stores.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": null,
+    "published": "2026-11-27",
+    "tags": [
+      "Frequence TV",
+      "éclairage"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "horizontal",
+        "label": "16:9",
+        "url": "/videos/av-channel/stores-montee-descente-horizontal-41d9ce8227.mp4",
+        "poster": "/videos/av-channel/stores-montee-descente-horizontal-41d9ce8227.jpg",
+        "playerPoster": "/videos/av-channel/stores-montee-descente-horizontal-41d9ce8227-player.jpg",
+        "duration": 10,
+        "width": 1278,
+        "height": 720,
+        "audio": true,
+        "bytes": 1978885,
+        "sha256": "e615088e6449351044734036aa842ab68ed3221a374a0a41209158ef3ca94823",
+        "burnedCaptions": false
+      },
+      {
+        "id": "social",
+        "label": "4:5",
+        "url": "/videos/av-channel/stores-montee-descente-social-63bb3ca3ce.mp4",
+        "poster": "/videos/av-channel/stores-montee-descente-social-63bb3ca3ce.jpg",
+        "playerPoster": "/videos/av-channel/stores-montee-descente-social-63bb3ca3ce-player.jpg",
+        "duration": 10,
+        "width": 720,
+        "height": 900,
+        "audio": true,
+        "bytes": 899849,
+        "sha256": "a3c739640fbf2795ec63ac4612a689067a4c5ec55e7f3e7907f933daf7013cbb",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "alarme-simulation",
+    "title": "Un départ en toute simplicité",
+    "description": "Armement simulé d’une alarme depuis une interface de démonstration.",
+    "category": "interfaces",
+    "nature": "illustration",
+    "series": null,
+    "published": "2026-11-27",
+    "tags": [
+      "Frequence TV",
+      "Crestron"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "horizontal",
+        "label": "16:9",
+        "url": "/videos/av-channel/alarme-simulation-horizontal-1dead00ba0.mp4",
+        "poster": "/videos/av-channel/alarme-simulation-horizontal-1dead00ba0.jpg",
+        "playerPoster": "/videos/av-channel/alarme-simulation-horizontal-1dead00ba0-player.jpg",
+        "duration": 10,
+        "width": 1280,
+        "height": 720,
+        "audio": true,
+        "bytes": 1397431,
+        "sha256": "1a76872077b4eb77fb57ba61110e02b3e8f2ad6590e16f249bc16bc7961ef54b",
+        "burnedCaptions": false
+      },
+      {
+        "id": "social",
+        "label": "4:5",
+        "url": "/videos/av-channel/alarme-simulation-social-8d958ca4b8.mp4",
+        "poster": "/videos/av-channel/alarme-simulation-social-8d958ca4b8.jpg",
+        "playerPoster": "/videos/av-channel/alarme-simulation-social-8d958ca4b8-player.jpg",
+        "duration": 10,
+        "width": 720,
+        "height": 900,
+        "audio": true,
+        "bytes": 702610,
+        "sha256": "5884334f616f0d1df23c5e31df72e2f2c9cda2abe4b93e8d4b67b0aca7c2f984",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "villa-sequence-01",
+    "title": "Le début de la journée",
+    "description": "Une séquence du prototype AV Channel : la vie quotidienne dans une villa connectée fictive.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": "une-journee-connectee",
+    "published": "2026-09-21",
+    "tags": [
+      "Villa",
+      "AV Channel",
+      "prototype",
+      "Crestron"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "original",
+        "label": "Version originale",
+        "url": "/videos/av-channel/villa-sequence-01-original-f9cce8c324.mp4",
+        "poster": "/videos/av-channel/villa-sequence-01-original-f9cce8c324.jpg",
+        "playerPoster": "/videos/av-channel/villa-sequence-01-original-f9cce8c324-player.jpg",
+        "duration": 42,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 10548710,
+        "sha256": "09eb636379d9c9b2ae65a0dd73371e82f7a031e02868015e38e05dea9a43c18e",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "villa-sequence-02",
+    "title": "L’arrivée au garage",
+    "description": "Une séquence du prototype AV Channel : la vie quotidienne dans une villa connectée fictive.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": "une-journee-connectee",
+    "published": "2026-09-21",
+    "tags": [
+      "Villa",
+      "AV Channel",
+      "prototype",
+      "Crestron"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "original",
+        "label": "Version originale",
+        "url": "/videos/av-channel/villa-sequence-02-original-7d4393fd3c.mp4",
+        "poster": "/videos/av-channel/villa-sequence-02-original-7d4393fd3c.jpg",
+        "playerPoster": "/videos/av-channel/villa-sequence-02-original-7d4393fd3c-player.jpg",
+        "duration": 29,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 6062705,
+        "sha256": "95752488cae237799630fc29e02d1f78d894e2a2a0fb6ab0dc7dab09a66cbed7",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "villa-sequence-03",
+    "title": "Une pause au sauna",
+    "description": "Une séquence du prototype AV Channel : la vie quotidienne dans une villa connectée fictive.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": "une-journee-connectee",
+    "published": "2026-09-21",
+    "tags": [
+      "Villa",
+      "AV Channel",
+      "prototype",
+      "Crestron"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "original",
+        "label": "Version originale",
+        "url": "/videos/av-channel/villa-sequence-03-original-53a9c7f9d6.mp4",
+        "poster": "/videos/av-channel/villa-sequence-03-original-53a9c7f9d6.jpg",
+        "playerPoster": "/videos/av-channel/villa-sequence-03-original-53a9c7f9d6-player.jpg",
+        "duration": 5.04,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 484019,
+        "sha256": "cee1eeb5e5ca132c4fce1fc6dc07b3ae7c0320ebf8df0705df5ddd3332f78d17",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "villa-sequence-04",
+    "title": "La douche",
+    "description": "Une séquence du prototype AV Channel : la vie quotidienne dans une villa connectée fictive.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": "une-journee-connectee",
+    "published": "2026-09-21",
+    "tags": [
+      "Villa",
+      "AV Channel",
+      "prototype",
+      "Crestron"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "original",
+        "label": "Version originale",
+        "url": "/videos/av-channel/villa-sequence-04-original-446a0a87db.mp4",
+        "poster": "/videos/av-channel/villa-sequence-04-original-446a0a87db.jpg",
+        "playerPoster": "/videos/av-channel/villa-sequence-04-original-446a0a87db-player.jpg",
+        "duration": 5.04,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 2204211,
+        "sha256": "f388262c59e440424aec9ac95ecd7b1662008638bd21c4aa4af918a3c0dc601d",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "villa-sequence-05",
+    "title": "Un moment en famille",
+    "description": "Une séquence du prototype AV Channel : la vie quotidienne dans une villa connectée fictive.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": "une-journee-connectee",
+    "published": "2026-09-21",
+    "tags": [
+      "Villa",
+      "AV Channel",
+      "prototype",
+      "Crestron"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "original",
+        "label": "Version originale",
+        "url": "/videos/av-channel/villa-sequence-05-original-cf2761e861.mp4",
+        "poster": "/videos/av-channel/villa-sequence-05-original-cf2761e861.jpg",
+        "playerPoster": "/videos/av-channel/villa-sequence-05-original-cf2761e861-player.jpg",
+        "duration": 5.04,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 1235679,
+        "sha256": "753e2ca6074ae53863c397ea76a134c3960d7788309e8fc417db74bf3b04f53b",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "villa-sequence-06",
+    "title": "La télévision sur tablette",
+    "description": "Une séquence du prototype AV Channel : la vie quotidienne dans une villa connectée fictive.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": "une-journee-connectee",
+    "published": "2026-09-21",
+    "tags": [
+      "Villa",
+      "AV Channel",
+      "prototype",
+      "Crestron"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "original",
+        "label": "Version originale",
+        "url": "/videos/av-channel/villa-sequence-06-original-ba22d2e00f.mp4",
+        "poster": "/videos/av-channel/villa-sequence-06-original-ba22d2e00f.jpg",
+        "playerPoster": "/videos/av-channel/villa-sequence-06-original-ba22d2e00f-player.jpg",
+        "duration": 5.04,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 1707457,
+        "sha256": "4ecdf9bb2b989fe368d12ac2f4cbda4a44e83532148b9bd2c9954aa9b8a59666",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "villa-sequence-07",
+    "title": "Le mode réception",
+    "description": "Une séquence du prototype AV Channel : la vie quotidienne dans une villa connectée fictive.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": "une-journee-connectee",
+    "published": "2026-09-21",
+    "tags": [
+      "Villa",
+      "AV Channel",
+      "prototype",
+      "Crestron"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "original",
+        "label": "Version originale",
+        "url": "/videos/av-channel/villa-sequence-07-original-9972d107a2.mp4",
+        "poster": "/videos/av-channel/villa-sequence-07-original-9972d107a2.jpg",
+        "playerPoster": "/videos/av-channel/villa-sequence-07-original-9972d107a2-player.jpg",
+        "duration": 5.04,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 2434255,
+        "sha256": "7e89c4a1bcbff6bb642ff33dcbe4ebe41aaff9ef0abee898f298413a2685926c",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "villa-sequence-08",
+    "title": "Au bar",
+    "description": "Une séquence du prototype AV Channel : la vie quotidienne dans une villa connectée fictive.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": "une-journee-connectee",
+    "published": "2026-09-21",
+    "tags": [
+      "Villa",
+      "AV Channel",
+      "prototype",
+      "Crestron"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "original",
+        "label": "Version originale",
+        "url": "/videos/av-channel/villa-sequence-08-original-e896172f26.mp4",
+        "poster": "/videos/av-channel/villa-sequence-08-original-e896172f26.jpg",
+        "playerPoster": "/videos/av-channel/villa-sequence-08-original-e896172f26-player.jpg",
+        "duration": 5.04,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 1682434,
+        "sha256": "fe8502b8180746a2f072848f05ff06c391ff082fc2fa436b2becb019ac7d8679",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "villa-sequence-09",
+    "title": "Le dîner",
+    "description": "Une séquence du prototype AV Channel : la vie quotidienne dans une villa connectée fictive.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": "une-journee-connectee",
+    "published": "2026-09-21",
+    "tags": [
+      "Villa",
+      "AV Channel",
+      "prototype",
+      "Crestron"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "original",
+        "label": "Version originale",
+        "url": "/videos/av-channel/villa-sequence-09-original-6ce4755964.mp4",
+        "poster": "/videos/av-channel/villa-sequence-09-original-6ce4755964.jpg",
+        "playerPoster": "/videos/av-channel/villa-sequence-09-original-6ce4755964-player.jpg",
+        "duration": 5.04,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 1105518,
+        "sha256": "a99e7b8328858694c1bcaf6b5747633aa73b3f82e327f4b00432a8781fb1135c",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "villa-sequence-10",
+    "title": "La fin du dîner",
+    "description": "Une séquence du prototype AV Channel : la vie quotidienne dans une villa connectée fictive.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": "une-journee-connectee",
+    "published": "2026-09-21",
+    "tags": [
+      "Villa",
+      "AV Channel",
+      "prototype",
+      "Crestron"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "original",
+        "label": "Version originale",
+        "url": "/videos/av-channel/villa-sequence-10-original-d6d569cb48.mp4",
+        "poster": "/videos/av-channel/villa-sequence-10-original-d6d569cb48.jpg",
+        "playerPoster": "/videos/av-channel/villa-sequence-10-original-d6d569cb48-player.jpg",
+        "duration": 5.04,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 1073185,
+        "sha256": "5752810a8e64eea678bd6816a824ec634a5ae5ed8e59e871f7b57bb7a1813c9a",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "villa-sequence-11",
+    "title": "L’escalier",
+    "description": "Une séquence du prototype AV Channel : la vie quotidienne dans une villa connectée fictive.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": "une-journee-connectee",
+    "published": "2026-09-21",
+    "tags": [
+      "Villa",
+      "AV Channel",
+      "prototype",
+      "Crestron"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "original",
+        "label": "Version originale",
+        "url": "/videos/av-channel/villa-sequence-11-original-48c5a0301e.mp4",
+        "poster": "/videos/av-channel/villa-sequence-11-original-48c5a0301e.jpg",
+        "playerPoster": "/videos/av-channel/villa-sequence-11-original-48c5a0301e-player.jpg",
+        "duration": 5.04,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 1368163,
+        "sha256": "6fd7178de420214a93de44fd2ee4217a8621271ac373b4460033e07a88349c56",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "villa-sequence-12",
+    "title": "Les commandes à l’étage",
+    "description": "Une séquence du prototype AV Channel : la vie quotidienne dans une villa connectée fictive.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": "une-journee-connectee",
+    "published": "2026-09-21",
+    "tags": [
+      "Villa",
+      "AV Channel",
+      "prototype",
+      "Crestron"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "original",
+        "label": "Version originale",
+        "url": "/videos/av-channel/villa-sequence-12-original-f14f31e7d6.mp4",
+        "poster": "/videos/av-channel/villa-sequence-12-original-f14f31e7d6.jpg",
+        "playerPoster": "/videos/av-channel/villa-sequence-12-original-f14f31e7d6-player.jpg",
+        "duration": 5.04,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 1069854,
+        "sha256": "2f7059ffd5189e067db38274dfe344da27f7c18d5359948053a871c903555226",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "villa-sequence-13",
+    "title": "L’heure du coucher",
+    "description": "Une séquence du prototype AV Channel : la vie quotidienne dans une villa connectée fictive.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": "une-journee-connectee",
+    "published": "2026-09-21",
+    "tags": [
+      "Villa",
+      "AV Channel",
+      "prototype",
+      "Crestron"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "original",
+        "label": "Version originale",
+        "url": "/videos/av-channel/villa-sequence-13-original-33feb79872.mp4",
+        "poster": "/videos/av-channel/villa-sequence-13-original-33feb79872.jpg",
+        "playerPoster": "/videos/av-channel/villa-sequence-13-original-33feb79872-player.jpg",
+        "duration": 5.04,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 823767,
+        "sha256": "b6112a0d94d960f2cde9ab37a683b6729c5a46e4940ff9612c2ac354c9d157b9",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "villa-sequence-14",
+    "title": "Une dernière commande",
+    "description": "Une séquence du prototype AV Channel : la vie quotidienne dans une villa connectée fictive.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": "une-journee-connectee",
+    "published": "2026-09-21",
+    "tags": [
+      "Villa",
+      "AV Channel",
+      "prototype",
+      "Crestron"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "original",
+        "label": "Version originale",
+        "url": "/videos/av-channel/villa-sequence-14-original-3d1ea5b6cb.mp4",
+        "poster": "/videos/av-channel/villa-sequence-14-original-3d1ea5b6cb.jpg",
+        "playerPoster": "/videos/av-channel/villa-sequence-14-original-3d1ea5b6cb-player.jpg",
+        "duration": 7.04,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 1140239,
+        "sha256": "05205a51a5a4277192f788d5f025de9ceed24a12bd44012b57823a32e2efd11e",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "villa-sequence-15",
+    "title": "Bonne nuit, depuis la piscine",
+    "description": "Une séquence du prototype AV Channel : la vie quotidienne dans une villa connectée fictive.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": "une-journee-connectee",
+    "published": "2026-09-21",
+    "tags": [
+      "Villa",
+      "AV Channel",
+      "prototype",
+      "Crestron"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "original",
+        "label": "Version originale",
+        "url": "/videos/av-channel/villa-sequence-15-original-d2c08695b3.mp4",
+        "poster": "/videos/av-channel/villa-sequence-15-original-d2c08695b3.jpg",
+        "playerPoster": "/videos/av-channel/villa-sequence-15-original-d2c08695b3-player.jpg",
+        "duration": 5.04,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 1290293,
+        "sha256": "b646448b6a51bdc0f6392ac28c018a8389f281288bf69e9ca459faea9c0a9763",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "une-journee-connectee",
+    "title": "Une journée connectée · le film",
+    "description": "Un film de démonstration de la vie dans une maison connectée. Deux éditions sont disponibles.",
+    "category": "vie-connectee",
+    "nature": "illustration",
+    "series": null,
+    "published": "2026-09-21",
+    "tags": [
+      "Villa",
+      "film",
+      "Frequence TV"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "edition-2",
+        "label": "Édition 2",
+        "url": "/videos/ftv-film-v2.mp4",
+        "poster": "/videos/av-channel/une-journee-connectee-edition-2-fce1af9229.jpg",
+        "playerPoster": "/videos/av-channel/une-journee-connectee-edition-2-fce1af9229-player.jpg",
+        "duration": 80.46,
+        "width": 1920,
+        "height": 1080,
+        "audio": false,
+        "bytes": 12047212,
+        "sha256": "fce1af9229f1cb7caf7ae549b249deb95aeab92590d17533698a6770c7d3f786",
+        "burnedCaptions": false
+      },
+      {
+        "id": "edition-1",
+        "label": "Édition 1",
+        "url": "/videos/ftv-film-v1.mp4",
+        "poster": "/videos/av-channel/une-journee-connectee-edition-1-92cb26479d.jpg",
+        "playerPoster": "/videos/av-channel/une-journee-connectee-edition-1-92cb26479d-player.jpg",
+        "duration": 81.13,
+        "width": 1920,
+        "height": 1080,
+        "audio": false,
+        "bytes": 12662885,
+        "sha256": "92cb26479d389eee04b74c21d714fa4ab77651cb0c5c24396c4164289c3a0179",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "programme-aventures",
+    "title": "Film d’aventures",
+    "description": "Programme illustratif muet créé pour les téléviseurs des interfaces de démonstration.",
+    "category": "programmes",
+    "nature": "illustration",
+    "series": null,
+    "published": "2026-12-25",
+    "tags": [
+      "programme TV",
+      "simulation",
+      "Film d’aventures"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "horizontal",
+        "label": "16:9 · muet",
+        "url": "/plan3d/media/adventure-60s-v1.mp4",
+        "poster": "/videos/av-channel/programme-aventures-horizontal-01b141e355.jpg",
+        "playerPoster": "/videos/av-channel/programme-aventures-horizontal-01b141e355-player.jpg",
+        "duration": 60.13,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 12319485,
+        "sha256": "01b141e355454a66948d0f08734ba8d7f2a68c4f9140153831b7ee82e66d2431",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "programme-course-automobile",
+    "title": "Course automobile",
+    "description": "Programme illustratif muet créé pour les téléviseurs des interfaces de démonstration.",
+    "category": "programmes",
+    "nature": "illustration",
+    "series": null,
+    "published": "2026-12-25",
+    "tags": [
+      "programme TV",
+      "simulation",
+      "Course automobile"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "horizontal",
+        "label": "16:9 · muet",
+        "url": "/plan3d/media/f1-runway.mp4",
+        "poster": "/videos/av-channel/programme-course-automobile-horizontal-14d1bcfa2f.jpg",
+        "playerPoster": "/videos/av-channel/programme-course-automobile-horizontal-14d1bcfa2f-player.jpg",
+        "duration": 10.04,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 2419635,
+        "sha256": "14d1bcfa2f853e00fbff33437bf732e7e7ecc42fc666eaee83a1b808fedc8f3e",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "programme-football",
+    "title": "Football",
+    "description": "Programme illustratif muet créé pour les téléviseurs des interfaces de démonstration.",
+    "category": "programmes",
+    "nature": "illustration",
+    "series": null,
+    "published": "2026-12-25",
+    "tags": [
+      "programme TV",
+      "simulation",
+      "Football"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "horizontal",
+        "label": "16:9 · muet",
+        "url": "/plan3d/media/football-pressing.mp4",
+        "poster": "/videos/av-channel/programme-football-horizontal-1832a87482.jpg",
+        "playerPoster": "/videos/av-channel/programme-football-horizontal-1832a87482-player.jpg",
+        "duration": 20,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 2489366,
+        "sha256": "1832a87482fefa87fc0cc74a3c4ebc9ff3f36031aeb2219049c4ddf44c3675a0",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "programme-tennis",
+    "title": "Tennis",
+    "description": "Programme illustratif muet créé pour les téléviseurs des interfaces de démonstration.",
+    "category": "programmes",
+    "nature": "illustration",
+    "series": null,
+    "published": "2026-12-25",
+    "tags": [
+      "programme TV",
+      "simulation",
+      "Tennis"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "horizontal",
+        "label": "16:9 · muet",
+        "url": "/plan3d/media/tennis-two-angles.mp4",
+        "poster": "/videos/av-channel/programme-tennis-horizontal-725a4e75b0.jpg",
+        "playerPoster": "/videos/av-channel/programme-tennis-horizontal-725a4e75b0-player.jpg",
+        "duration": 10,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 881991,
+        "sha256": "725a4e75b0ff6ba6d31f74950164e31122905f9a48019db84d3150b2ef9ddbcf",
+        "burnedCaptions": false
+      }
+    ]
+  },
+  {
+    "id": "programme-ski-alpin",
+    "title": "Ski alpin",
+    "description": "Programme illustratif muet créé pour les téléviseurs des interfaces de démonstration.",
+    "category": "programmes",
+    "nature": "illustration",
+    "series": null,
+    "published": "2026-12-25",
+    "tags": [
+      "programme TV",
+      "simulation",
+      "Ski alpin"
+    ],
+    "featured": false,
+    "variants": [
+      {
+        "id": "horizontal",
+        "label": "16:9 · muet",
+        "url": "/plan3d/media/ski-alpin-v1.mp4",
+        "poster": "/videos/av-channel/programme-ski-alpin-horizontal-899f1cfc7c.jpg",
+        "playerPoster": "/videos/av-channel/programme-ski-alpin-horizontal-899f1cfc7c-player.jpg",
+        "duration": 10.04,
+        "width": 1280,
+        "height": 720,
+        "audio": false,
+        "bytes": 2273046,
+        "sha256": "899f1cfc7c6c509d2370de817ac20addf4748168ad5e490be3d341179ff2ce6a",
+        "burnedCaptions": false
+      }
+    ]
+  }
+]

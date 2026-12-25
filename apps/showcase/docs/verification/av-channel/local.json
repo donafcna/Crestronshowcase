@@ -1,0 +1,399 @@
+{
+  "base": "http://127.0.0.1:4186",
+  "checks": [
+    "Catalogue complet",
+    "Aucune vidéo téléchargée avant ouverture",
+    "Aucun lecteur/signal sonore au chargement",
+    "Toutes les vignettes chargées",
+    "Desktop sans débordement",
+    "Contraste desktop ≥4:1",
+    "Filtre chantier",
+    "Filtre eclairage",
+    "Filtre interfaces",
+    "Filtre vie-connectee",
+    "Filtre programmes",
+    "Recherche sans accents et casse",
+    "État vide",
+    "Filtre formats portrait",
+    "Tri A–Z",
+    "Lien direct film",
+    "Lecture volontaire uniquement",
+    "Sous-titres VTT disponibles",
+    "Lecture réelle H.264/AAC",
+    "Partage avec format",
+    "Changement vers le format vertical",
+    "Un seul lecteur après changement",
+    "Pas de doublon de sous-titres incrustés",
+    "Langue en sans débordement",
+    "Langue en contraste ≥4:1",
+    "Langue de sans débordement",
+    "Langue de contraste ≥4:1",
+    "Langue fr sans débordement",
+    "Langue fr contraste ≥4:1",
+    "Film inconnu expliqué",
+    "Accès depuis le site et retour aux interfaces",
+    "Média du-plan-a-la-lumiere/horizontal",
+    "Média du-plan-a-la-lumiere/vertical",
+    "Média phz-un-geste-une-ambiance/horizontal",
+    "Média salon-au-crepuscule/horizontal",
+    "Média cinema-integre/vertical",
+    "Média reveil-dans-une-suite/horizontal",
+    "Média commande-et-lumiere/vertical",
+    "Média crestron-une-ambiance/horizontal",
+    "Média crestron-une-ambiance/social",
+    "Média tv-escamotable/horizontal",
+    "Média tv-escamotable/social",
+    "Média rideaux-ouverture-fermeture/horizontal",
+    "Média rideaux-ouverture-fermeture/social",
+    "Média stores-montee-descente/horizontal",
+    "Média stores-montee-descente/social",
+    "Média alarme-simulation/horizontal",
+    "Média alarme-simulation/social",
+    "Média villa-sequence-01/original",
+    "Média villa-sequence-02/original",
+    "Média villa-sequence-03/original",
+    "Média villa-sequence-04/original",
+    "Média villa-sequence-05/original",
+    "Média villa-sequence-06/original",
+    "Média villa-sequence-07/original",
+    "Média villa-sequence-08/original",
+    "Média villa-sequence-09/original",
+    "Média villa-sequence-10/original",
+    "Média villa-sequence-11/original",
+    "Média villa-sequence-12/original",
+    "Média villa-sequence-13/original",
+    "Média villa-sequence-14/original",
+    "Média villa-sequence-15/original",
+    "Média une-journee-connectee/edition-2",
+    "Média une-journee-connectee/edition-1",
+    "Média programme-aventures/horizontal",
+    "Média programme-course-automobile/horizontal",
+    "Média programme-football/horizontal",
+    "Média programme-tennis/horizontal",
+    "Média programme-ski-alpin/horizontal",
+    "Lecture partielle HTTP Range",
+    "Canal accessible sur iPhone sans redirection démo",
+    "Mobile sans débordement",
+    "Mobile contraste ≥4:1",
+    "Lecteur portrait mobile sans débordement",
+    "Entrée depuis le catalogue tactile",
+    "Aucune erreur JavaScript"
+  ],
+  "media": [
+    {
+      "film": "du-plan-a-la-lumiere",
+      "format": "horizontal",
+      "ok": true,
+      "duration": 54,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "du-plan-a-la-lumiere",
+      "format": "vertical",
+      "ok": true,
+      "duration": 54,
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "film": "phz-un-geste-une-ambiance",
+      "format": "horizontal",
+      "ok": true,
+      "duration": 34.6,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "salon-au-crepuscule",
+      "format": "horizontal",
+      "ok": true,
+      "duration": 10,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "cinema-integre",
+      "format": "vertical",
+      "ok": true,
+      "duration": 10,
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "film": "reveil-dans-une-suite",
+      "format": "horizontal",
+      "ok": true,
+      "duration": 10,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "commande-et-lumiere",
+      "format": "vertical",
+      "ok": true,
+      "duration": 10,
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "film": "crestron-une-ambiance",
+      "format": "horizontal",
+      "ok": true,
+      "duration": 10,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "crestron-une-ambiance",
+      "format": "social",
+      "ok": true,
+      "duration": 10,
+      "width": 720,
+      "height": 900
+    },
+    {
+      "film": "tv-escamotable",
+      "format": "horizontal",
+      "ok": true,
+      "duration": 10,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "tv-escamotable",
+      "format": "social",
+      "ok": true,
+      "duration": 10,
+      "width": 720,
+      "height": 900
+    },
+    {
+      "film": "rideaux-ouverture-fermeture",
+      "format": "horizontal",
+      "ok": true,
+      "duration": 10,
+      "width": 1278,
+      "height": 720
+    },
+    {
+      "film": "rideaux-ouverture-fermeture",
+      "format": "social",
+      "ok": true,
+      "duration": 10,
+      "width": 720,
+      "height": 900
+    },
+    {
+      "film": "stores-montee-descente",
+      "format": "horizontal",
+      "ok": true,
+      "duration": 10,
+      "width": 1278,
+      "height": 720
+    },
+    {
+      "film": "stores-montee-descente",
+      "format": "social",
+      "ok": true,
+      "duration": 10,
+      "width": 720,
+      "height": 900
+    },
+    {
+      "film": "alarme-simulation",
+      "format": "horizontal",
+      "ok": true,
+      "duration": 10,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "alarme-simulation",
+      "format": "social",
+      "ok": true,
+      "duration": 10,
+      "width": 720,
+      "height": 900
+    },
+    {
+      "film": "villa-sequence-01",
+      "format": "original",
+      "ok": true,
+      "duration": 42,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "villa-sequence-02",
+      "format": "original",
+      "ok": true,
+      "duration": 29,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "villa-sequence-03",
+      "format": "original",
+      "ok": true,
+      "duration": 5.041667,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "villa-sequence-04",
+      "format": "original",
+      "ok": true,
+      "duration": 5.041667,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "villa-sequence-05",
+      "format": "original",
+      "ok": true,
+      "duration": 5.041667,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "villa-sequence-06",
+      "format": "original",
+      "ok": true,
+      "duration": 5.041667,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "villa-sequence-07",
+      "format": "original",
+      "ok": true,
+      "duration": 5.041667,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "villa-sequence-08",
+      "format": "original",
+      "ok": true,
+      "duration": 5.041667,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "villa-sequence-09",
+      "format": "original",
+      "ok": true,
+      "duration": 5.041667,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "villa-sequence-10",
+      "format": "original",
+      "ok": true,
+      "duration": 5.041667,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "villa-sequence-11",
+      "format": "original",
+      "ok": true,
+      "duration": 5.041667,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "villa-sequence-12",
+      "format": "original",
+      "ok": true,
+      "duration": 5.041667,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "villa-sequence-13",
+      "format": "original",
+      "ok": true,
+      "duration": 5.041667,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "villa-sequence-14",
+      "format": "original",
+      "ok": true,
+      "duration": 7.041667,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "villa-sequence-15",
+      "format": "original",
+      "ok": true,
+      "duration": 5.041667,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "une-journee-connectee",
+      "format": "edition-2",
+      "ok": true,
+      "duration": 80.458333,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "film": "une-journee-connectee",
+      "format": "edition-1",
+      "ok": true,
+      "duration": 81.125,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "film": "programme-aventures",
+      "format": "horizontal",
+      "ok": true,
+      "duration": 60.125,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "programme-course-automobile",
+      "format": "horizontal",
+      "ok": true,
+      "duration": 10.041667,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "programme-football",
+      "format": "horizontal",
+      "ok": true,
+      "duration": 20,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "programme-tennis",
+      "format": "horizontal",
+      "ok": true,
+      "duration": 10,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "film": "programme-ski-alpin",
+      "format": "horizontal",
+      "ok": true,
+      "duration": 10.041667,
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "errors": [],
+  "themes": "Page éditoriale autonome, un thème. Les trois thèmes des GUI et leurs modes ne sont pas modifiés.",
+  "count": 77
+}

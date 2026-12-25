@@ -1,6 +1,7 @@
 import React, { Suspense, useState, useEffect } from "react";
 import { Icons } from "../icons";
 import { useTranslation } from "../context/LanguageContext";
+import { Link } from "../router";
 import { projects, sectors, getProjectName } from "../data/showcaseProjects";
 import "../demo.css";
 
@@ -140,6 +141,12 @@ const DemoLauncher = ({ deviceType, onOpenProject }) => {
           </select>
         </div>
       </header>
+
+      <Link to="/av-channel" className="demo-channel-link">
+        {renderIcon("Film", 22)}
+        <span><strong>AV Channel</strong><small>{lang === "en" ? "Films and behind the scenes" : lang === "de" ? "Filme und Einblicke" : "Les films et les coulisses"}</small></span>
+        {renderIcon("ChevronRight", 20)}
+      </Link>
 
       <label className="demo-sector-filter">
         <span>{t("nav_sectors")}</span>

@@ -422,3 +422,7 @@
   .demo-rotate-icon { transform: rotate(90deg); opacity: .9; }
   .demo-rotate-lock + .demo-player-screen { visibility: hidden; }
 }
+
+/* Public film channel entry, also available in the touch catalogue. */
+.demo-channel-link{display:flex;align-items:center;gap:14px;min-height:72px;margin:0 0 22px;padding:15px 18px;border:1px solid #d5dbe5;border-radius:14px;background:#fff;color:#17233a;text-decoration:none}
+.demo-channel-link>svg:first-child{color:#a44900;flex-shrink:0}.demo-channel-link>span{display:flex;flex-direction:column;gap:3px;flex:1}.demo-channel-link strong{font-size:16px}.demo-channel-link small{font-size:13px;color:#4e5e75}.demo-channel-link:focus-visible{outline:3px solid #a44900;outline-offset:3px}

@@ -27,6 +27,8 @@ export const parsePath = (pathname) => {
   if (parts.length === 0) return { page: "dashboard" };
   const [head, a, b, c] = parts;
   switch (head) {
+    case "av-channel":
+      return { page: "av-channel", videoId: a || null };
     case "interfaces":
       return {
         page: "showcase",

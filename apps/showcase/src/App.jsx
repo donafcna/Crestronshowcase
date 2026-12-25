@@ -12,6 +12,7 @@ import { useDevModeShortcut } from "./hooks/useDevMode";
 // Pages secondaires chargées à la demande (perf. première visite)
 const Contact = lazy(() => import("./pages/Contact"));
 const ProjectSheet = lazy(() => import("./pages/ProjectSheet"));
+const AVChannel = lazy(() => import("./pages/AVChannel"));
 
 const PageLoader = () => (
   <div className="simulator-loading">
@@ -44,6 +45,10 @@ function App() {
   const mobileProjectRoute = mobileVisitor && route.page === "showcase" && route.projectId === "appartement-crans"
     ? "demo/appartement-crans"
     : "demo";
+  // The film channel is a public page on every device, including direct mobile links.
+  if (route.page === "av-channel") {
+    return <Suspense fallback={<PageLoader />}><AVChannel /></Suspense>;
+  }
   if (mobileVisitor || isDemoRoute) {
     return (
       <DemoMode

@@ -48,7 +48,7 @@ export const Sidebar = () => {
         <span className="brand-subtitle">{t("brand_subtitle")}</span>
         <div className="brand-by-logo">
           <div className="frequencetv-logo-wrapper">
-            <img src={logoFrequenceTv} alt="Fréquence TV" className="frequencetv-logo-img" />
+            <img src={logoFrequenceTv} alt="Frequence TV" className="frequencetv-logo-img" />
           </div>
         </div>
       </div>
@@ -61,6 +61,12 @@ export const Sidebar = () => {
             <Link to="/" className={navClass(currentPage === "dashboard")}>
               {renderIcon("LayoutDashboard", 18)}
               <span>{t("nav_dashboard")}</span>
+            </Link>
+          </li>
+          <li>
+            <Link to="/av-channel" className={navClass(currentPage === "av-channel")}>
+              {renderIcon("Film", 18)}
+              <span>AV Channel</span>
             </Link>
           </li>
           <li>
@@ -108,6 +114,10 @@ export const Sidebar = () => {
 
       {/* Mobile Bottom Tab Bar */}
       <div className="mobile-tab-bar">
+        <Link to="/av-channel" className={`tab-item ${currentPage === "av-channel" ? "active" : ""}`}>
+          {renderIcon("Film", 20)}
+          <span>AV Channel</span>
+        </Link>
         <Link to="/" className={`tab-item ${currentPage === "dashboard" ? "active" : ""}`}>
           {renderIcon("LayoutDashboard", 20)}
           <span>{t("nav_dashboard")}</span>
