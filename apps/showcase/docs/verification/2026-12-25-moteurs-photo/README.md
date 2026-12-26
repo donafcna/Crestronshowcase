@@ -68,3 +68,7 @@ Preuves : `rideaux-avant-apres.jpg` (8 pièces, rideaux 50 % et tout fermé, ava
 Tests : `test-shade-dynamics` + `test-curtain-drape` 15/15, `npm run build` ✓, `npx oxlint` : avertissements préexistants seulement, aucune erreur console dans les captures.
 
 Limite : l'extérieur vu par la porte du garage est un montage à partir de la photo aérienne (pas une prise de vue depuis l'intérieur) ; une image générée (Runway) serait plus juste — l'hôte de téléversement Runway n'est pas joignable depuis cette session cloud.
+
+| 11 | Chambre 1 : lampe dupliquée dans le rideau fermé | Matière prélevée dans une bande propre du paquet (`sample`/`sampleRight` calculés par `scripts/villa-curtain-samples.py` à partir des masques) ; masques complétés (Chambre 1 lampe/fleurs/table, Chambre 3 applique/plante/commode, Suite invités lampadaire). | `lot-2/rideaux-paquets-propres.jpg` |
+| 12 | Stark salon : voilage privacy au lieu du store bateau ; stores bateau : paquet qui apparaît d'un coup à l'ouverture | `VOILES` (Living) sur le modèle à chariots, matière translucide procédurale ; paquet de boucles comprimé dans la hauteur déployée. | `lot-2/stark-voile-roman.jpg`, `lot-2/stark-gui-voilage.png` |
+| 13 | Page noire Stark → FTV | Vidéo sous la toile jusqu'à prêt, présentation forcée 4 s + diagnostic, retry photos 6 s, contexte WebGL géré, chien de garde. Non reproduit en local (`switch.mjs`, `early.mjs`). | — |

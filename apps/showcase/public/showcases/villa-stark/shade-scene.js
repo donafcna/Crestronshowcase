@@ -20,6 +20,11 @@
     Master:{side:'left',quad:[[844,194],[1674,37],[1674,700],[844,549]],texture:[789,224,46,139]},
     Bedroom:{side:'right',quad:[[1301,151],[1608,89],[1608,719],[1301,664]],texture:[1609,98,61,614]}
   };
+  // Voilage « privacy » (salon) : premier moteur, rideau translucide à chariots sur toute la baie,
+  // paquet hors champ à gauche ; matière procédurale (pas de rideau photographié dans cette pièce).
+  const VOILES={
+    Living:{side:'left',quad:[[0,64],[727,218],[727,575],[0,659]],material:'voile'}
+  };
   function curtain(id,p){
     if(p<=0)return '';
     const cfg=CURTAINS[id],q=cfg.quad.map(([x,y])=>[x/16.72,y/9.41]);
@@ -40,7 +45,7 @@
   // déploiement depuis le bord d'attaque, ourlet lesté en retard, repos stable. Chargé à la
   // demande ; sans lui, l'ancien panneau à largeur variable sert de secours.
   let drapeLib=null;
-  import('/plan3d/curtain-reference.js?v=2026-12-25-drape-3').then(m=>{drapeLib=m;}).catch(()=>{drapeLib=false;});
+  import('/plan3d/curtain-reference.js?v=2026-12-25-drape-4').then(m=>{drapeLib=m;}).catch(()=>{drapeLib=false;});
   const drapes={},PLEATS=10,SUB=3;
   function pleatUnits(st,level){
     // Position des chariots (0 = paquet, 1 = course complète), cisaillée par le retard de l'ourlet.
@@ -49,8 +54,14 @@
     const u=[0];for(let k=0;k<PLEATS;k++)u.push(Math.min(1,Math.max(0,(st.carriers[k]*scale-.075)/.44)));
     return u;
   }
-  function renderCurtain(el,id,p){
-    const cfg=CURTAINS[id],q=cfg.quad.map(([x,y])=>[x/16.72,y/9.41]);
+  function renderCurtain(el,id,p,cfgOverride){
+    const cfg=cfgOverride||CURTAINS[id],q=cfg.quad.map(([x,y])=>[x/16.72,y/9.41]),voile=cfg.material==='voile',dkey=voile?id+'-voile':id;
+    if(!drapeLib&&voile){
+      // Secours sans le modèle à chariots : panneau translucide à largeur variable.
+      const a=cfg.side==='left'?0:1-p,b=cfg.side==='left'?p:1;
+      el.innerHTML=p>0?`<polygon points="${points([project(q,a,0),project(q,b,0),project(q,b,1),project(q,a,1)])}" fill="#f3eee3" fill-opacity=".48"/>`:'';
+      return;
+    }
     if(!drapeLib){
       if(!el.dataset.textured){
         const key='curtain-travel-'+id;
@@ -63,15 +74,32 @@
       el.querySelector('[data-curtain-edge]').setAttribute('d',p>0?'M'+xy(project(q,u,0))+'L'+xy(project(q,u,1)):'');
       return;
     }
-    let d=drapes[id];
+    let d=drapes[dkey];
     if(!d||d.el!==el||el.dataset.textured!=='pleats'){
-      const [tx,ty,tw,th]=cfg.texture;let html='<defs>';
-      for(let n=0;n<PLEATS*SUB;n++)html+=`<clipPath id="pleat-${id}-${n}"><polygon/></clipPath>`;
+      let html='<defs>';
+      for(let n=0;n<PLEATS*SUB;n++)html+=`<clipPath id="pleat-${dkey}-${n}"><polygon/></clipPath>`;
+      if(voile){
+        // Voile : crête claire, vallée plus dense ; trame fine ; le paysage reste lisible au travers.
+        html+=`<pattern id="voile-weave-${id}" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M1 0V3" stroke="#fff" stroke-width=".6" stroke-opacity=".5"/><path d="M0 1.5H3" stroke="#fff" stroke-width=".4" stroke-opacity=".3"/></pattern>`;
+        html+=`<linearGradient id="voile-light-${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffaf0" stop-opacity=".12"/><stop offset=".5" stop-color="#fffaf0" stop-opacity="0"/><stop offset="1" stop-color="#d8cfbf" stop-opacity=".16"/></linearGradient>`;
+        // Densité continue le long du pli : crête claire -> vallée dense -> crête (dégradés raccordés entre sous-bandes).
+        const dens=[.36,.62,.44];
+        for(let j=0;j<SUB;j++)html+=`<linearGradient id="voile-dens-${id}-${j}" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f4efe4" stop-opacity="${dens[j]}"/><stop offset="1" stop-color="#f4efe4" stop-opacity="${dens[(j+1)%SUB]}"/></linearGradient>`;
+      }
       html+='</defs>';
-      for(let n=0;n<PLEATS*SUB;n++)html+=`<g data-pleat="${n}" clip-path="url(#pleat-${id}-${n})"><svg x="0" y="0" width="1" height="1" viewBox="${tx+(n%6)*tw/6} ${ty} ${tw/6} ${th}" preserveAspectRatio="none"><image href="assets/original/room-${id}.webp" width="1672" height="941"/></svg><polygon data-valley fill="#1a140d"/></g>`;
-      html+='<path data-curtain-edge fill="none" stroke="#3d3024" stroke-opacity=".25" stroke-width="2"/>';
+      for(let n=0;n<PLEATS*SUB;n++){
+        if(voile){
+          const j=n%SUB;
+          html+=`<g data-pleat="${n}" clip-path="url(#pleat-${dkey}-${n})"><polygon data-cloth fill="url(#voile-dens-${id}-${j})"/><polygon data-weave fill="url(#voile-weave-${id})" opacity=".35"/><polygon data-glow fill="url(#voile-light-${id})"/><polygon data-valley fill="#4a4134"/></g>`;
+        }else{
+          const [tx,ty,tw,th]=cfg.texture;
+          html+=`<g data-pleat="${n}" clip-path="url(#pleat-${dkey}-${n})"><svg x="0" y="0" width="1" height="1" viewBox="${tx+(n%6)*tw/6} ${ty} ${tw/6} ${th}" preserveAspectRatio="none"><image href="assets/original/room-${id}.webp" width="1672" height="941"/></svg><polygon data-valley fill="#1a140d"/></g>`;
+        }
+      }
+      html+=voile?'<path data-curtain-edge fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><path data-curtain-hem fill="none" stroke="#6b604f" stroke-opacity=".22" stroke-width="2"/>'
+                 :'<path data-curtain-edge fill="none" stroke="#3d3024" stroke-opacity=".25" stroke-width="2"/>';
       el.innerHTML=html;el.dataset.textured='pleats';
-      d=drapes[id]={el,drape:drapeLib.createCurtainDrape(),ts:null,p,raf:0};
+      d=drapes[dkey]={el,drape:drapeLib.createCurtainDrape(),ts:null,p,raf:0};
       d.drape.restart(p);
     }
     const now=performance.now(),dt=d.ts===null?0:(now-d.ts)/1000;d.ts=now;d.p=p;
@@ -89,18 +117,24 @@
         const g=groups[n],visible=Math.abs(bT-aT)>1e-4||Math.abs(bB-aB)>1e-4;
         g.style.display=visible?'':'none';if(!visible)continue;
         clips[n].setAttribute('points',poly.map(v=>v.join(',')).join(' '));
-        const xs=poly.map(v=>v[0]),ys=poly.map(v=>v[1]),left=Math.min(...xs),topY=Math.min(...ys),w=Math.max(...xs)-left,h=Math.max(...ys)-topY;
-        const svg=g.firstElementChild;svg.setAttribute('x',left);svg.setAttribute('y',topY);svg.setAttribute('width',w+1);svg.setAttribute('height',h+1);
+        const pts=poly.map(v=>v.join(',')).join(' ');
+        if(voile){g.querySelectorAll('[data-cloth],[data-weave],[data-glow]').forEach(e=>e.setAttribute('points',pts));}
+        else{
+          const xs=poly.map(v=>v[0]),ys=poly.map(v=>v[1]),left=Math.min(...xs),topY=Math.min(...ys),w=Math.max(...xs)-left,h=Math.max(...ys)-topY;
+          const svg=g.firstElementChild;svg.setAttribute('x',left);svg.setAttribute('y',topY);svg.setAttribute('width',w+1);svg.setAttribute('height',h+1);
+        }
         // Vallée du pli : plus sombre au centre d'un pli comprimé, détendue après relâchement.
         const valley=g.querySelector('[data-valley]');valley.setAttribute('points',poly.map(v=>v.join(',')).join(' '));
-        valley.setAttribute('opacity',(j===1?.16:.05)*st.folds[k]+.02);
+        valley.setAttribute('opacity',(voile?(j===1?.10:.03):(j===1?.16:.05))*st.folds[k]+(voile?.01:.02));
       }
     }
     const lead=map(top[PLEATS]),leadB=map(bot[PLEATS]);
     el.querySelector('[data-curtain-edge]').setAttribute('d',top[PLEATS]>.002?'M'+xy(project(q,lead,0))+'L'+xy(project(q,leadB,1)):'');
+    const hem=el.querySelector('[data-curtain-hem]');
+    if(hem){const a=map(0),b=leadB;hem.setAttribute('d',top[PLEATS]>.002?'M'+xy(project(q,a,1))+'L'+xy(project(q,b,1)):'');}
     // Le tissu finit de se poser après l'arrêt du moteur : quelques images de plus, puis repos.
     cancelAnimationFrame(d.raf);
-    if(st.energy>1e-4)d.raf=requestAnimationFrame(()=>{if(drapes[id]===d&&el.isConnected)renderCurtain(el,id,d.p);});
+    if(st.energy>1e-4)d.raf=requestAnimationFrame(()=>{if(drapes[dkey]===d&&el.isConnected)renderCurtain(el,id,d.p,cfgOverride);});
   }
   function project(q,u,v){
     const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1;
@@ -121,7 +155,10 @@
     if(type==='roman'){
       const gathered=(1-p)/ROMAN_SECTION;                        // sections déjà repliées (fractionnaire)
       const loops=Math.floor(gathered), partial=gathered-loops;
-      const stackTop=Math.max(0,p-loops*ROMAN_LOOP-partial*ROMAN_LOOP*.8);
+      // Le bas du store est toujours à p : près de l'ouverture, le paquet se comprime dans la hauteur
+      // disponible au lieu d'apparaître d'un coup sur 20 % de la baie (défaut vu Salle à manger à 1 %).
+      const natural=loops*ROMAN_LOOP+partial*ROMAN_LOOP*.8, squeeze=natural>p?p/natural:1, loopH=ROMAN_LOOP*squeeze;
+      const stackTop=Math.max(0,p-natural*squeeze);
       // Pan tendu : tissu, lumière traversante, creux de chaque baguette.
       out+=`<polygon points="${band(q,0,stackTop)}" fill="${fabric}"/><polygon points="${band(q,0,stackTop)}" fill="url(#${key}-light)"/>`;
       for(let f=ROMAN_SECTION;f<stackTop-.02;f+=ROMAN_SECTION){
@@ -131,7 +168,7 @@
       // Paquet de plis : boucles empilées sous le pan, la plus récente en cours de formation.
       let v=stackTop;
       for(let n=loops;n>=0;n--){
-        const h=n===loops?ROMAN_LOOP*partial*.8:ROMAN_LOOP; if(h<.002)continue;
+        const h=n===loops?loopH*partial*.8:loopH; if(h<.0015)continue;
         out+=`<polygon points="${band(q,v,v+h)}" fill="${fabric}"/><polygon points="${band(q,v,v+h)}" fill="url(#${key}-loop)"/>`;
         v+=h;
       }
@@ -188,7 +225,7 @@
     if(root.dataset.sceneRoom!==id)build(root,id,rect,clip,foreground);
     const scale=Math.max(v.clientWidth/1672,v.clientHeight/941);
     Object.assign(root.style,{left:(v.clientWidth-1672*scale)/2+'px',top:(v.clientHeight-941*scale)/2+'px',width:1672*scale+'px',height:941*scale+'px',clipPath:'none',maskImage:'none'});
-    for(const type of (CURTAINS[id]?['roman','blackout']:['blackout','roman'])){const el=root.querySelector('[data-shade='+type+']'),p=Math.max(0,Math.min(1,states[type].pos/100));el.dataset.position=states[type].pos;el.dataset.motor=type==='blackout'&&CURTAINS[id]?'curtain':type;if(el.dataset.motor==='curtain')renderCurtain(el,id,p);else el.innerHTML=root._shadePanels.map(q=>cloth(q,p,type,'shade-'+type)).join('');}
+    for(const type of (CURTAINS[id]?['roman','blackout']:['blackout','roman'])){const el=root.querySelector('[data-shade='+type+']'),p=Math.max(0,Math.min(1,states[type].pos/100));el.dataset.position=states[type].pos;el.dataset.motor=type==='blackout'&&CURTAINS[id]?'curtain':type==='roman'&&VOILES[id]?'voile':type;if(el.dataset.motor==='curtain')renderCurtain(el,id,p);else if(el.dataset.motor==='voile')renderCurtain(el,id,p,VOILES[id]);else el.innerHTML=root._shadePanels.map(q=>cloth(q,p,type,'shade-'+type)).join('');}
   }
-  window.STARK_SHADES={render,hasCurtain:id=>Boolean(CURTAINS[id]),curtainSide:id=>CURTAINS[id]?.side,landscapeGeometry:root=>({panes:(root._shadePanels||[]).map(q=>q.map(xy)),foreground:root.querySelector('#shade-foreground')?.innerHTML||''})};
+  window.STARK_SHADES={render,hasCurtain:id=>Boolean(CURTAINS[id]),curtainSide:id=>CURTAINS[id]?.side,hasVoile:id=>Boolean(VOILES[id]),voileSide:id=>VOILES[id]?.side,landscapeGeometry:root=>({panes:(root._shadePanels||[]).map(q=>q.map(xy)),foreground:root.querySelector('#shade-foreground')?.innerHTML||''})};
 })();

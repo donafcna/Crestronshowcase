@@ -10,7 +10,7 @@ import { VenueBackground } from '../venues/VenueBackground';
 import { VENUE_PROJECTS } from '../venues/state';
 
 // A deployment changes the module URL, including its dependent assets.
-const PLAN3D_VERSION = "2026-12-25-shades-4";
+const PLAN3D_VERSION = "2026-12-25-shades-5";
 
 // Fond de page 3D (Three.js) à la place de la vidéo, pour les projets qui ont un plan 3D
 // (public/plan3d/<id>.json). Le GUI tourne dans son iframe et n'est pas modifié : le module
@@ -68,6 +68,8 @@ const VillaPlan3DBackground = ({ projectId, stageRef, guiFrameRef, tourSessionRe
   const entrySessionRef = useRef(null);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
+  const [generation, setGeneration] = useState(0);   // incrémenté par le chien de garde pour reconstruire la scène
+  const rebuildsRef = useRef(0);
   const session = tourSessionRef?.current;
 
   // Clicking Residential again creates a new tour session without unmounting
@@ -101,11 +103,19 @@ const VillaPlan3DBackground = ({ projectId, stageRef, guiFrameRef, tourSessionRe
           const overview = tourSessionRef?.current.overview !== false;
           api.holdOverview(overview);
           if (overview) { api.overview(); api.jump(); }
+          // Jamais d'écran noir : si la présentation cadrée n'est pas prête en 4 s (photo lente, GUI qui tarde),
+          // on montre quand même la toile et on consigne l'état pour diagnostic.
+          const forceTimer = setTimeout(() => {
+            if (!alive || apiRef.current !== api || entryRef.current !== entry || entry.ready) return;
+            try { console.warn('[Plan3D] présentation forcée après 4 s', JSON.stringify({ layout: villaViewport(canvasRef.current, guiFrameRef?.current, stageRef?.current), photo: api.metrics()?.villaPhoto, navigation: api.navigation?.() })); } catch { /* diagnostic seulement */ }
+            window.__plan3d = api; setReady(true); window.dispatchEvent(new Event('plan3d-ready'));
+          }, 4000);
           const entry = createVillaEntry({
             api,
             measure: () => villaViewport(canvasRef.current, guiFrameRef?.current, stageRef?.current),
             isOverview: () => tourSessionRef?.current.overview !== false,
             onReady: () => {
+              clearTimeout(forceTimer);
               if (!alive || apiRef.current !== api || entryRef.current !== entry) return;
               // Publish readiness only after the correctly framed image has
               // rendered. The tour cannot consume its overview wait while loading.
@@ -115,6 +125,8 @@ const VillaPlan3DBackground = ({ projectId, stageRef, guiFrameRef, tourSessionRe
             },
           });
           api.entry = entry;
+          const originalDispose = entry.dispose.bind(entry);
+          entry.dispose = () => { clearTimeout(forceTimer); originalDispose(); };
           entryRef.current = entry;
           entry.start();
         };
@@ -131,7 +143,29 @@ const VillaPlan3DBackground = ({ projectId, stageRef, guiFrameRef, tourSessionRe
       entryRef.current?.dispose(); entryRef.current = null;
       if (apiRef.current) { apiRef.current.dispose(); if (window.__plan3d === apiRef.current) delete window.__plan3d; apiRef.current = null; }
     };
-  }, [projectId, tourSessionRef, guiFrameRef, stageRef]);
+  }, [projectId, tourSessionRef, guiFrameRef, stageRef, generation]);
+
+  // 1 bis. Chien de garde : contexte WebGL perdu ou plus aucune image rendue pendant 6 s (onglet visible)
+  // -> reconstruction de la scène ; après trois reconstructions, repli sur la vidéo de fond.
+  useEffect(() => {
+    let lastFrames = -1, stalls = 0;
+    const id = setInterval(() => {
+      const api = apiRef.current;
+      if (!api || document.hidden) { stalls = 0; return; }
+      const frames = api.renderedFrames?.();
+      const healthy = api.healthy ? api.healthy() : true;
+      const stalled = healthy === false || (frames !== undefined && frames === lastFrames);
+      lastFrames = frames;
+      stalls = stalled ? stalls + 1 : 0;
+      if (stalls < 2) return;
+      stalls = 0;
+      rebuildsRef.current += 1;
+      console.warn('[Plan3D] rendu bloqué (' + (healthy === false ? 'contexte WebGL perdu' : 'aucune image') + '), reconstruction n° ' + rebuildsRef.current);
+      if (rebuildsRef.current > 3) { setFailed(true); return; }
+      setGeneration((g) => g + 1);
+    }, 3000);
+    return () => clearInterval(id);
+  }, [projectId]);
 
   // 2. Liaison au GUI + cadrage. Only the initial presentation is instantaneous.
   useEffect(() => {
@@ -210,8 +244,9 @@ const VillaPlan3DBackground = ({ projectId, stageRef, guiFrameRef, tourSessionRe
 
   if (failed) return <BackgroundVideo />;
   return (
-    <><div className="plan3d-bg-container villa-entry-background" data-ready={ready} aria-hidden="true">
-      <canvas ref={canvasRef} className="plan3d-bg-canvas" style={{ opacity: ready ? 1 : 0 }} />
+    <>{!ready && <BackgroundVideo />}
+    <div className="plan3d-bg-container villa-entry-background" data-ready={ready} aria-hidden="true">
+      <canvas ref={canvasRef} className="plan3d-bg-canvas" style={{ opacity: ready ? 1 : 0, transition: 'opacity .5s ease' }} />
       {!ready && <span className="luxury-background-loading">Chargement du décor…</span>}
     </div>
     {projectId === 'villa-gemini-frequencetv' && ready && <button type="button" onClick={() => apiRef.current?.overview()} style={{position:'absolute',right:240,top:76,zIndex:4,padding:'8px 14px',borderRadius:20,border:'1px solid #ffffff35',background:'#141c24cc',color:'white',cursor:'pointer'}}>Vue générale</button>}
