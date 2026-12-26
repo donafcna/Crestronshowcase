@@ -1140,3 +1140,6 @@ Villa Stark : le salon reçoit un **voilage « privacy »** à la place du store
 
 **Page noire au changement de projet (Villa Stark → Villa FTV)** : non reproduit en local ni dans le navigateur intégré du PC ; renforcement systématique : vidéo de fond affichée sous la toile tant que la présentation n'est pas prête (plus jamais de noir), présentation forcée après 4 s avec diagnostic console, nouvel essai des photos en échec toutes les 6 s (`villa-photo.js`), gestion `webglcontextlost/restored` + garde d'exception par image (`plan3d.js`, `api.healthy()` / `renderedFrames()`), chien de garde React (aucune image en 6 s ou contexte perdu → reconstruction, repli vidéo après 3 reconstructions).
 
+## 26/12/2026 — Film « Du plan à la lumière » remonté en Full HD (vitrine 2.3.81)
+
+Demande de Donatien : améliorer cette vidéo. Les captures Lutron Designer viennent maintenant des enregistrements d’origine et sont nettes ; la caméra s’approche du plan puis du tableau des sorties. Bandes noires supprimées, prises de chantier stabilisées, titres courts placés au-dessus des commandes du lecteur à la place du bandeau permanent, fin rythmée sur « Concevoir, programmer, vérifier ». Durée, voix, musique et sous-titres inchangés. Détails : `docs/AV_CHANNEL.md`.
