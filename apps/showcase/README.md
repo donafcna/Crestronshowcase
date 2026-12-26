@@ -1124,3 +1124,7 @@ Demande de Donatien : le menu déroulant « Programme TV » de la colonne Villa 
 ## 25/12/2026 — Sushi Bar Kyoto en décors photo (vitrine 2.3.78)
 
 Demande de Donatien : remplacer la maquette 3D par des décors photoréalistes et dynamiques, vue globale comprise. Dix-sept vues (bâtiment, Extérieur, quinze pavillons) composées de deux photos générées et de cartes de lumière pilotées par les quatre circuits du GUI ; dans la vue globale, les fenêtres suivent l’éclairage de chaque pavillon. La maquette 3D reste en secours. Détails : `docs/restaurant-kyoto-rooftop.md`.
+
+## 26/12/2026 — Film « Du plan à la lumière » remonté en Full HD (vitrine 2.3.79)
+
+Demande de Donatien : améliorer cette vidéo. Les captures Lutron Designer viennent maintenant des enregistrements d’origine et sont nettes ; la caméra s’approche du plan puis du tableau des sorties. Bandes noires supprimées, prises de chantier stabilisées, titres courts placés au-dessus des commandes du lecteur à la place du bandeau permanent, fin rythmée sur « Concevoir, programmer, vérifier ». Durée, voix, musique et sous-titres inchangés. Détails : `docs/AV_CHANNEL.md`.
