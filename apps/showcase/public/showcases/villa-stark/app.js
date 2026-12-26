@@ -220,6 +220,13 @@ function renderHouse() {
     h.chip.innerHTML = fmt(c.temp) + hvacIco(c);
     h.hvac.style.display = "none";
     h.shade.style.transform = `scaleY(${r.shade ? Math.max(S.shades[r.id].pos, shadeState(r.id,"blackout").pos) / 100 : 0})`;h.shade.style.transition=r.shade&&(S.shades[r.id].target!=null||shadeState(r.id,"blackout").target!=null)?"none":"";h.shade.dataset.type=r.shade&&shadeState(r.id,"blackout").pos>S.shades[r.id].pos?"blackout":"roman";
+    if(window.STARK_SHADES.hasVoile?.(r.id)){
+      // Salon : voilage latéral (premier moteur) + blackout vertical.
+      h.shade.style.transform=`scaleY(${shadeState(r.id,'blackout').pos/100})`;h.shade.dataset.type='blackout';
+      if(!h.voile){h.voile=div('win-shade win-curtain win-voile');h.shade.parentElement.insertBefore(h.voile,h.shade);}
+      h.voile.style.transformOrigin=window.STARK_SHADES.voileSide(r.id)==='left'?'left':'right';
+      h.voile.style.transform=`scaleX(${S.shades[r.id].pos/100})`;
+    }
     if(window.STARK_SHADES.hasCurtain(r.id)){
       h.shade.style.transform=`scaleY(${S.shades[r.id].pos/100})`;h.shade.dataset.type='roman';
       if(!h.curtain){h.curtain=div('win-shade win-curtain');h.shade.parentElement.appendChild(h.curtain);}
@@ -506,11 +513,12 @@ function renderShades(pg){
  select.onchange=()=>{S.shadeRoom=select.value;enterRoom(select.value,false);};label.appendChild(select);wrap.appendChild(label);
  const grid=document.createElement('div');grid.className='shade-grid';wrap.appendChild(grid);pg.appendChild(wrap);
  if(!INT[id].win){grid.innerHTML='<p class="shade-empty">Aucun store sur la photo de cette pièce. Sélectionnez une pièce avec une baie vitrée.</p>';return;}
- [['roman','STORE BATEAU'],['blackout',window.STARK_SHADES.hasCurtain(id)?'RIDEAU':'BLACKOUT']].forEach(([type,name])=>{
-  const isCurtain=type==='blackout'&&window.STARK_SHADES.hasCurtain(id);
-  const c=document.createElement('div');c.className='card shade-card';c.dataset.id=id;c.dataset.type=type;if(isCurtain){c.classList.add('is-curtain');c.dataset.side=window.STARK_SHADES.curtainSide(id);}c.setAttribute('aria-label',name+' · '+roomById[id].name);
+ [['roman',window.STARK_SHADES.hasVoile?.(id)?'VOILAGE':'STORE BATEAU'],['blackout',window.STARK_SHADES.hasCurtain(id)?'RIDEAU':'BLACKOUT']].forEach(([type,name])=>{
+  const isCurtain=(type==='blackout'&&window.STARK_SHADES.hasCurtain(id))||(type==='roman'&&!!window.STARK_SHADES.hasVoile?.(id));
+  const side=type==='roman'?window.STARK_SHADES.voileSide?.(id):window.STARK_SHADES.curtainSide(id);
+  const c=document.createElement('div');c.className='card shade-card';c.dataset.id=id;c.dataset.type=type;if(isCurtain){c.classList.add('is-curtain');c.dataset.side=side;if(type==='roman')c.classList.add('is-voile');}c.setAttribute('aria-label',name+' · '+roomById[id].name);
   c.innerHTML=`<div class="card-title">${name}</div><div class="col"></div><div class="shade-vis"><div class="blind ${type}"></div></div><div class="pos"></div>`;
-  for(const [lab,dir,shape] of [['OUVRIR','up','<path d="m12 4 9 15H3Z"/>'],['ARRÊTER','stop','<rect x="5" y="5" width="14" height="14"/>'],['FERMER','down','<path d="m12 20 9-15H3Z"/>']]){const button=document.createElement('button');button.className='btn';button.setAttribute('aria-label',lab+' · '+name+' · '+roomById[id].name);const icon=isCurtain&&dir!=='stop'?((dir==='up')===(window.STARK_SHADES.curtainSide(id)==='left')?'<path d="m15 4-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3"/>':'<path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/>'):shape;button.innerHTML=`<svg class="shade-command-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icon}</svg><span>${lab}</span>`;button.onclick=()=>moveShade(id,dir,type);c.querySelector('.col').appendChild(button);}
+  for(const [lab,dir,shape] of [['OUVRIR','up','<path d="m12 4 9 15H3Z"/>'],['ARRÊTER','stop','<rect x="5" y="5" width="14" height="14"/>'],['FERMER','down','<path d="m12 20 9-15H3Z"/>']]){const button=document.createElement('button');button.className='btn';button.setAttribute('aria-label',lab+' · '+name+' · '+roomById[id].name);const icon=isCurtain&&dir!=='stop'?((dir==='up')===(side==='left')?'<path d="m15 4-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3"/>':'<path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/>'):shape;button.innerHTML=`<svg class="shade-command-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icon}</svg><span>${lab}</span>`;button.onclick=()=>moveShade(id,dir,type);c.querySelector('.col').appendChild(button);}
   grid.appendChild(c);
  });refreshShadeVis();
 }
