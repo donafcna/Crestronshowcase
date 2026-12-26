@@ -195,9 +195,11 @@ html[data-mode="background"] .room-view { inset:0; width:100%; height:100%; }
 .shade-card.is-curtain .col{padding-top:12px;align-content:center;align-items:center}
 .shade-card.is-curtain .btn{width:44px;height:44px;min-height:44px;flex:0 0 44px}
 .shade-card.is-curtain .col{padding-top:14px;padding-bottom:6px;align-items:start;align-content:start}
+@media(max-width:600px){
 html[data-mode="panel"] .shade-card.is-curtain{grid-template-rows:auto minmax(0,1fr) 64px auto}
 html[data-mode="panel"] .shade-card.is-curtain .col{padding-top:14px;padding-bottom:0;height:64px}
 html[data-mode="panel"] .shade-card.is-curtain .btn{width:46px;height:46px;min-height:46px;flex:0 0 46px;padding:0}
+}
 /* Curseurs (intensité, volume) : piste fine centrée dans la zone tactile de 44 px, bouton 28 px — plus de dalle pleine hauteur. */
 .slider input[type=range],#musicVolume{--track:6px;--knob:28px;background:transparent!important;padding:0!important;height:44px;min-height:44px;border-radius:0}
 .slider input[type=range]::-webkit-slider-runnable-track,#musicVolume::-webkit-slider-runnable-track{height:var(--track);border-radius:calc(var(--track)/2);background:linear-gradient(90deg,var(--t-accent) var(--p,0%),var(--t-line) var(--p,0%));box-shadow:inset 0 1px 2px #0004;border:0}
@@ -211,3 +213,28 @@ html[data-slider-variant="B"] .slider input[type=range]::-webkit-slider-thumb{ba
 /* Variante C (essai) : piste 4 px, bouton 24 px plein accent */
 html[data-slider-variant="C"] .slider input[type=range]{--track:4px;--knob:24px}
 html[data-slider-variant="C"] .slider input[type=range]::-webkit-slider-thumb{background:var(--t-accent);border-color:#fff}
+/* En-tête « Pièce » commun aux pages Lumières, Stores et Climat : ‹ liste › + Plan. */
+.room-nav{position:absolute;left:36px;top:14px;width:1208px;height:52px;display:flex;align-items:center;gap:12px;z-index:2}
+.room-nav-btn,.room-nav-plan{box-sizing:border-box;height:52px;min-width:52px;padding:0 14px;border:1px solid var(--t-line);border-radius:8px;background:var(--t-card);color:var(--t-fg);display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:13px;letter-spacing:1px;cursor:pointer}
+.room-nav-btn{padding:0}
+.room-nav-btn svg,.room-nav-plan svg{width:22px;height:22px;flex:0 0 auto}
+.room-nav-btn:active,.room-nav-plan:active{background:var(--t-accent);color:#000}
+.room-nav-select{flex:1;min-width:0;display:flex;align-items:center;gap:14px;color:var(--t-accent);font-size:15px;letter-spacing:1px}
+.room-nav-select select{flex:1;min-width:0;height:52px;padding:8px 14px;border:1px solid var(--t-line);border-radius:8px;background:var(--t-card);color:var(--t-fg);font:inherit}
+.room-shades .room-nav{position:static;width:auto;height:auto}
+.pool-light-controls>.room-nav{position:static;grid-column:1/-1;width:100%;height:44px}
+.pool-light-controls>.room-nav .room-nav-btn,.pool-light-controls>.room-nav .room-nav-plan,.pool-light-controls>.room-nav select{height:44px}
+@media(max-width:600px){
+ html[data-mode=panel] .room-nav{position:relative;left:auto;top:auto;width:100%;height:44px;gap:8px;margin:0}
+ html[data-mode=panel] .room-nav-btn,html[data-mode=panel] .room-nav-plan,html[data-mode=panel] .room-nav-select select{height:44px;min-width:44px;font-size:12px}
+ html[data-mode=panel] .room-nav-plan{padding:0;min-width:44px}
+ html[data-mode=panel] .room-nav-plan b{display:none}
+ html[data-mode=panel] .room-nav-select{gap:8px;font-size:11px}
+ html[data-mode=panel] .room-nav-select select{padding:7px}
+}
+/* Vignettes tissu partagées (cartes Stores, baies de la vue maison) : le SVG remplace les dégradés CSS. */
+.has-thumb{background:none!important;box-shadow:none!important;opacity:1!important;clip-path:none!important;transform:none!important;transition:none!important;overflow:visible}
+.has-thumb>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shade-vis .blind.has-thumb{left:0;right:0;top:0;bottom:0;width:100%;height:100%}
+.is-curtain .shade-vis .blind.has-thumb{top:5px;height:calc(100% - 5px)}
+.btn .btn-ico{width:18px;height:18px;vertical-align:-4px;margin-right:4px}

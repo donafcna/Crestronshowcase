@@ -43,6 +43,8 @@ function roomFeatures(id){
 const featureAvailable=(k,id)=>{const f=id?roomFeatures(id):null;return !f||f[k]!==false;};
 const SOURCES = ["Spotify", "Radio", "TV", "AirPlay"];
 const ZONES = ["PORTE D’ENTRÉE", "PORTE DU GARAGE", "BAIES TERRASSE", "DÉTECTION SALON", "DÉTECTION BUREAU", "PÉRIMÈTRE PISCINE"];
+// Niveaux d'accueil par pièce (scènes « Tout allumer » et « Je rentre ») : une maison allumée n'est pas uniforme.
+const WELCOME = { Living: 85, Dining: 90, Kitchen: 90, Office: 70, Entry: 70, Fitness: 80, Master: 60, Bedroom: 55, Cinema: 35, Pool: 70 };
 const NAV = [["home", "ACCUEIL"], ["lights", "LUMIÈRES"], ["shades", "STORES"], ["climate", "CLIMAT"], ["tv", "TV"], ["music", "MUSIQUE"], ["security", "SÉCURITÉ"], ["intercom", "INTERPHONE"]];
 const COLORS = { "3000": "#FFC878", "6000": "#DCEBFF", red: "#FF4A3C", green: "#3CE07A", blue: "#3C7CFF", white: "#F2EEE6" };
 const rgbwColor=l=>/^#[0-9a-f]{6}$/i.test(l.rgbw)?l.rgbw:COLORS[l.rgbw];
@@ -188,14 +190,14 @@ function buildHouse() {
     const win = div("win", `left:${p.left};top:${p.top};width:${p.width};height:${p.height}`);
     win.dataset.room = r.id;
     const lit = fullLayer("win-lit", "assets/original/hero-on.webp", WIN[r.id]); const strip = div("win-strip"); const rgbw = div("win-rgbw"); const glow = div("win-glow");
-    const shade = div("win-shade"); const tv = div("win-tv"); const hvac = div("win-hvac");
+    const shade = div("win-shade"); const tv = div("win-tv"); const hvac = div("win-hvac"); const spill = div("win-spill");
     if (r.id === "Cinema") Object.assign(tv.style, {left:"12%",top:"18%",width:"29%",height:"32%"});
     const chip = div("win-chip"); chip.innerHTML = `<b>${r.name}</b><span></span>`;
     const clip = div("win-clip"); clip.appendChild(lit);
-    win.append(glow, clip, strip, rgbw, hvac, tv, shade, chip);
+    win.append(spill, glow, clip, strip, rgbw, hvac, tv, shade, chip);
     win.addEventListener("click", () => enterRoom(r.id));
     stage.appendChild(win);
-    H.rooms[r.id] = { win, lit, strip, rgbw, glow, shade, tv, hvac, chip: chip.querySelector("span") };
+    H.rooms[r.id] = { win, lit, strip, rgbw, glow, spill, shade, tv, hvac, chip: chip.querySelector("span") };
   });
   // piscine
   const pool = div("pool", `clip-path:${POOL_CLIP}`); pool.dataset.room = "Pool";
@@ -235,36 +237,40 @@ function renderHouse() {
   ROOMS.filter(r => !r.pool).forEach(r => {
     const h = H.rooms[r.id], c3 = circuits(r.id);
     // spots : la photo « allumée » révélée, en version froide si 6000 K
-    h.lit.style.opacity = c3.spots ? 0.12 + 0.88 * c3.spots.level / 100 : 0;
+    h.lit.style.opacity = c3.spots ? 0.12 + 0.88 * Math.pow(c3.spots.level / 100, 0.72) : 0;
     h.lit.style.filter = c3.spots && c3.spots.cool ? COOL_FILTER : "none";
     // ruban LED en corniche : bande lumineuse en haut de la baie
     h.strip.style.setProperty("--c", c3.strip ? c3.strip.color : "transparent");
-    h.strip.style.opacity = c3.strip ? 0.25 + 0.75 * c3.strip.level / 100 : 0;
+    h.strip.style.opacity = c3.strip ? 0.18 + 0.62 * Math.pow(c3.strip.level / 100, 0.8) : 0;
     // COULEURS : lavage coloré depuis le bas
     h.rgbw.style.setProperty("--c", c3.rgbw ? c3.rgbw.color : "transparent");
     h.rgbw.style.opacity = c3.rgbw ? (c3.rgbw.white ? 0.35 : 0.6) + 0.4 * c3.rgbw.level / 100 : 0;
     // halo sur la façade : couleur du circuit dominant
     const dom = [c3.rgbw && !c3.rgbw.white ? { ...c3.rgbw, w: 1.2 } : null, c3.spots, c3.strip, c3.rgbw].filter(Boolean).sort((a, b) => b.level * (b.w || 1) - a.level * (a.w || 1))[0];
     const level = dom ? dom.level : 0, on = !!dom && level > 0;
-    h.glow.style.boxShadow = on ? `0 0 ${8 + level * 0.12}px ${2 + level * 0.02}px ${dom.color}` : "none"; h.glow.style.opacity = on ? 0.12 + level / 800 : 0;
+    // Lumière qui déborde : floraison douce autour de la baie (flou, pas de contour) et nappe sur la terrasse.
+    const spread = on ? Math.pow(level / 100, 0.8) : 0;
+    h.glow.style.background = on ? dom.color : "transparent"; h.glow.style.opacity = 0.16 * spread;
+    h.spill.style.setProperty("--c", on ? dom.color : "transparent"); h.spill.style.opacity = 0.55 * spread;
     const c = S.climate[r.id];
     h.chip.innerHTML = fmt(c.temp) + hvacIco(c);
     h.hvac.style.display = "none";
-    h.shade.style.transform = `scaleY(${r.shade ? Math.max(S.shades[r.id].pos, shadeState(r.id,"blackout").pos) / 100 : 0})`;h.shade.style.transition=r.shade&&(S.shades[r.id].target!=null||shadeState(r.id,"blackout").target!=null)?"none":"";h.shade.dataset.type=r.shade&&shadeState(r.id,"blackout").pos>S.shades[r.id].pos?"blackout":"roman";
-    if(window.STARK_SHADES.hasVoile?.(r.id)){
-      // Salon : voilage latéral (premier moteur) + blackout vertical.
-      h.shade.style.transform=`scaleY(${shadeState(r.id,'blackout').pos/100})`;h.shade.dataset.type='blackout';
-      if(!h.voile){h.voile=div('win-shade win-curtain win-voile');h.shade.parentElement.insertBefore(h.voile,h.shade);}
-      h.voile.style.transformOrigin=window.STARK_SHADES.voileSide(r.id)==='left'?'left':'right';
-      h.voile.style.transform=`scaleX(${S.shades[r.id].pos/100})`;
-    }
-    if(window.STARK_SHADES.hasCurtain(r.id)){
-      h.shade.style.transform=`scaleY(${S.shades[r.id].pos/100})`;h.shade.dataset.type='roman';
-      if(!h.curtain){h.curtain=div('win-shade win-curtain');h.shade.parentElement.appendChild(h.curtain);}
-      const side=window.STARK_SHADES.curtainSide(r.id);
-      h.curtain.style.transformOrigin=side==='left'?'left':'right';
-      h.curtain.style.transform=`scaleX(${shadeState(r.id,'blackout').pos/100})`;
-    }
+    // Baies de la vue maison : mêmes tissus que la scène (vignettes SVG), plus de dégradés CSS.
+    if (r.shade) {
+      const TH = window.STARK_SHADES.thumb, pr = S.shades[r.id].pos / 100, pb = shadeState(r.id, "blackout").pos / 100;
+      h.shade.style.transform = "none"; h.shade.style.transition = "none"; h.shade.classList.add("has-thumb");
+      if (window.STARK_SHADES.hasVoile?.(r.id)) {
+        TH(h.shade, "blackout", pb); h.shade.dataset.type = "blackout";
+        if (!h.voile) { h.voile = div("win-shade win-curtain win-voile has-thumb"); h.shade.parentElement.insertBefore(h.voile, h.shade); }
+        TH(h.voile, "voile", pr, window.STARK_SHADES.voileSide(r.id));
+      } else if (window.STARK_SHADES.hasCurtain(r.id)) {
+        TH(h.shade, "roman", pr); h.shade.dataset.type = "roman";
+        if (!h.curtain) { h.curtain = div("win-shade win-curtain has-thumb"); h.shade.parentElement.appendChild(h.curtain); }
+        TH(h.curtain, "curtain", pb, window.STARK_SHADES.curtainSide(r.id));
+      } else {
+        const type = pb > pr ? "blackout" : "roman"; TH(h.shade, type, Math.max(pr, pb)); h.shade.dataset.type = type;
+      }
+    } else h.shade.style.transform = "scaleY(0)";
     if (r.tv) h.tv.style.display = "none";
   });
   // piscine
@@ -359,9 +365,10 @@ function pageTitle() {
   const p = S.page;
   if (p.startsWith("light:")) return roomById[p.slice(6)].name;
   if (p.startsWith("clim:")) return roomById[p.slice(5)].name;
-  return { home: "", lights: "ÉCLAIRAGE", shades: "STORES", climate: "CLIMAT", tv: "TV", "tv:swisscom": "SWISSCOM TV", "tv:apple": "APPLE TV", music: "MUSIQUE", security: "SÉCURITÉ", intercom: "INTERPHONE" }[p] || "";
+  if (p === "shades" && S.shadeRoom && roomById[S.shadeRoom]) return roomById[S.shadeRoom].name;
+  return { home: "", lights: "ÉCLAIRAGE", shades: "STORES", "shades:plan": "STORES", climate: "CLIMAT", tv: "TV", "tv:swisscom": "SWISSCOM TV", "tv:apple": "APPLE TV", music: "MUSIQUE", security: "SÉCURITÉ", intercom: "INTERPHONE" }[p] || "";
 }
-function navKey() { const p = S.page; return p.startsWith("light") ? "lights" : p.startsWith("clim") ? "climate" : p.startsWith("tv") ? "tv" : p; }
+function navKey() { const p = S.page; return p.startsWith("light") ? "lights" : p.startsWith("clim") ? "climate" : p.startsWith("tv") ? "tv" : p.startsWith("shades") ? "shades" : p; }
 
 const THEMES = [["aurum", "Sombre — or sur nuit"], ["glacier", "Clair élégant — verre clair"], ["carbone", "Verre dépoli — graphite et cuivre"]];
 function renderThemeBar() {
@@ -376,7 +383,7 @@ function render() {
   const nb = $("#navbar"); nb.innerHTML = "";
   NAV.filter(([k]) => featureAvailable(k, roomView)).forEach(([k, lbl]) => {
     const b = document.createElement("button"); b.className = "nav-btn" + (navKey() === k ? " sel" : "");
-    b.innerHTML = `<img src="assets/Icon_${k}.png" alt="">${lbl}`; b.onclick = () => go(k); nb.appendChild(b);
+    b.innerHTML = `<img src="assets/Icon_${k}.png" alt="">${lbl}`; b.onclick = () => goNav(k); nb.appendChild(b);
   });
   const pg = $("#page"); pg.className = "page"; pg.innerHTML = "";
   const p = S.page;
@@ -384,6 +391,7 @@ function render() {
   else if (p === "lights") renderPlan(pg, "light");
   else if (p.startsWith("light:")) renderRoomLights(pg, p.slice(6));
   else if (p === "shades") renderShades(pg);
+  else if (p === "shades:plan") renderPlan(pg, "shade");
   else if (p === "climate") renderPlan(pg, "clim");
   else if (p.startsWith("clim:")) renderRoomClimate(pg, p.slice(5));
   else if (p === "tv") renderTV(pg);
@@ -442,7 +450,7 @@ function renderHome(pg) {
     b.onclick = () => { S.house[k] = !S.house[k]; render(); }; $("#accessRow").appendChild(b);
   });
   const allOn = ROOMS.every(r => anyLight(r.id)), noneOn = !anyLightHouse();
-  [["lights", "TOUT ALLUMER", () => ROOMS.forEach(r => setLight(r.id, "3000", "3000", 80)), allOn], ["alloff", "TOUT ÉTEINDRE", () => allOff(), noneOn]].forEach(([ico, l, fn, sel]) => {
+  [["lights", "TOUT ALLUMER", () => ROOMS.forEach(r => setLight(r.id, "3000", "3000", WELCOME[r.id] || 80)), allOn], ["alloff", "TOUT ÉTEINDRE", () => allOff(), noneOn]].forEach(([ico, l, fn, sel]) => {
     const b = document.createElement("button"); b.className = "scene-btn" + (sel ? " sel" : ""); b.innerHTML = `<img src="assets/Icon_${ico}.png" alt="">${l}`; b.onclick = () => { fn(); S.scene = null; render(); }; $("#lightRow").appendChild(b);
   });
   const allUp = SHADE_ROOMS.every(id => !S.shades[id].pos&&!shadeState(id,"blackout").pos), allDown = SHADE_ROOMS.every(id => S.shades[id].pos === 100&&shadeState(id,"blackout").pos===100);
@@ -470,7 +478,9 @@ function renderPlan(pg, mode) {
   ROOMS.forEach(r => {
     const [x, y, w, h] = r.plan, b = document.createElement("button"); b.className = "plan-btn";
     b.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+    if (mode === "shade" && !featureAvailable("shades", r.id)) return;
     if (mode === "light") { b.title = r.name; b.setAttribute("aria-label", r.name); b.onclick = () => go("light:" + r.id); }
+    else if (mode === "shade") { b.title = r.name; b.setAttribute("aria-label", r.name); b.onclick = () => { S.shadeRoom = r.id; go("shades"); }; }
     else { const c = S.climate[r.id]; if (c.heat) b.classList.add("sel"); else if (c.ac) b.classList.add("cool");
       b.title = r.name; b.setAttribute("aria-label", r.name); b.innerHTML = `<span class="sub">${fmt(c.temp)}</span>`; b.onclick = () => go("clim:" + r.id); }
     const icon = document.createElement("span"); icon.className = "plan-room-icon"; icon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ROOM_ICONS[r.id]}</svg>`; b.appendChild(icon);
@@ -479,6 +489,26 @@ function renderPlan(pg, mode) {
   });
 }
 
+/* ---------------- en-tête « Pièce » commun (Lumières, Stores, Climat) ---------------- */
+const NAV_ICONS={prev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>'};
+function roomNav(feature, id, goRoom, planPage) {
+  const list = ROOMS.filter(r => featureAvailable(feature, r.id)).map(r => r.id), i = Math.max(0, list.indexOf(id));
+  const nav = div("room-nav"); nav.setAttribute("role", "group"); nav.setAttribute("aria-label", "Choix de la pièce");
+  const arrow = (dir, lbl) => { const b = document.createElement("button"); b.className = "room-nav-btn"; b.innerHTML = NAV_ICONS[dir]; b.setAttribute("aria-label", lbl); b.onclick = () => goRoom(list[(i + (dir === "next" ? 1 : list.length - 1)) % list.length]); return b; };
+  const label = document.createElement("label"); label.className = "room-nav-select"; label.innerHTML = "<span>PIÈCE</span>";
+  const select = document.createElement("select"); select.setAttribute("aria-label", "Pièce"); list.forEach(rid => { const o = document.createElement("option"); o.value = rid; o.textContent = roomById[rid].name; o.selected = rid === id; select.appendChild(o); });
+  select.onchange = () => goRoom(select.value); label.appendChild(select);
+  const plan = document.createElement("button"); plan.className = "room-nav-plan"; plan.innerHTML = NAV_ICONS.plan + "<b>PLAN</b>"; plan.setAttribute("aria-label", "Plan des pièces"); plan.onclick = () => go(planPage);
+  nav.append(arrow("prev", "Pièce précédente"), label, arrow("next", "Pièce suivante"), plan);
+  return nav;
+}
+// Appui sur la barre du bas : Lumières / Climat ouvrent la pièce affichée (le plan se rejoint par le bouton Plan de l'en-tête).
+function goNav(k) {
+  const target = roomView || lastRoomView;
+  if (k === "lights" && target && featureAvailable("lights", target)) return go("light:" + target);
+  if (k === "climate" && target && featureAvailable("climate", target)) return go("clim:" + target);
+  go(k);
+}
 /* ---------------- éclairage d'une pièce ---------------- */
 function hsvColor(h,s){const c=s,x=c*(1-Math.abs(h/60%2-1)),m=1-c,rgb=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return '#'+rgb.map(v=>Math.round((v+m)*255).toString(16).padStart(2,'0')).join('');}
 function renderPoolWheel(l){
@@ -501,8 +531,7 @@ function renderPoolWheel(l){
 function renderRoomLights(pg, id) {
   const l = S.lights[id];
   if(id==='Pool')pg.classList.add('pool-light-controls');
-  const source=roomById[id].tv?tvSourceForRoom(roomById[id]):null;
-  pg.appendChild(btn("◀&nbsp; PLAN"+(source?' · '+(source==='apple'?'APPLE TV':'SWISSCOM TV'):''), "back-btn", () => (S.page = "lights")));
+  pg.appendChild(roomNav("lights", id, rid => go("light:" + rid), "lights"));
   pg.classList.add("rl"); const g = card(40, 70, 600, null, "ENSEMBLE");
   const row = document.createElement("div"); row.className = "row";
   row.append(btn("TOUT ALLUMER", "lg", () => { l.strip = l.spots = "3000"; }, l.strip !== "off" && l.spots !== "off"), btn("TOUT ÉTEINDRE", "lg", () => { l.strip = l.spots = l.rgbw = "off"; }, !anyLight(id)));
@@ -531,7 +560,8 @@ function renderRoomLights(pg, id) {
 /* ---------------- stores ---------------- */
 let shadeTimers = {};
 function shadeState(id,type='roman'){if(type==='roman')return S.shades[id];return S.shades[id].blackout||=( {pos:0} );}
-function setRoomShades(id,pos){for(const type of ['roman','blackout']){const state=shadeState(id,type);state.pos=pos;delete state.target;}}
+// Scènes : les stores partent en mouvement réel (vitesse moteur) au lieu de sauter à la position.
+function setRoomShades(id,pos){for(const type of ['roman','blackout']){const state=shadeState(id,type);if(Math.abs(state.pos-pos)<.5){delete state.target;continue;}moveShade(id,pos>state.pos?'down':'up',type);}}
 function stopAllShadeMotion(){Object.values(shadeTimers).forEach(clearInterval);shadeTimers={};for(const id of SHADE_ROOMS)for(const type of ['roman','blackout'])delete shadeState(id,type).target;}
 function moveShade(id,dir,type='roman'){
  const state=shadeState(id,type),key=id+':'+type;clearInterval(shadeTimers[key]);
@@ -539,12 +569,10 @@ function moveShade(id,dir,type='roman'){
  const target=dir==='down'?100:0,from=state.pos,started=performance.now(),duration=Math.max(350,6500*Math.abs(target-from)/100);state.target=target;
  shadeTimers[key]=setInterval(()=>{const progress=Math.min(1,(performance.now()-started)/duration),travel=progress*progress*(3-2*progress);state.pos=Math.round((from+(target-from)*travel)*10)/10;if(progress===1){clearInterval(shadeTimers[key]);delete state.target;}renderHouse();refreshShadeVis();},16);
 }
-function refreshShadeVis(){document.querySelectorAll('.shade-card[data-type]').forEach(c=>{const state=shadeState(c.dataset.id,c.dataset.type),pos=Math.round(state.pos);c.dataset.position=state.pos;const blind=c.querySelector('.blind');if(c.classList.contains('is-curtain')){blind.style.clipPath='none';blind.style.width=(12+state.pos*.88)+'%';}else blind.style.clipPath='inset(0 0 '+(100-pos)+'% 0)';c.querySelector('.pos').textContent=state.target!=null?(state.target>pos?'FERMETURE':'OUVERTURE')+' · '+pos+' %':pos===0?'OUVERT':pos===100?'FERMÉ':pos+' %';});}
+function refreshShadeVis(){document.querySelectorAll('.shade-card[data-type]').forEach(c=>{const state=shadeState(c.dataset.id,c.dataset.type),pos=Math.round(state.pos);c.dataset.position=state.pos;const blind=c.querySelector('.blind');blind.classList.add('has-thumb');blind.style.clipPath='none';blind.style.width='100%';const kind=c.classList.contains('is-curtain')?(c.classList.contains('is-voile')?'voile':'curtain'):c.dataset.type;window.STARK_SHADES.thumb(blind,kind,state.pos/100,c.dataset.side,{px:3});c.querySelector('.pos').textContent=state.target!=null?(state.target>pos?'FERMETURE':'OUVERTURE')+' · '+pos+' %':pos===0?'OUVERT':pos===100?'FERMÉ':pos+' %';});}
 function renderShades(pg){
  const id=S.shadeRoom||roomView||'Living',wrap=document.createElement('section');wrap.className='room-shades';wrap.setAttribute('aria-label','Stores de la pièce sélectionnée');
- const label=document.createElement('label');label.className='shade-room-select';label.textContent='PIÈCE';const select=document.createElement('select');select.setAttribute('aria-label','Pièce des stores');
- SHADE_ROOMS.forEach(rid=>{const o=document.createElement('option');o.value=rid;o.textContent=roomById[rid].name;o.selected=rid===id;select.appendChild(o);});
- select.onchange=()=>{S.shadeRoom=select.value;enterRoom(select.value,false);};label.appendChild(select);wrap.appendChild(label);
+ wrap.appendChild(roomNav("shades", id, rid => { S.shadeRoom = rid; enterRoom(rid, false); }, "shades:plan"));
  const grid=document.createElement('div');grid.className='shade-grid';wrap.appendChild(grid);pg.appendChild(wrap);
  if(!INT[id].win){grid.innerHTML='<p class="shade-empty">Aucun store sur la photo de cette pièce. Sélectionnez une pièce avec une baie vitrée.</p>';return;}
  [['roman',window.STARK_SHADES.hasVoile?.(id)?'VOILAGE':'STORE BATEAU'],['blackout',window.STARK_SHADES.hasCurtain(id)?'RIDEAU':'BLACKOUT']].forEach(([type,name])=>{
@@ -560,7 +588,7 @@ function renderShades(pg){
 /* ---------------- climat d'une pièce ---------------- */
 function renderRoomClimate(pg, id) {
   const c = S.climate[id];
-  pg.appendChild(btn("◀&nbsp; PLAN", "back-btn", () => (S.page = "climate")));
+  pg.appendChild(roomNav("climate", id, rid => go("clim:" + rid), "climate"));
   const gw = document.createElement("div"); gw.className = "gauge-wrap";
   const angle = -125 + (Math.min(30, Math.max(14, c.temp)) - 14) / 16 * 250;
   gw.innerHTML = `<div class="gauge"><div class="needle" style="transform:rotate(${angle + 180}deg)"></div><div class="cur"><div class="label">TEMPÉRATURE</div><div class="value">${fmt(c.temp)}</div></div><span class="min">14°</span><span class="mid">22°</span><span class="max">30°</span></div>`;
@@ -792,7 +820,7 @@ function renderIntercom(pg) {
   const st = document.createElement("div"); st.className = "ic-status" + (ic.state === "ringing" ? " ring" : ic.state === "call" ? " call" : "");
   st.textContent = ic.msg || (ic.state === "ringing" ? "APPEL ENTRANT - PORTE D’ENTRÉE" : ic.state === "call" ? (ic.muted ? "MICRO COUPÉ" : "EN LIGNE - PORTE D’ENTRÉE") : "AUCUN APPEL"); side.appendChild(st);
   const r1 = document.createElement("div"); r1.className = "row";
-  r1.append(btn("📞 RÉPONDRE", "green", () => { if (ic.state === "ringing") ic.state = "call"; else { ic.state = "call"; ic.visitor = true; } }, ic.state === "call"), btn("RACCROCHER", "red", () => hangup())); side.appendChild(r1);
+  r1.append(btn('<svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg> RÉPONDRE', "green", () => { if (ic.state === "ringing") ic.state = "call"; else { ic.state = "call"; ic.visitor = true; } }, ic.state === "call"), btn("RACCROCHER", "red", () => hangup())); side.appendChild(r1);
   side.append(btn("🎤 COUPER LE MICRO", "", () => { ic.muted = !ic.muted; }, ic.muted), btn("OUVRIR LA PORTE", "", openIntercomGate), btn("OUVRIR LE PORTAIL", "", openIntercomGate));
   pg.appendChild(side);
 }
@@ -824,7 +852,7 @@ function runScene(k) {
   if (k === "cinema") { allOff(); setLight("Cinema", "3000", "off", 12); SHADE_ROOMS.forEach(id => setRoomShades(id,100)); S.tv.routes ||= {}; S.tv.routes.Cinema = "apple"; S.tv.apple.power = true; S.tv.apple.app = "Apple TV"; ROOMS.forEach(r => (S.music[r.id].src = null)); }
 
   S.scene = k;
-  if (k === "arrival") { allOff(); ["Entry", "Living", "Kitchen", "Dining"].forEach(id => setLight(id, "3000", "3000", 85)); setLight("Pool", "off", "off", null, "white");
+  if (k === "arrival") { allOff(); ["Entry", "Living", "Kitchen", "Dining"].forEach(id => setLight(id, "3000", "3000", WELCOME[id])); setLight("Pool", "off", "off", null, "white");
     SHADE_ROOMS.forEach(id => setRoomShades(id,0)); S.house.gate = true; S.house.garage = true; arm("disarmed"); setTimeout(() => { S.house.gate = false; S.house.garage = false; render(); }, 12000); }
   if (k === "departure") { allOff(); SHADE_ROOMS.forEach(id => setRoomShades(id,100)); S.house.gate = false; S.house.garage = false; ROOMS.forEach(r => (S.music[r.id].src = null)); S.tv.swisscom.power = S.tv.apple.power = false; arm("away"); }
   if (k === "evening") { allOff(); ["Living", "Dining", "Kitchen", "Master"].forEach(id => setLight(id, "3000", "3000", 40)); setLight("Pool", "off", "off", null, "blue"); S.lights.Pool.lv.rgbw = 60;

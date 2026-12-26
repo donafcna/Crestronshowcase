@@ -289,3 +289,10 @@ Volets, stores et rideaux des vues photo sont rendus par `public/plan3d/shade-ma
 Rideaux : quand la photo contient des rideaux, ils SONT les rideaux motorisés (`PHOTO_ROOMS[id].curtains` + `<pièce>-curtain-mask.png` régénéré par `scripts/villa-curtain-masks.py`) ; ne jamais ajouter un second rideau dans la baie. Cohérence d'abord : regarder la photo entière avant de dessiner dans une fenêtre.
 Porte de garage (pièce 15) : `PHOTO_ROOMS[15].door` + `garage-door.jpg` (vantail nettoyé / extérieur), famille `R.shades.porte` (1 = fermée, repos), `motorFamily` reconnaît `porte|garage|portail|sectionnel`. Villa Stark : stores bateau/blackout dans `public/showcases/villa-stark/shade-scene.js` (`cloth()`, textures `assets/textile/`), rideau latéral = même modèle à chariots que Gemini.
 Villa Stark salon : premier moteur = voilage latéral (`VOILES` dans `shade-scene.js`, clé d'état `roman`), pas de store bateau. Fond 3D : jamais d'écran noir — vidéo sous la toile jusqu'à `ready`, présentation forcée à 4 s, chien de garde (contexte WebGL / images) dans `Plan3DBackground.jsx`.
+
+## 26/12/2026 — Villa Stark : composants partagés (règles)
+
+- Tissus : toute représentation d'un store ou d'un rideau (scène, carte GUI, vue maison) passe par `shade-scene.js` (`cloth`, `curtainCloth`, `thumb`). Jamais de dégradé CSS pour figurer un tissu.
+- Éclairage : l'état visuel passe par `visualLights()` / `FX` (rampe gradateur 2,5 s) ; `circuits()` et les calques de pièce ne lisent plus `S.lights` directement. Niveaux de scène par pièce dans `WELCOME`.
+- Navigation : l'en-tête `roomNav(feature, id, goRoom, planPage)` est le seul sélecteur de pièce des pages par pièce ; `roomFeatures(id)` filtre la barre du bas et les listes.
+- Vérification : `node scripts/verification/battery-stark.mjs` (preview sur 5178) doit afficher `0 en défaut` avant livraison.
