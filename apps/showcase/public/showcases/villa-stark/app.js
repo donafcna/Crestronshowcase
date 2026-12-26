@@ -80,8 +80,33 @@ const fmt = t => t.toFixed(1) + "°";
 const anyLight = id => { const l = S.lights[id]; return l.strip !== "off" || l.spots !== "off" || (id === "Pool" && l.rgbw !== "off"); };
 const anyLightHouse = () => ROOMS.some(r => anyLight(r.id));
 const musicPlaying = () => ROOMS.some(r => S.music[r.id].src && !S.music[r.id].mute);
+/* ---------------- variation progressive des éclairages (rampe type gradateur, 0→100 % en LIGHT_FADE_MS) ---------------- */
+const LIGHT_FADE_MS = 2500, LIGHT_SLIDER_MS = 400;
+const FX = Object.fromEntries(ROOMS.map(r => [r.id, { strip: { level: 0, k: "3000" }, spots: { level: 0, k: "3000" }, rgbw: { level: 0, k: "white" } }]));
+let fxTimer = 0, fxLast = 0;
+// Sonde de vérification (Playwright) : lecture seule de l'état.
+window.__STARK_DEBUG={get S(){return S},get FX(){return FX},get fxTimer(){return fxTimer},get roomView(){return roomView}};
+function stepLightFx(now) {
+  let moving = false;
+  for (const r of ROOMS) { const l = S.lights[r.id];
+    for (const key of ["strip", "spots", "rgbw"]) {
+      const f = FX[r.id][key], onK = l[key] !== "off" && (key !== "rgbw" || r.id === "Pool");
+      if (onK) f.k = l[key];
+      const target = onK ? l.lv[key] : 0, d = target - f.level;
+      if (Math.abs(d) < 0.01) { f.level = target; continue; }
+      const ms = f.fast && now - f.fast < 800 ? LIGHT_SLIDER_MS : LIGHT_FADE_MS;
+      f.level += Math.sign(d) * Math.min(Math.abs(d), 100 * (now - fxLast) / ms); moving = true;
+    } }
+  fxLast = now; return moving;
+}
+function kickLightFx() {
+  if (fxTimer) return; fxLast = performance.now();
+  fxTimer = setInterval(() => { const moving = stepLightFx(performance.now()); renderHouse(); if (roomView) renderRoomView(); if (!moving) { clearInterval(fxTimer); fxTimer = 0; } }, 50);
+}
+// État visuel (niveaux en cours de variation), même forme que S.lights[id].
+function visualLights(id) { const f = FX[id], o = { lv: {} }; for (const key of ["strip", "spots", "rgbw"]) { o[key] = f[key].level > 0.5 ? f[key].k : "off"; o.lv[key] = Math.round(f[key].level); } return o; }
 function roomLightColor(id) {
-  const l = S.lights[id];
+  const l = visualLights(id);
   if (id === "Pool" && l.rgbw !== "off") return { color: rgbwColor(l), level: l.lv.rgbw };
   const parts = [];
   if (l.strip !== "off") parts.push({ color: COLORS[l.strip], level: l.lv.strip });
@@ -127,7 +152,7 @@ const pct = ([x, y, w, h]) => ({ left: sx(x) + "%", top: sy(y) + "%", width: w /
 // trois circuits indépendants : ruban LED (corniche, en haut), spots (éclairage général), COULEURS (lumière d'ambiance, en bas)
 const TEMP = { "3000": "#FFC878", "6000": "#D6E6FF" };
 function circuits(id) {
-  const l = S.lights[id];
+  const l = visualLights(id);
   return {
     strip: l.strip !== "off" ? { color: TEMP[l.strip], level: l.lv.strip, cool: l.strip === "6000" } : null,
     spots: l.spots !== "off" ? { color: TEMP[l.spots], level: l.lv.spots, cool: l.spots === "6000" } : null,
@@ -208,7 +233,7 @@ function renderHouse() {
   window.STARK_EXTERIOR_FIRE.render(H.rooms.Living.win,!roomView && integrationMode!=='panel' && !['alloff','departure','night'].includes(S.scene) && Math.max(S.shades.Living.pos,shadeState('Living','blackout').pos)<100,H.rooms.Living.shade);
   if (!S.house.gateMotion) S.house.gatePosition = S.house.gate ? 1 : 0;
   ROOMS.filter(r => !r.pool).forEach(r => {
-    const h = H.rooms[r.id], c3 = circuits(r.id), on = anyLight(r.id);
+    const h = H.rooms[r.id], c3 = circuits(r.id);
     // spots : la photo « allumée » révélée, en version froide si 6000 K
     h.lit.style.opacity = c3.spots ? 0.12 + 0.88 * c3.spots.level / 100 : 0;
     h.lit.style.filter = c3.spots && c3.spots.cool ? COOL_FILTER : "none";
@@ -220,7 +245,7 @@ function renderHouse() {
     h.rgbw.style.opacity = c3.rgbw ? (c3.rgbw.white ? 0.35 : 0.6) + 0.4 * c3.rgbw.level / 100 : 0;
     // halo sur la façade : couleur du circuit dominant
     const dom = [c3.rgbw && !c3.rgbw.white ? { ...c3.rgbw, w: 1.2 } : null, c3.spots, c3.strip, c3.rgbw].filter(Boolean).sort((a, b) => b.level * (b.w || 1) - a.level * (a.w || 1))[0];
-    const level = dom ? dom.level : 0;
+    const level = dom ? dom.level : 0, on = !!dom && level > 0;
     h.glow.style.boxShadow = on ? `0 0 ${8 + level * 0.12}px ${2 + level * 0.02}px ${dom.color}` : "none"; h.glow.style.opacity = on ? 0.12 + level / 800 : 0;
     const c = S.climate[r.id];
     h.chip.innerHTML = fmt(c.temp) + hvacIco(c);
@@ -297,10 +322,11 @@ function renderRoomView() {
   const id = roomView, r = roomById[id], v = $("#roomView"), l = S.lights[id], c3 = circuits(id), on = anyLight(id);
   // L’environnement photographique reste stable ; seuls les luminaires de chaque circuit varient.
   v.querySelector('.rv-photo').style.filter='none';v.querySelector('.rv-night').style.opacity=0;v.querySelector('.rv-strip').style.opacity=0;
-  window.STARK_LIGHTING.render(v,id,l,INT[id].tv);
-  window.STARK_RELIGHT.render(v,id,l);
-  window.STARK_FIXTURES.render(v,id,l);
-  window.STARK_LEDS.render(v,id,l);
+  const lx = visualLights(id);
+  window.STARK_LIGHTING.render(v,id,lx,INT[id].tv);
+  window.STARK_RELIGHT.render(v,id,lx);
+  window.STARK_FIXTURES.render(v,id,lx);
+  window.STARK_LEDS.render(v,id,lx);
   window.STARK_FIREPLACE.render(v,id);
   const rg = v.querySelector(".rv-rgbw"); rg.style.opacity = 0;
   if (id === "Pool" && !v.querySelector(".pool-lighting")) v.appendChild(createPoolLighting("interior"));
@@ -343,6 +369,7 @@ function renderThemeBar() {
   THEMES.forEach(([k, lbl]) => { const b = document.createElement("button"); b.className = (S.theme === k ? "sel" : ""); b.innerHTML = `<i class="d-${k}"></i>${lbl.split(" — ")[0]}`; b.title = lbl; b.onclick = () => { S.theme = k; try { localStorage.setItem("villa-stark-theme-v2", k); } catch {} render(); }; bar.appendChild(b); });
 }
 function render() {
+  kickLightFx();
   const tsw = $("#tsw"); tsw.classList.toggle("home", S.page === "home"); tsw.dataset.theme = S.theme;
   $("#hdrTitle").textContent = pageTitle();
   renderThemeBar();
@@ -492,7 +519,7 @@ function renderRoomLights(pg, id) {
     const s = document.createElement("div"); s.className = "slider";
     s.innerHTML = `<span class="label">${lab}</span><input type="range" min="0" max="100" value="${l.lv[key]}" style="--p:${l.lv[key]}%"><span class="pct">${l.lv[key]} %</span>`;
     const inp = s.querySelector("input"), pct = s.querySelector(".pct"); inp.dataset.lightCircuit=key; inp.setAttribute("aria-label", lab + " — " + roomById[id].name);
-    inp.oninput = () => { l.lv[key] = +inp.value; inp.style.setProperty("--p", inp.value + "%"); pct.textContent = inp.value + " %"; if (+inp.value > 0 && l[key] === "off") l[key] = key === "rgbw" ? "white" : "3000"; renderHouse(); };
+    inp.oninput = () => { FX[id][key].fast = performance.now(); l.lv[key] = +inp.value; inp.style.setProperty("--p", inp.value + "%"); pct.textContent = inp.value + " %"; if (+inp.value > 0 && l[key] === "off") l[key] = key === "rgbw" ? "white" : "3000"; renderHouse(); };
     inp.onchange = () => render();
     lv.appendChild(s);
   });
@@ -862,7 +889,7 @@ function applySnapshot(snapshot) {
   else if (!snapshot.room && roomView) leaveRoom(true);
   if (backgroundOnly) {
     document.querySelectorAll(".win").forEach(win => { win.querySelector(".win-shade").style.transition = S.shades[win.dataset.room]?.target != null ? "none" : ""; });
-    renderHouse();
+    renderHouse(); if (roomView) renderRoomView(); kickLightFx();
   } else render();
   applyingSnapshot = false;
 }

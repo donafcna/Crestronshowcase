@@ -198,3 +198,16 @@ html[data-mode="background"] .room-view { inset:0; width:100%; height:100%; }
 html[data-mode="panel"] .shade-card.is-curtain{grid-template-rows:auto minmax(0,1fr) 64px auto}
 html[data-mode="panel"] .shade-card.is-curtain .col{padding-top:14px;padding-bottom:0;height:64px}
 html[data-mode="panel"] .shade-card.is-curtain .btn{width:46px;height:46px;min-height:46px;flex:0 0 46px;padding:0}
+/* Curseurs (intensité, volume) : piste fine centrée dans la zone tactile de 44 px, bouton 28 px — plus de dalle pleine hauteur. */
+.slider input[type=range],#musicVolume{--track:6px;--knob:28px;background:transparent!important;padding:0!important;height:44px;min-height:44px;border-radius:0}
+.slider input[type=range]::-webkit-slider-runnable-track,#musicVolume::-webkit-slider-runnable-track{height:var(--track);border-radius:calc(var(--track)/2);background:linear-gradient(90deg,var(--t-accent) var(--p,0%),var(--t-line) var(--p,0%));box-shadow:inset 0 1px 2px #0004;border:0}
+.slider input[type=range]::-webkit-slider-thumb,#musicVolume::-webkit-slider-thumb{box-sizing:border-box;width:var(--knob);height:var(--knob);margin-top:calc((var(--track) - var(--knob))/2);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e9e3d6 55%,#c7bfae);border:2px solid var(--t-accent);box-shadow:0 2px 6px #0007,0 0 0 1px #0003}
+.slider input[type=range]::-moz-range-track,#musicVolume::-moz-range-track{height:var(--track);border-radius:calc(var(--track)/2);background:var(--t-line);border:0}
+.slider input[type=range]::-moz-range-progress,#musicVolume::-moz-range-progress{height:var(--track);border-radius:calc(var(--track)/2);background:var(--t-accent)}
+.slider input[type=range]::-moz-range-thumb,#musicVolume::-moz-range-thumb{box-sizing:border-box;width:var(--knob);height:var(--knob);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e9e3d6 55%,#c7bfae);border:2px solid var(--t-accent);box-shadow:0 2px 6px #0007}
+/* Variante B (essai) : piste 10 px et bouton anneau */
+html[data-slider-variant="B"] .slider input[type=range]{--track:10px;--knob:26px}
+html[data-slider-variant="B"] .slider input[type=range]::-webkit-slider-thumb{background:var(--t-card2);border-width:3px}
+/* Variante C (essai) : piste 4 px, bouton 24 px plein accent */
+html[data-slider-variant="C"] .slider input[type=range]{--track:4px;--knob:24px}
+html[data-slider-variant="C"] .slider input[type=range]::-webkit-slider-thumb{background:var(--t-accent);border-color:#fff}

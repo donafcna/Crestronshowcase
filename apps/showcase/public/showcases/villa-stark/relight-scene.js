@@ -24,6 +24,9 @@
   Bedroom:[[[1300,137],[1654,80],[1654,615],[1300,566]]],
   Pool:[[[529,290],[661,273],[661,400],[529,407]],[[741,249],[894,227],[894,381],[741,389]],[[956,222],[1198,192],[1198,368],[956,378]],[[1259,180],[1523,156],[1523,350],[1259,362]],[[532,437],[626,431],[626,548],[532,548]],[[661,430],[778,419],[778,549],[661,550]],[[824,420],[984,407],[984,556],[824,550]],[[1030,412],[1327,392],[1327,568],[1030,557]],[[1375,395],[1672,376],[1672,593],[1375,575]]]
  };
+ // Plancher d'obscurité par pièce (part de la photo conservée tout éteint) : la pénombre doit
+ // laisser lire le mobilier. Le cinéma, déjà sombre à l'origine, garde davantage.
+ const FLOOR={Cinema:.34},floorOf=id=>FLOOR[id]??.12;
  function polygon(ctx,points){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();}
  function pixels(photo,blur=0){const c=document.createElement('canvas');c.width=GW;c.height=GH;const x=c.getContext('2d',{willReadFrequently:true});if(blur)x.filter=`blur(${blur/2}px)`;x.drawImage(photo,0,0,GW,GH);return x.getImageData(0,0,GW,GH);}
  function prepare(r){
@@ -40,7 +43,7 @@
    for(let ch=0;ch<3;ch++){
     let g0=Math.min(1,off[0][k+ch]/Math.max(1,on[k+ch])),g1=Math.min(1,off[1][k+ch]/Math.max(1,on[k+ch]));
     if(emitter){if(g0<.85)g0=Math.min(g0,fine[0][k+ch]/Math.max(1,source[k+ch]));if(g1<.85)g1=Math.min(g1,fine[1][k+ch]/Math.max(1,source[k+ch]));}
-    const d0=1-Math.max(.12,g0),d1=1-Math.max(.12,g1),scale=Math.min(1,.88/Math.max(.001,d0+d1)),a=alpha[k]/255;
+    const fl=floorOf(r.id),d0=1-Math.max(fl,g0),d1=1-Math.max(fl,g1),scale=Math.min(1,(1-fl)/Math.max(.001,d0+d1)),a=alpha[k]/255;
     out[0].data[k+ch]=Math.round(255*(1-d0*scale*a));out[1].data[k+ch]=Math.round(255*(1-d1*scale*a));
    }
    out[0].data[k+3]=out[1].data[k+3]=255;
