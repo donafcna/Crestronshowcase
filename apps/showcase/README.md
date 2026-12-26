@@ -1124,6 +1124,9 @@ Demande de Donatien : le menu déroulant « Programme TV » de la colonne Villa 
 ## 25/12/2026 — Sushi Bar Kyoto en décors photo (vitrine 2.3.78)
 
 Demande de Donatien : remplacer la maquette 3D par des décors photoréalistes et dynamiques, vue globale comprise. Dix-sept vues (bâtiment, Extérieur, quinze pavillons) composées de deux photos générées et de cartes de lumière pilotées par les quatre circuits du GUI ; dans la vue globale, les fenêtres suivent l’éclairage de chaque pavillon. La maquette 3D reste en secours. Détails : `docs/restaurant-kyoto-rooftop.md`.
+## 26/12/2026 — Villa Stark : voilage plus dense, boutons ronds, menu par pièce ; titre « Villa Crans » (vitrine 2.3.80)
+
+Retours de Donatien sur le voilage du salon Stark : trois densités rendues côte à côte (A légère, B moyenne, C dense) ; **B appliquée par défaut** (`VOILE_LOOK` dans `shade-scene.js`, surchargeable par `window.STARK_VOILE_LOOK` pour les essais). Boutons ronds des rideaux et voilages : icône centrée (flex), rangée de 64 px avec 14 px de marge sous l'aperçu, bouton 46 px (`html[data-mode="panel"] .shade-card.is-curtain`). **Menu du bas par pièce** : `roomFeatures(id)` dans `app.js` — Stores seulement si la baie est visible sur la photo (Cinéma et Piscine sans Stores), Climat sauf Piscine, TV seulement Salon et Cinéma ; Sécurité et Interphone restent des fonctions maison. Le sélecteur de pièce de la page Stores ne liste plus les pièces « sans baie visible » ; changer de pièce vers une pièce dépourvue de la fonction courante renvoie à l'éclairage de la pièce. Titre du projet « Villa FTV » → **« Villa Crans »** (`projects.js`, descriptions FR). Vérification Playwright : barre du bas Cinéma / Salon / Piscine / Cuisine conforme, icônes centrées (écart 0 px), aucune erreur console.
 
 ## 26/12/2026 — Rideaux photographiés hors lampes, voilage du salon Stark, stores bateau, page noire (vitrine 2.3.79)
 
@@ -1133,6 +1136,6 @@ Villa Stark : le salon reçoit un **voilage « privacy »** à la place du store
 
 **Page noire au changement de projet (Villa Stark → Villa FTV)** : non reproduit en local ni dans le navigateur intégré du PC ; renforcement systématique : vidéo de fond affichée sous la toile tant que la présentation n'est pas prête (plus jamais de noir), présentation forcée après 4 s avec diagnostic console, nouvel essai des photos en échec toutes les 6 s (`villa-photo.js`), gestion `webglcontextlost/restored` + garde d'exception par image (`plan3d.js`, `api.healthy()` / `renderedFrames()`), chien de garde React (aucune image en 6 s ou contexte perdu → reconstruction, repli vidéo après 3 reconstructions).
 
-## 26/12/2026 — Film « Du plan à la lumière » remonté en Full HD (vitrine 2.3.80)
+## 26/12/2026 — Film « Du plan à la lumière » remonté en Full HD (vitrine 2.3.81)
 
 Demande de Donatien : améliorer cette vidéo. Les captures Lutron Designer viennent maintenant des enregistrements d’origine et sont nettes ; la caméra s’approche du plan puis du tableau des sorties. Bandes noires supprimées, prises de chantier stabilisées, titres courts placés au-dessus des commandes du lecteur à la place du bandeau permanent, fin rythmée sur « Concevoir, programmer, vérifier ». Durée, voix, musique et sous-titres inchangés. Détails : `docs/AV_CHANNEL.md`.

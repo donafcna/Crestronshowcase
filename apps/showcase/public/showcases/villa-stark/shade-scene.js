@@ -25,6 +25,8 @@
   const VOILES={
     Living:{side:'left',quad:[[0,64],[727,218],[727,575],[0,659]],material:'voile'}
   };
+  // Réglage de la matière du voilage (densité crête / vallée / flanc, trame, ombre des plis).
+  const VOILE_LOOK=(typeof window!=='undefined'&&window.STARK_VOILE_LOOK)||{dens:[.58,.82,.66],weave:.55,valley:[.18,.06],base:'#efe8da'};
   function curtain(id,p){
     if(p<=0)return '';
     const cfg=CURTAINS[id],q=cfg.quad.map(([x,y])=>[x/16.72,y/9.41]);
@@ -83,14 +85,14 @@
         html+=`<pattern id="voile-weave-${id}" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M1 0V3" stroke="#fff" stroke-width=".6" stroke-opacity=".5"/><path d="M0 1.5H3" stroke="#fff" stroke-width=".4" stroke-opacity=".3"/></pattern>`;
         html+=`<linearGradient id="voile-light-${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffaf0" stop-opacity=".12"/><stop offset=".5" stop-color="#fffaf0" stop-opacity="0"/><stop offset="1" stop-color="#d8cfbf" stop-opacity=".16"/></linearGradient>`;
         // Densité continue le long du pli : crête claire -> vallée dense -> crête (dégradés raccordés entre sous-bandes).
-        const dens=[.36,.62,.44];
-        for(let j=0;j<SUB;j++)html+=`<linearGradient id="voile-dens-${id}-${j}" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f4efe4" stop-opacity="${dens[j]}"/><stop offset="1" stop-color="#f4efe4" stop-opacity="${dens[(j+1)%SUB]}"/></linearGradient>`;
+        const dens=VOILE_LOOK.dens;
+        for(let j=0;j<SUB;j++)html+=`<linearGradient id="voile-dens-${id}-${j}" x1="0" y1="0" x2="1" y2="0"><stop stop-color="${VOILE_LOOK.base}" stop-opacity="${dens[j]}"/><stop offset="1" stop-color="${VOILE_LOOK.base}" stop-opacity="${dens[(j+1)%SUB]}"/></linearGradient>`;
       }
       html+='</defs>';
       for(let n=0;n<PLEATS*SUB;n++){
         if(voile){
           const j=n%SUB;
-          html+=`<g data-pleat="${n}" clip-path="url(#pleat-${dkey}-${n})"><polygon data-cloth fill="url(#voile-dens-${id}-${j})"/><polygon data-weave fill="url(#voile-weave-${id})" opacity=".35"/><polygon data-glow fill="url(#voile-light-${id})"/><polygon data-valley fill="#4a4134"/></g>`;
+          html+=`<g data-pleat="${n}" clip-path="url(#pleat-${dkey}-${n})"><polygon data-cloth fill="url(#voile-dens-${id}-${j})"/><polygon data-weave fill="url(#voile-weave-${id})" opacity="${VOILE_LOOK.weave}"/><polygon data-glow fill="url(#voile-light-${id})"/><polygon data-valley fill="#4a4134"/></g>`;
         }else{
           const [tx,ty,tw,th]=cfg.texture;
           html+=`<g data-pleat="${n}" clip-path="url(#pleat-${dkey}-${n})"><svg x="0" y="0" width="1" height="1" viewBox="${tx+(n%6)*tw/6} ${ty} ${tw/6} ${th}" preserveAspectRatio="none"><image href="assets/original/room-${id}.webp" width="1672" height="941"/></svg><polygon data-valley fill="#1a140d"/></g>`;
@@ -125,7 +127,7 @@
         }
         // Vallée du pli : plus sombre au centre d'un pli comprimé, détendue après relâchement.
         const valley=g.querySelector('[data-valley]');valley.setAttribute('points',poly.map(v=>v.join(',')).join(' '));
-        valley.setAttribute('opacity',(voile?(j===1?.10:.03):(j===1?.16:.05))*st.folds[k]+(voile?.01:.02));
+        valley.setAttribute('opacity',(voile?(j===1?VOILE_LOOK.valley[0]:VOILE_LOOK.valley[1]):(j===1?.16:.05))*st.folds[k]+(voile?.01:.02));
       }
     }
     const lead=map(top[PLEATS]),leadB=map(bot[PLEATS]);
