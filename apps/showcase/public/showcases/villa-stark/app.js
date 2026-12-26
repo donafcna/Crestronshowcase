@@ -34,7 +34,13 @@ const ROOMS = [
   // extérieur
   { id: "Pool",    name: "PISCINE",         pool: true, plan: [930, 30, 160, 498] },
 ];
-const SHADE_ROOMS = ["Living", "Dining", "Kitchen", "Office", "Cinema", "Fitness", "Entry", "Master", "Bedroom"];
+const SHADE_ROOMS = ["Living", "Dining", "Kitchen", "Office", "Fitness", "Entry", "Master", "Bedroom"]; // pièces dont la baie est visible sur la photo
+// Fonctions disponibles par pièce : la barre du bas ne montre que celles-ci (sécurité et interphone sont des fonctions maison, toujours là).
+function roomFeatures(id){
+  const r=roomById[id]; if(!r) return null;
+  return { home:true, lights:true, shades:!!(r.shade&&INT[id]&&INT[id].win), climate:!r.pool, tv:!!r.tv, music:true, security:true, intercom:true };
+}
+const featureAvailable=(k,id)=>{const f=id?roomFeatures(id):null;return !f||f[k]!==false;};
 const SOURCES = ["Spotify", "Radio", "TV", "AirPlay"];
 const ZONES = ["PORTE D’ENTRÉE", "PORTE DU GARAGE", "BAIES TERRASSE", "DÉTECTION SALON", "DÉTECTION BUREAU", "PÉRIMÈTRE PISCINE"];
 const NAV = [["home", "ACCUEIL"], ["lights", "LUMIÈRES"], ["shades", "STORES"], ["climate", "CLIMAT"], ["tv", "TV"], ["music", "MUSIQUE"], ["security", "SÉCURITÉ"], ["intercom", "INTERPHONE"]];
@@ -61,7 +67,7 @@ function defaults() {
     S.climate[r.id] = { heat: false, heatSP: 21.0, ac: false, acSpeed: 1, acSP: 24.0, temp: 20 + Math.round(Math.random() * 30) / 10 };
     S.music[r.id] = { src: null, vol: 40, mute: false };
   });
-  SHADE_ROOMS.forEach(id => (S.shades[id] = { pos: 0, blackout: { pos: 0 } }));
+  ROOMS.filter(r => r.shade).forEach(r => (S.shades[r.id] = { pos: 0, blackout: { pos: 0 } }));
   S.tv.routes={Living:'swisscom',Cinema:'apple'};S.tv.dev=null;
   Object.assign(S.tv.swisscom,{power:true,ch:'1',paused:false});
   Object.assign(S.tv.apple,{power:true,app:'Football',focus:0,paused:false});
@@ -282,6 +288,7 @@ function enterRoom(id, navigate = true) {
   v.style.transformOrigin = `${sx(w[0] + w[2] / 2)}% ${sy(w[1] + w[3] / 2)}%`;
   if (!$("#houseStage").classList.contains("zoomed")) $("#houseStage").style.transformOrigin = v.style.transformOrigin;
   $("#houseStage").classList.add("zoomed"); v.classList.add("open");
+  if (!navigate && !featureAvailable(navKey(), id)) navigate = true;
   if (navigate) go("light:" + id); else render();
 }
 function leaveRoom(keepPage = false) { if (backgroundOnly && !applyingSnapshot) { syncBus?.postMessage({ type: "command", action: "exterior" }); return; } roomView = null; $("#roomView").classList.remove("open"); $("#houseStage").classList.remove("zoomed"); if (keepPage) render(); else go("lights"); }
@@ -318,7 +325,7 @@ function renderRoomView() {
 /* ---------------- navigation de la dalle ---------------- */
 function go(p) {
   S.page = p;
-  if(p==='shades'){S.shadeRoom=roomView&&roomById[roomView].shade?roomView:S.shadeRoom||((lastRoomView&&roomById[lastRoomView].shade)?lastRoomView:'Living');if(roomView!==S.shadeRoom)enterRoom(S.shadeRoom,false);else render();return;}
+  if(p==='shades'){S.shadeRoom=featureAvailable('shades',roomView)&&roomView?roomView:(featureAvailable('shades',S.shadeRoom)&&S.shadeRoom)||((lastRoomView&&featureAvailable('shades',lastRoomView))?lastRoomView:'Living');if(roomView!==S.shadeRoom)enterRoom(S.shadeRoom,false);else render();return;}
   const id = p.startsWith("light:") ? p.slice(6) : p.startsWith("clim:") ? p.slice(5) : null;
   if (id && roomById[id] && roomView !== id) enterRoom(id, false); else render();
 }
@@ -340,7 +347,7 @@ function render() {
   $("#hdrTitle").textContent = pageTitle();
   renderThemeBar();
   const nb = $("#navbar"); nb.innerHTML = "";
-  NAV.forEach(([k, lbl]) => {
+  NAV.filter(([k]) => featureAvailable(k, roomView)).forEach(([k, lbl]) => {
     const b = document.createElement("button"); b.className = "nav-btn" + (navKey() === k ? " sel" : "");
     b.innerHTML = `<img src="assets/Icon_${k}.png" alt="">${lbl}`; b.onclick = () => go(k); nb.appendChild(b);
   });
@@ -509,7 +516,7 @@ function refreshShadeVis(){document.querySelectorAll('.shade-card[data-type]').f
 function renderShades(pg){
  const id=S.shadeRoom||roomView||'Living',wrap=document.createElement('section');wrap.className='room-shades';wrap.setAttribute('aria-label','Stores de la pièce sélectionnée');
  const label=document.createElement('label');label.className='shade-room-select';label.textContent='PIÈCE';const select=document.createElement('select');select.setAttribute('aria-label','Pièce des stores');
- SHADE_ROOMS.forEach(rid=>{const o=document.createElement('option');o.value=rid;o.textContent=roomById[rid].name+(INT[rid].win?'':' · SANS BAIE VISIBLE');o.selected=rid===id;select.appendChild(o);});
+ SHADE_ROOMS.forEach(rid=>{const o=document.createElement('option');o.value=rid;o.textContent=roomById[rid].name;o.selected=rid===id;select.appendChild(o);});
  select.onchange=()=>{S.shadeRoom=select.value;enterRoom(select.value,false);};label.appendChild(select);wrap.appendChild(label);
  const grid=document.createElement('div');grid.className='shade-grid';wrap.appendChild(grid);pg.appendChild(wrap);
  if(!INT[id].win){grid.innerHTML='<p class="shade-empty">Aucun store sur la photo de cette pièce. Sélectionnez une pièce avec une baie vitrée.</p>';return;}
@@ -876,7 +883,7 @@ if (syncBus) {
     else if (data.action === "exterior") leaveRoom();
     else if (data.action === "zoom-out") leaveRoom(true);
     else if (data.action === "zoom-in" && lastRoomView) enterRoom(lastRoomView, false);
-    else if (data.action === "room" && roomById[data.value]) { if(S.page==="shades"&&roomById[data.value].shade){S.shadeRoom=data.value;enterRoom(data.value,false);}else enterRoom(data.value); }
+    else if (data.action === "room" && roomById[data.value]) { if(S.page==="shades"&&featureAvailable("shades",data.value)){S.shadeRoom=data.value;enterRoom(data.value,false);}else enterRoom(data.value); }
     else if (data.action === "shade" && roomView && S.shades[roomView]) { const type=data.value==="blackout"?"blackout":"roman";moveShade(roomView,shadeState(roomView,type).pos?"up":"down",type); }
     else if (data.action === "theme" && THEMES.some(([key]) => key === data.value)) { S.theme = data.value; try { localStorage.setItem("villa-stark-theme-v2", data.value); } catch {} render(); }
   };
