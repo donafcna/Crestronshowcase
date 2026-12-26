@@ -188,6 +188,7 @@ export async function runOrderedDemo({ gui, token, sleep, moveTo, act, setCursor
     if (!await waitForPress(at => perform(() => gui.root.querySelector('[data-scene="closed"]'), 0, true, at))) return false;
     gui.win.__restaurantGui?.applyAllScene?.('closed');
     await sleep(GUIDED_DEMO_TIMING.stepDelay, token);
+    gui.win.__restaurantGui?.openAll?.(); // le bâtiment illuminé revient après la fermeture
     return !token.cancelled;
   }
   // The luxury scenes use a native room selector and a same-origin GUI API.

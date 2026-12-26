@@ -864,7 +864,7 @@ export const projects = [
     text: {
       fr: {
         description: `Quinze pavillons gastronomiques dans un jardin architectural : salles vitrées, bar, salons et pergolas.`,
-        details: `Kyoto Gardens réunit quinze espaces aux formes uniques, reliés par des promenades paysagères. Chaque pavillon possède son implantation de tables et de chaises, ses appliques, balises et luminaires de plafond. L'interface iPhone pilote les scènes, les zones lumineuses, le confort et le service ; la maquette 3D réagit aux choix en temps réel.`,
+        details: `Kyoto Gardens réunit quinze espaces aux formes uniques, reliés par des promenades paysagères. Chaque pavillon possède son implantation de tables et de chaises, ses appliques, balises et luminaires de plafond. L'interface iPhone pilote les scènes, les zones lumineuses, le confort et le service ; le décor photo réagit aux choix en temps réel.`,
         features: [
           `Éclairage précis par table (luminosité, température)`,
           `Audio multi-zones (bar, salle, salon privé)`,

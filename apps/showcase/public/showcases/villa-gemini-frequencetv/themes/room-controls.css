@@ -15,11 +15,13 @@ body#app-body .curtain-open .btn-curtain-open,body#app-body .curtain-close .btn-
    610-615 et ON/OFF sauna-hammam 620-621 / 624-625 passent par pressDigital + subscribeState +
    .selected, comme les scenes, la Centralisation v4.4 et les partitions v4.6 — sur Crestron One le
    <ch5-button> n'affichait ni l'appui ni l'etat). Les +/- restent des <ch5-button> a impulsion. */
-body#app-body .hvac-controls {
+body#app-body .hvac-controls,
+body#app-body ch5-button[customClass~="temp-btn-mobile"] {
   --hvac-idle-bg:#252b34; --hvac-idle-text:#f1f5f9; --hvac-idle-border:#8b98a5;
   --hvac-active-bg:#10b981; --hvac-active-text:#052e16; --hvac-active-border:#10b981;
 }
-body#app-body.theme-light .hvac-controls {
+body#app-body.theme-light .hvac-controls,
+body#app-body.theme-light ch5-button[customClass~="temp-btn-mobile"] {
   --hvac-idle-bg:#e2e8f0; --hvac-idle-text:#1e293b; --hvac-idle-border:#64748b;
   --hvac-active-bg:#047857; --hvac-active-text:#ffffff; --hvac-active-border:#047857;
 }
@@ -85,3 +87,10 @@ body#app-body #card-cvc ch5-button[customClass~="temp-adjust-btn"] button,
 body#app-body #card-cvc ch5-button[customClass~="temp-adjust-btn"] .ch5-button,
 body#app-body #card-cvc ch5-button[customClass~="temp-adjust-btn"] .cb-btn { transition-property:background-color,border-color,transform,box-shadow!important; }
 body#app-body #card-cvc[style*="hidden"], body#app-body #card-cvc[style*="hidden"] * { transition:none!important; }
+/* +/- de la consigne (iPhone, joins 49/50) : mêmes jetons que ON/OFF et la ventilation. Le fond de la
+   division interne du ch5-button est neutralisé, sinon il dépasse aux quatre coins arrondis. */
+body#app-body#app-body ch5-button[customClass~="temp-btn-mobile"] > .ch5-button { background:transparent!important;border:none!important;box-shadow:none!important; }
+body#app-body ch5-button[customClass~="temp-btn-mobile"] .cb-btn { background:var(--hvac-idle-bg)!important;border:1px solid var(--hvac-idle-border)!important; }
+body#app-body ch5-button[customClass~="temp-btn-mobile"] .cb-btn .ch5-button--label { color:var(--hvac-idle-text)!important; }
+body#app-body ch5-button[customClass~="temp-btn-mobile"] .cb-btn:active { background:var(--hvac-active-bg)!important;border-color:var(--hvac-active-border)!important; }
+body#app-body ch5-button[customClass~="temp-btn-mobile"] .cb-btn:active .ch5-button--label { color:var(--hvac-active-text)!important; }

@@ -197,6 +197,8 @@ def main() -> None:
     for old in (DEST / "js" / "slats-controls.js", DEST / "themes" / "slats-controls.css"):
         if old.exists():
             old.unlink()
+    # Vues des caméras de démonstration (photos de la villa, recadrées).
+    shutil.copytree(src / "assets" / "cameras", DEST / "assets" / "cameras", dirs_exist_ok=True)
     for name in ("version.js", "build_date.json"):
         if (src / name).exists():
             shutil.copy(src / name, DEST / name)
