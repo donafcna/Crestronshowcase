@@ -1,5 +1,6 @@
 import { HotelBrassusBackground } from './HotelBrassusBackground';
 import { RestaurantBackground } from './RestaurantBackground';
+import { DayPhotoBackground } from './DayPhotoBackground';
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BackgroundVideo } from "./BackgroundVideo";
 import { LuxuryBackground } from "../ftv-luxury/LuxuryBackground";
@@ -39,7 +40,7 @@ export const plan3dEnabled = (projectId, device, windowW) =>
   PLAN3D_RULES.some((r) => (!r.device || r.device === device) &&
     (r.minWidth === undefined || windowW >= r.minWidth) && (r.maxWidth === undefined || windowW <= r.maxWidth));
 
-export const Plan3DBackground = (props) => props.projectId === 'hotel-brassus' ? <HotelBrassusBackground {...props} /> : props.projectId === 'sushi-bar-kyoto' ? <RestaurantBackground {...props} /> : VENUE_PROJECTS[props.projectId]
+export const Plan3DBackground = (props) => props.projectId === 'hotel-brassus' ? <DayPhotoBackground {...props} fallback={<HotelBrassusBackground {...props} />} /> : props.projectId === 'appartement-crans' ? <DayPhotoBackground {...props} fallback={<VillaPlan3DBackground {...props} />} /> : props.projectId === 'sushi-bar-kyoto' ? <RestaurantBackground {...props} /> : VENUE_PROJECTS[props.projectId]
   ? <VenueBackground {...props} />
   : LUXURY_MODELS[props.projectId]
   ? <LuxuryBackground {...props} />

@@ -87,3 +87,7 @@ Chaque zone pilotée possède un état lumineux naturel dépendant de l'ouvertur
 ## 02/10/2026 — GUI HDH 2.12.19, vitrine 2.3.6
 
 Copie CH5 régénérée par `scripts/sync-hotel-brassus.py` depuis l'archive testée au bench par Donatien (HDH 2.12.19). Restaurant : bandeau « Wiim Restaurant » retiré ; Inspiration (Restaurant et Entrée) : sélecteur Wiim / Commun, joins 194 / 195. `demo-feedback.js` : Entrée = Lobby / Inspiration / WC400. Adaptation iPhone alignée (sélecteur sous le fader Inspiration). Recette et planches : `docs/verification/2026-10-02-hotel-brassus-inspiration/`.
+
+## Fond photo sur smartphone — 29/12/2026
+
+La page Smartphone affiche huit décors photo générés à la place de la maquette, voir `day-photo.md`. La maquette reste en secours.

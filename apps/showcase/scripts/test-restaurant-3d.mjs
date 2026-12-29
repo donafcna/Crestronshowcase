@@ -27,6 +27,7 @@ page.on('pageerror', error => errors.push(error.message));
 page.on('response', response => { if (response.status() >= 400 && !response.url().includes('google')) errors.push(`${response.status()} ${response.url()}`); });
 // Les décors photo remplacent la maquette : les bloquer affiche la maquette de secours testée ici.
 await page.route('**/restaurant-photo/**', route => route.abort());
+await page.route('**/day-photo/**', route => route.abort());
 try {
   await page.goto(`${base}/interfaces/restaurant/sushi-bar-kyoto/phone`, { waitUntil: 'domcontentloaded' });
   await page.locator('.restaurant-background[data-ready="true"]').waitFor({ timeout: 30_000 });

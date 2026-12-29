@@ -44,7 +44,7 @@ const server = http.createServer((req, res) => {
   const settle = async () => { await page.evaluate(() => window.__plan3d.jump()); await frames(3); await page.waitForFunction(() => Object.values(window.__plan3d.rooms).every((r) => !r.lightFade)); await frames(2); };
   const shot = async (name) => { await frames(2); await page.screenshot({ path: path.join(out, name + '.png') }); report.screenshots.push(name + '.png'); };
   try {
-    await page.goto(`http://127.0.0.1:${port}/banc.html`);
+    await page.route('**/day-photo/**',r=>r.fulfill({contentType:'image/webp',body:''}));await page.goto(`http://127.0.0.1:${port}/banc.html`);
     await page.waitForFunction(() => window.__ready && window.__plan3d, null, { timeout: 60000 });
     check('Moteur chargé, version ' + VERSION, await page.evaluate(() => window.__plan3d.version) === VERSION);
     await page.waitForFunction(() => window.__plan3d.metrics().renderedFrames > 5, null, { timeout: 60000 });
