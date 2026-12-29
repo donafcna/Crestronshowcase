@@ -46,6 +46,10 @@ Catégories : `chantier`, `eclairage`, `interfaces`, `vie-connectee`, `programme
 
 Pour un sous-titre séparé, ajouter `captionSource` avec le SRT local : une piste WebVTT est créée pour le navigateur. Pour un film dont les sous-titres sont déjà incrustés, définir `burnedCaptions: true` et ne pas ajouter de piste en double.
 
+### « Du plan à la lumière », version 2 (26/12/2026)
+
+Remontée en Full HD (1920 × 1080 et 1080 × 1920) à partir des enregistrements Lutron Designer 1920 × 1032 d’origine, à la place de l’accéléré 1388 × 810 agrandi, donc flou. Voix, musique et sous-titres inchangés. Le manifeste local de l’importateur pointe encore vers la version 1 : y remplacer les deux sources avant tout nouvel import complet, sinon l’ancien film revient. L’importateur accepte désormais les films jusqu’à 1080p.
+
 ## Vérification
 
 `npm run build`, `npm run lint`, puis `node scripts/test-av-channel.cjs` avec Playwright Core et Chrome disponibles. Variables optionnelles : `AV_CHANNEL_BASE`, `CHROME_PATH`, `AV_CHANNEL_QA_OUTPUT`.

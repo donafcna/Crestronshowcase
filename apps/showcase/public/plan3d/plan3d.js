@@ -23,7 +23,7 @@ import { createResidence } from './residence.js?v=2026-11-22-chalet-1';
 import { enrichRoom } from './room-features.js?v=2026-09-27-residence-1';
 import { furnishSpecialRoom } from './special-rooms.js?v=2026-09-17-rooms-1';
 import { createSalonPhoto } from './salon-photo.js?v=2026-11-28-1';
-import { createVillaPhoto } from './villa-photo.js?v=2026-12-25-shades-3';
+import { createVillaPhoto } from './villa-photo.js?v=2026-12-25-shades-4';
 import { PHOTO_ROOMS } from './villa-photo-layouts.js?v=2026-11-29-textile-1';
 import { createTVStage } from './tv-stage.js?v=2026-12-25-library-1';
 import { TV_PROGRAMMES, getTVProgramme } from './tv-library.js?v=2026-12-25-library-1';
@@ -856,10 +856,18 @@ export function createPlan3D(opts) {
         }
     }
     var lastFrame = 0, running = true, raf = 0, frames = [], renderedFrames = 0, quality = 1.5, slowFrames = 0;
+    var loopErrors = 0, contextLost = false;
+    // Perte du contexte WebGL (veille, reset GPU, partage d'écran) : on empêche l'abandon définitif, three.js
+    // recrée son état à la restauration ; le composant React surveille healthy() et reconstruit si besoin.
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); contextLost = true; console.warn('[Plan3D] contexte WebGL perdu'); });
+    canvas.addEventListener('webglcontextrestored', function () { contextLost = false; renderer.shadowMap.needsUpdate = true; console.warn('[Plan3D] contexte WebGL restauré'); });
     function loop(ts) {
         if (!running) return;
         raf = requestAnimationFrame(loop);
-        if (document.hidden) return;
+        if (document.hidden || contextLost) return;
+        try { frame(ts); } catch (e) { if (loopErrors++ < 3) console.error('[Plan3D] image abandonnée', e); }
+    }
+    function frame(ts) {
         var interval = 1000 / (cfg.fpsMax || 60), elapsed = ts - lastFrame;
         if (elapsed < interval - 1) return;
         lastFrame = ts - Math.max(0, elapsed % interval - 1);
@@ -1044,6 +1052,8 @@ export function createPlan3D(opts) {
         navigation: function () { return { phase: phase, walls: envelope.opacity, explosion: explosion, camera: camState.pos.toArray(), target: camState.tgt.toArray(), moving: !!tween, lamps: roomLights.map(function (l) { return l.intensity; }), day: dayCur, presentationFill: { hemi:hemi.intensity, fill:fill.intensity } }; },
         roomPoint: function (id) { var R = ROOMS[id]; if (!R) return null; var v = R.group.localToWorld(new THREE.Vector3(R.cfg.w * .6, .1, R.cfg.d * .8)).project(camera); return { x: (v.x + 1) * canvas.clientWidth / 2, y: (1 - v.y) * canvas.clientHeight / 2 }; },
         selectedRoom: function () { return selectedRoom && selectedRoom.id; },
+        healthy: function () { return !contextLost && !renderer.getContext().isContextLost(); },
+        renderedFrames: function () { return renderedFrames; },
         metrics: function () { var sorted = frames.slice().sort(function (a,b) { return a-b; }); return { frames: frames.length, renderedFrames:renderedFrames, medianMs: sorted[Math.floor(sorted.length / 2)] || 0, p95Ms: sorted[Math.floor(sorted.length * .95)] || 0, pixelRatio: renderer.getPixelRatio(), drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, zone: win, villaPhoto:villaPhoto?.metrics(), salonPhoto:salonPhoto?.metrics(), tv3D:tvStage?.metrics() }; },
         environment: function(){return {day:environmentDay,seconds:opts.environmentTime?.() ?? idle,cycleSeconds:environmentCycle,landscape:landscape?.metrics,facade:envelope.lighting()};},
         setDay: function(value){fixedDay=value===null?null:Math.max(0,Math.min(1,value));},

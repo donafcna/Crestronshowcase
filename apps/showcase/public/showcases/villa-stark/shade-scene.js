@@ -20,6 +20,13 @@
     Master:{side:'left',quad:[[844,194],[1674,37],[1674,700],[844,549]],texture:[789,224,46,139]},
     Bedroom:{side:'right',quad:[[1301,151],[1608,89],[1608,719],[1301,664]],texture:[1609,98,61,614]}
   };
+  // Voilage « privacy » (salon) : premier moteur, rideau translucide à chariots sur toute la baie,
+  // paquet hors champ à gauche ; matière procédurale (pas de rideau photographié dans cette pièce).
+  const VOILES={
+    Living:{side:'left',quad:[[0,64],[727,218],[727,575],[0,659]],material:'voile'}
+  };
+  // Réglage de la matière du voilage (densité crête / vallée / flanc, trame, ombre des plis).
+  const VOILE_LOOK=(typeof window!=='undefined'&&window.STARK_VOILE_LOOK)||{dens:[.58,.82,.66],weave:.55,valley:[.18,.06],base:'#efe8da'};
   function curtain(id,p){
     if(p<=0)return '';
     const cfg=CURTAINS[id],q=cfg.quad.map(([x,y])=>[x/16.72,y/9.41]);
@@ -40,7 +47,7 @@
   // déploiement depuis le bord d'attaque, ourlet lesté en retard, repos stable. Chargé à la
   // demande ; sans lui, l'ancien panneau à largeur variable sert de secours.
   let drapeLib=null;
-  import('/plan3d/curtain-reference.js?v=2026-12-25-drape-3').then(m=>{drapeLib=m;}).catch(()=>{drapeLib=false;});
+  import('/plan3d/curtain-reference.js?v=2026-12-25-drape-4').then(m=>{drapeLib=m;}).catch(()=>{drapeLib=false;});
   const drapes={},PLEATS=10,SUB=3;
   function pleatUnits(st,level){
     // Position des chariots (0 = paquet, 1 = course complète), cisaillée par le retard de l'ourlet.
@@ -49,8 +56,14 @@
     const u=[0];for(let k=0;k<PLEATS;k++)u.push(Math.min(1,Math.max(0,(st.carriers[k]*scale-.075)/.44)));
     return u;
   }
-  function renderCurtain(el,id,p){
-    const cfg=CURTAINS[id],q=cfg.quad.map(([x,y])=>[x/16.72,y/9.41]);
+  function renderCurtain(el,id,p,cfgOverride){
+    const cfg=cfgOverride||CURTAINS[id],q=cfg.quad.map(([x,y])=>[x/16.72,y/9.41]),voile=cfg.material==='voile',dkey=voile?id+'-voile':id;
+    if(!drapeLib&&voile){
+      // Secours sans le modèle à chariots : panneau translucide à largeur variable.
+      const a=cfg.side==='left'?0:1-p,b=cfg.side==='left'?p:1;
+      el.innerHTML=p>0?`<polygon points="${points([project(q,a,0),project(q,b,0),project(q,b,1),project(q,a,1)])}" fill="#f3eee3" fill-opacity=".48"/>`:'';
+      return;
+    }
     if(!drapeLib){
       if(!el.dataset.textured){
         const key='curtain-travel-'+id;
@@ -63,15 +76,32 @@
       el.querySelector('[data-curtain-edge]').setAttribute('d',p>0?'M'+xy(project(q,u,0))+'L'+xy(project(q,u,1)):'');
       return;
     }
-    let d=drapes[id];
+    let d=drapes[dkey];
     if(!d||d.el!==el||el.dataset.textured!=='pleats'){
-      const [tx,ty,tw,th]=cfg.texture;let html='<defs>';
-      for(let n=0;n<PLEATS*SUB;n++)html+=`<clipPath id="pleat-${id}-${n}"><polygon/></clipPath>`;
+      let html='<defs>';
+      for(let n=0;n<PLEATS*SUB;n++)html+=`<clipPath id="pleat-${dkey}-${n}"><polygon/></clipPath>`;
+      if(voile){
+        // Voile : crête claire, vallée plus dense ; trame fine ; le paysage reste lisible au travers.
+        html+=`<pattern id="voile-weave-${id}" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M1 0V3" stroke="#fff" stroke-width=".6" stroke-opacity=".5"/><path d="M0 1.5H3" stroke="#fff" stroke-width=".4" stroke-opacity=".3"/></pattern>`;
+        html+=`<linearGradient id="voile-light-${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffaf0" stop-opacity=".12"/><stop offset=".5" stop-color="#fffaf0" stop-opacity="0"/><stop offset="1" stop-color="#d8cfbf" stop-opacity=".16"/></linearGradient>`;
+        // Densité continue le long du pli : crête claire -> vallée dense -> crête (dégradés raccordés entre sous-bandes).
+        const dens=VOILE_LOOK.dens;
+        for(let j=0;j<SUB;j++)html+=`<linearGradient id="voile-dens-${id}-${j}" x1="0" y1="0" x2="1" y2="0"><stop stop-color="${VOILE_LOOK.base}" stop-opacity="${dens[j]}"/><stop offset="1" stop-color="${VOILE_LOOK.base}" stop-opacity="${dens[(j+1)%SUB]}"/></linearGradient>`;
+      }
       html+='</defs>';
-      for(let n=0;n<PLEATS*SUB;n++)html+=`<g data-pleat="${n}" clip-path="url(#pleat-${id}-${n})"><svg x="0" y="0" width="1" height="1" viewBox="${tx+(n%6)*tw/6} ${ty} ${tw/6} ${th}" preserveAspectRatio="none"><image href="assets/original/room-${id}.webp" width="1672" height="941"/></svg><polygon data-valley fill="#1a140d"/></g>`;
-      html+='<path data-curtain-edge fill="none" stroke="#3d3024" stroke-opacity=".25" stroke-width="2"/>';
+      for(let n=0;n<PLEATS*SUB;n++){
+        if(voile){
+          const j=n%SUB;
+          html+=`<g data-pleat="${n}" clip-path="url(#pleat-${dkey}-${n})"><polygon data-cloth fill="url(#voile-dens-${id}-${j})"/><polygon data-weave fill="url(#voile-weave-${id})" opacity="${VOILE_LOOK.weave}"/><polygon data-glow fill="url(#voile-light-${id})"/><polygon data-valley fill="#4a4134"/></g>`;
+        }else{
+          const [tx,ty,tw,th]=cfg.texture;
+          html+=`<g data-pleat="${n}" clip-path="url(#pleat-${dkey}-${n})"><svg x="0" y="0" width="1" height="1" viewBox="${tx+(n%6)*tw/6} ${ty} ${tw/6} ${th}" preserveAspectRatio="none"><image href="assets/original/room-${id}.webp" width="1672" height="941"/></svg><polygon data-valley fill="#1a140d"/></g>`;
+        }
+      }
+      html+=voile?'<path data-curtain-edge fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><path data-curtain-hem fill="none" stroke="#6b604f" stroke-opacity=".22" stroke-width="2"/>'
+                 :'<path data-curtain-edge fill="none" stroke="#3d3024" stroke-opacity=".25" stroke-width="2"/>';
       el.innerHTML=html;el.dataset.textured='pleats';
-      d=drapes[id]={el,drape:drapeLib.createCurtainDrape(),ts:null,p,raf:0};
+      d=drapes[dkey]={el,drape:drapeLib.createCurtainDrape(),ts:null,p,raf:0};
       d.drape.restart(p);
     }
     const now=performance.now(),dt=d.ts===null?0:(now-d.ts)/1000;d.ts=now;d.p=p;
@@ -89,18 +119,24 @@
         const g=groups[n],visible=Math.abs(bT-aT)>1e-4||Math.abs(bB-aB)>1e-4;
         g.style.display=visible?'':'none';if(!visible)continue;
         clips[n].setAttribute('points',poly.map(v=>v.join(',')).join(' '));
-        const xs=poly.map(v=>v[0]),ys=poly.map(v=>v[1]),left=Math.min(...xs),topY=Math.min(...ys),w=Math.max(...xs)-left,h=Math.max(...ys)-topY;
-        const svg=g.firstElementChild;svg.setAttribute('x',left);svg.setAttribute('y',topY);svg.setAttribute('width',w+1);svg.setAttribute('height',h+1);
+        const pts=poly.map(v=>v.join(',')).join(' ');
+        if(voile){g.querySelectorAll('[data-cloth],[data-weave],[data-glow]').forEach(e=>e.setAttribute('points',pts));}
+        else{
+          const xs=poly.map(v=>v[0]),ys=poly.map(v=>v[1]),left=Math.min(...xs),topY=Math.min(...ys),w=Math.max(...xs)-left,h=Math.max(...ys)-topY;
+          const svg=g.firstElementChild;svg.setAttribute('x',left);svg.setAttribute('y',topY);svg.setAttribute('width',w+1);svg.setAttribute('height',h+1);
+        }
         // Vallée du pli : plus sombre au centre d'un pli comprimé, détendue après relâchement.
         const valley=g.querySelector('[data-valley]');valley.setAttribute('points',poly.map(v=>v.join(',')).join(' '));
-        valley.setAttribute('opacity',(j===1?.16:.05)*st.folds[k]+.02);
+        valley.setAttribute('opacity',(voile?(j===1?VOILE_LOOK.valley[0]:VOILE_LOOK.valley[1]):(j===1?.16:.05))*st.folds[k]+(voile?.01:.02));
       }
     }
     const lead=map(top[PLEATS]),leadB=map(bot[PLEATS]);
     el.querySelector('[data-curtain-edge]').setAttribute('d',top[PLEATS]>.002?'M'+xy(project(q,lead,0))+'L'+xy(project(q,leadB,1)):'');
+    const hem=el.querySelector('[data-curtain-hem]');
+    if(hem){const a=map(0),b=leadB;hem.setAttribute('d',top[PLEATS]>.002?'M'+xy(project(q,a,1))+'L'+xy(project(q,b,1)):'');}
     // Le tissu finit de se poser après l'arrêt du moteur : quelques images de plus, puis repos.
     cancelAnimationFrame(d.raf);
-    if(st.energy>1e-4)d.raf=requestAnimationFrame(()=>{if(drapes[id]===d&&el.isConnected)renderCurtain(el,id,d.p);});
+    if(st.energy>1e-4)d.raf=requestAnimationFrame(()=>{if(drapes[dkey]===d&&el.isConnected)renderCurtain(el,id,d.p,cfgOverride);});
   }
   function project(q,u,v){
     const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1;
@@ -121,7 +157,10 @@
     if(type==='roman'){
       const gathered=(1-p)/ROMAN_SECTION;                        // sections déjà repliées (fractionnaire)
       const loops=Math.floor(gathered), partial=gathered-loops;
-      const stackTop=Math.max(0,p-loops*ROMAN_LOOP-partial*ROMAN_LOOP*.8);
+      // Le bas du store est toujours à p : près de l'ouverture, le paquet se comprime dans la hauteur
+      // disponible au lieu d'apparaître d'un coup sur 20 % de la baie (défaut vu Salle à manger à 1 %).
+      const natural=loops*ROMAN_LOOP+partial*ROMAN_LOOP*.8, squeeze=natural>p?p/natural:1, loopH=ROMAN_LOOP*squeeze;
+      const stackTop=Math.max(0,p-natural*squeeze);
       // Pan tendu : tissu, lumière traversante, creux de chaque baguette.
       out+=`<polygon points="${band(q,0,stackTop)}" fill="${fabric}"/><polygon points="${band(q,0,stackTop)}" fill="url(#${key}-light)"/>`;
       for(let f=ROMAN_SECTION;f<stackTop-.02;f+=ROMAN_SECTION){
@@ -131,7 +170,7 @@
       // Paquet de plis : boucles empilées sous le pan, la plus récente en cours de formation.
       let v=stackTop;
       for(let n=loops;n>=0;n--){
-        const h=n===loops?ROMAN_LOOP*partial*.8:ROMAN_LOOP; if(h<.002)continue;
+        const h=n===loops?loopH*partial*.8:loopH; if(h<.0015)continue;
         out+=`<polygon points="${band(q,v,v+h)}" fill="${fabric}"/><polygon points="${band(q,v,v+h)}" fill="url(#${key}-loop)"/>`;
         v+=h;
       }
@@ -145,8 +184,8 @@
     out+=`<path d="M${bl[0]},${bl[1]+4} L${br[0]},${br[1]+4}" stroke="#0e0c08" stroke-opacity=".34" stroke-width="7"/><path d="M${bl} L${br}" stroke="url(#${key}-bar)" stroke-width="4.2"/><path d="M${bl[0]},${bl[1]-1.4} L${br[0]},${br[1]-1.4}" stroke="#ffffff" stroke-opacity=".32" stroke-width=".8"/>`;
     return out;
   }
-  function fabricDefs(key,type){
-    const img=type==='roman'?'assets/textile/roman-linen.png':'assets/textile/blackout-twill.png',size=type==='roman'?34:28;
+  function fabricDefs(key,type,px=1){
+    const img=type==='roman'?'assets/textile/roman-linen.png':'assets/textile/blackout-twill.png',size=(type==='roman'?34:28)*px;
     let d=`<pattern id="${key}-fabric" width="${size}" height="${size}" patternUnits="userSpaceOnUse"><image href="${img}" width="${size}" height="${size}" preserveAspectRatio="none"/></pattern>`;
     if(type==='roman'){
       d+=`<linearGradient id="${key}-light" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#2a2218" stop-opacity=".30"/><stop offset=".08" stop-color="#6b5a44" stop-opacity=".10"/><stop offset=".5" stop-color="#6b5a44" stop-opacity=".04"/><stop offset=".92" stop-color="#6b5a44" stop-opacity=".12"/><stop offset="1" stop-color="#2a2218" stop-opacity=".32"/></linearGradient>`;
@@ -184,11 +223,48 @@
       const g=document.createElementNS(NS,'g');g.dataset.shade=type;g.setAttribute('mask','url(#shade-foreground)');svg.appendChild(g);
     }root.appendChild(svg);
   }
+  // Rideau à plis (ou voilage) dans un quadrilatère : plis à largeur légèrement variable, crête éclairée,
+  // vallée ombrée, ourlet et bord de fuite. Partagé par les cartes du GUI et la vue maison.
+  function curtainCloth(q,p,side,key,voile){
+    if(p<=0)return '';
+    const w=Math.max(.08,p),count=Math.max(2,Math.round((voile?9:11)*w)),pw=w/count;
+    const col=(a,b)=>points([project(q,a,0),project(q,b,0),project(q,b,1),project(q,a,1)]);
+    // Limites de plis contiguës, légèrement irrégulières (un rideau réel n'a jamais des plis identiques).
+    const bounds=[0];for(let i=1;i<count;i++)bounds.push(i*pw+Math.sin(i*2.3+(side==='left'?.4:1.1))*.22*pw);bounds.push(w);
+    let out='';
+    for(let i=0;i<count;i++){
+      const a0=bounds[i],b0=bounds[i+1],a=side==='left'?a0:1-b0,b=side==='left'?b0:1-a0;
+      out+=voile?`<polygon points="${col(a,b)}" fill="url(#${key}-voile)"/>`:`<polygon points="${col(a,b)}" fill="url(#${key}-fabric)"/><polygon points="${col(a,b)}" fill="url(#${key}-pleat)"/>`;
+    }
+    const u=side==='left'?w:1-w;
+    const hl=xy(project(q,side==='left'?0:u,1)),hr=xy(project(q,side==='left'?u:1,1)),e0=xy(project(q,u,0)),e1=xy(project(q,u,1));
+    out+=`<path d="M${hl} L${hr}" stroke="#000" stroke-opacity="${voile?.14:.38}" stroke-width="8"/>`;      // ourlet / ombre au sol
+    out+=`<path d="M${e0} L${e1}" stroke="${voile?'#fff':'#000'}" stroke-opacity="${voile?.35:.3}" stroke-width="${voile?3:5}"/>`;  // bord de fuite
+    return out;
+  }
+  function curtainDefs(key,voile){
+    if(voile)return `<linearGradient id="${key}-voile" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f6f1e6" stop-opacity=".55"/><stop offset=".35" stop-color="#f6f1e6" stop-opacity=".82"/><stop offset=".7" stop-color="#e9e1d1" stop-opacity=".6"/><stop offset="1" stop-color="#f6f1e6" stop-opacity=".9"/></linearGradient>`;
+    return `<linearGradient id="${key}-pleat" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#000" stop-opacity=".42"/><stop offset=".22" stop-color="#000" stop-opacity=".08"/><stop offset=".4" stop-color="#fff5e6" stop-opacity=".16"/><stop offset=".62" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>`;
+  }
+  // Vignette : même tissu que la scène, dans un rectangle plein (cartes Stores du GUI, baies de la vue maison).
+  const THUMB_Q=[[0,0],[100,0],[100,100],[0,100]];
+  function thumb(el,type,p,side,opts={}){
+    const key='thumb-'+(el.dataset.thumbKey||(el.dataset.thumbKey=Math.random().toString(36).slice(2,8))),px=opts.px||1;
+    let svg=el.querySelector('svg[data-thumb]');
+    if(!svg||svg.dataset.thumb!==type){
+      el.innerHTML=`<svg data-thumb="${type}" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true"><defs>${type==='curtain'?fabricDefs(key,'blackout',px)+curtainDefs(key,false):type==='voile'?curtainDefs(key,true):fabricDefs(key,type,px)}</defs><g data-cloth/></svg>`;
+      svg=el.querySelector('svg[data-thumb]');
+    }
+    const pp=Math.max(0,Math.min(1,p));
+    let html=type==='curtain'||type==='voile'?curtainCloth(THUMB_Q,pp,side||'left',key,type==='voile'):cloth(THUMB_Q,pp,type,key);
+    if(px!==1)html=html.replace(/stroke-width="([\d.]+)"/g,(m,n)=>`stroke-width="${(+n*px).toFixed(1)}"`);   // traits lisibles à l'échelle de la vignette
+    svg.querySelector('[data-cloth]').innerHTML=html;
+  }
   function render(root,id,rect,clip,foreground,states,v){
     if(root.dataset.sceneRoom!==id)build(root,id,rect,clip,foreground);
     const scale=Math.max(v.clientWidth/1672,v.clientHeight/941);
     Object.assign(root.style,{left:(v.clientWidth-1672*scale)/2+'px',top:(v.clientHeight-941*scale)/2+'px',width:1672*scale+'px',height:941*scale+'px',clipPath:'none',maskImage:'none'});
-    for(const type of (CURTAINS[id]?['roman','blackout']:['blackout','roman'])){const el=root.querySelector('[data-shade='+type+']'),p=Math.max(0,Math.min(1,states[type].pos/100));el.dataset.position=states[type].pos;el.dataset.motor=type==='blackout'&&CURTAINS[id]?'curtain':type;if(el.dataset.motor==='curtain')renderCurtain(el,id,p);else el.innerHTML=root._shadePanels.map(q=>cloth(q,p,type,'shade-'+type)).join('');}
+    for(const type of (CURTAINS[id]?['roman','blackout']:['blackout','roman'])){const el=root.querySelector('[data-shade='+type+']'),p=Math.max(0,Math.min(1,states[type].pos/100));el.dataset.position=states[type].pos;el.dataset.motor=type==='blackout'&&CURTAINS[id]?'curtain':type==='roman'&&VOILES[id]?'voile':type;if(el.dataset.motor==='curtain')renderCurtain(el,id,p);else if(el.dataset.motor==='voile')renderCurtain(el,id,p,VOILES[id]);else el.innerHTML=root._shadePanels.map(q=>cloth(q,p,type,'shade-'+type)).join('');}
   }
-  window.STARK_SHADES={render,hasCurtain:id=>Boolean(CURTAINS[id]),curtainSide:id=>CURTAINS[id]?.side,landscapeGeometry:root=>({panes:(root._shadePanels||[]).map(q=>q.map(xy)),foreground:root.querySelector('#shade-foreground')?.innerHTML||''})};
+  window.STARK_SHADES={render,thumb,hasCurtain:id=>Boolean(CURTAINS[id]),curtainSide:id=>CURTAINS[id]?.side,hasVoile:id=>Boolean(VOILES[id]),voileSide:id=>VOILES[id]?.side,landscapeGeometry:root=>({panes:(root._shadePanels||[]).map(q=>q.map(xy)),foreground:root.querySelector('#shade-foreground')?.innerHTML||''})};
 })();

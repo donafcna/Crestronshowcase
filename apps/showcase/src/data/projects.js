@@ -174,7 +174,7 @@ export const projects = [
 },
   {
     id: `villa-gemini-frequencetv`,
-    name: `Villa FTV`,
+    name: `Villa Crans`,
     status: `realisation`,
     client: `Propriétaire privé`,
     sectors: [`residentiel`],

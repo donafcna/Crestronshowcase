@@ -51,7 +51,7 @@ for (const item of manifest.videos) {
       if (variant.expectedSha256 && variant.expectedSha256 !== originalHash) throw new Error(`Source checksum mismatch: ${item.id}`);
       const original = probe(variant.source);
       const portrait = original.height > original.width;
-      const limits = portrait ? [720, 1280] : [1280, 720];
+      const limits = portrait ? [1080, 1920] : [1920, 1080];
       const name = `${item.id}-${variant.id}-${originalHash.slice(0, 10)}.mp4`;
       file = path.join(target, name);
       url = `/videos/av-channel/${name}`;

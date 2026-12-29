@@ -110,7 +110,8 @@ export const curtainReferenceShader = /* glsl */ `
   uniform float curtainStyle, curtainMaskReady;
   uniform vec2 curtainSpan;                 // rail y, floor y (photo coordinates)
   uniform vec4 curtainLeft, curtainRight;   // outer stack edge, inner stack edge, meeting point, texture repeats ; .z==.y = absent
-  uniform vec4 curtainSample;              // optional clean strip of the stack to sample (x0, x1, y0, y1) when a lamp or a seat crosses it
+  uniform vec4 curtainSample;
+  uniform vec4 curtainSampleRight;              // optional clean strip of the stack to sample (x0, x1, y0, y1) when a lamp or a seat crosses it
   uniform sampler2D curtainMaskMap;
 
   // Pleat geometry : screen distance from the jamb -> material coordinate, pleat index and local position.
@@ -129,7 +130,7 @@ export const curtainReferenceShader = /* glsl */ `
   }
 
   // One photographed panel. panel = (outer, inner, end, repeat) ; the cloth is drawn from the inner stack edge towards end.
-  vec3 photoPanel(vec3 behind, vec2 p, vec4 panel, float v) {
+  vec3 photoPanel(vec3 behind, vec2 p, vec4 panel, float v, vec4 smp) {
     float dir=sign(panel.z-panel.y);
     float extent=abs(panel.z-panel.y);
     if(extent<1e-4)return behind;
@@ -165,7 +166,7 @@ export const curtainReferenceShader = /* glsl */ `
     float column=min(panel.x,panel.y)+stackW*(.18+.64*across);
     float hem=(curtainSway.x*.06+trail*.06)*pow(v,5.)*sin(materialU*3.14159);
     float yy=clamp(p.y+hem*(curtainSpan.y-curtainSpan.x),curtainSpan.x,curtainSpan.y);
-    if(curtainSample.y>curtainSample.x){column=mix(curtainSample.x,curtainSample.y,across);yy=clamp(yy,curtainSample.z,curtainSample.w);}
+    if(smp.y>smp.x){column=mix(smp.x,smp.y,across);yy=clamp(yy,smp.z,smp.w);}
     vec2 cuv=vec2(column,1.-yy);
     vec3 photo=mix(texture2D(offMap,cuv).rgb,texture2D(dayMap,cuv).rgb,lightLevel);
     // Fine linen grain on top of the photographed shading, never flat.
@@ -188,8 +189,8 @@ export const curtainReferenceShader = /* glsl */ `
     float v=(p.y-curtainSpan.x)/max(curtainSpan.y-curtainSpan.x,1e-4);
     if(v<0.||v>1.)return behind;
     if(curtainMaskReady>.5 && texture2D(curtainMaskMap,vec2(p.x,1.-p.y)).r>.5)return behind;
-    behind=photoPanel(behind,p,curtainLeft,v);
-    behind=photoPanel(behind,p,curtainRight,v);
+    behind=photoPanel(behind,p,curtainLeft,v,curtainSample);
+    behind=photoPanel(behind,p,curtainRight,v,curtainSampleRight);
     return behind;
   }
 

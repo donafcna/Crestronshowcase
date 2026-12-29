@@ -47,13 +47,18 @@ button { font-family: inherit; }
 .win-lit { transition: opacity 0.8s ease, filter 0.8s ease; }
 .win-strip { pointer-events: none; opacity: 0; transition: opacity 0.8s; mix-blend-mode: screen;
   background: linear-gradient(180deg, var(--c) 0%, color-mix(in srgb, var(--c) 55%, transparent) 10%, transparent 60%); }
-.win-strip::before { content: ""; position: absolute; left: 4%; right: 4%; top: 3%; height: 3px; background: var(--c); box-shadow: 0 0 10px 2px var(--c); border-radius: 2px; }
+/* Ruban LED en corniche : nappe douce depuis le plafond, sans trait. */
+.win-strip::before { content: ""; position: absolute; left: 2%; right: 2%; top: 0; height: 26%; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 70%, transparent) 0%, color-mix(in srgb, var(--c) 30%, transparent) 45%, transparent 100%); filter: blur(2px); }
 .win-rgbw { pointer-events: none; opacity: 0; transition: opacity 0.8s; mix-blend-mode: screen;
   background: linear-gradient(0deg, var(--c) 0%, color-mix(in srgb, var(--c) 45%, transparent) 45%, transparent 100%); }
 .win { overflow: visible; }
 .win-lit { opacity: 0; transition: opacity 0.8s ease; }
 .win-clip { position: absolute; inset: 0; overflow: hidden; }
-.win-glow { opacity: 0; transition: opacity 0.8s, box-shadow 0.8s; border-radius: 4px; pointer-events: none; }
+/* Floraison lumineuse : rectangle flouté qui déborde légèrement sur la pierre, jamais de contour net. */
+.win-glow { opacity: 0; inset: -4% -3%; transition: opacity 0.8s, background 0.8s; border-radius: 10%; pointer-events: none; filter: blur(14px); mix-blend-mode: screen; }
+/* Nappe au sol sous la baie : lumière renvoyée par la terrasse, teinte du circuit dominant. */
+.win-spill { position: absolute; left: -14%; right: -14%; top: 92%; height: 70%; opacity: 0; transition: opacity 0.8s; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(ellipse 60% 100% at 50% 0%, color-mix(in srgb, var(--c) 55%, transparent) 0%, color-mix(in srgb, var(--c) 22%, transparent) 40%, transparent 72%); filter: blur(6px); }
 .win-shade { background: repeating-linear-gradient(180deg, #3A3328 0 4px, #27221A 4px 6px); opacity: 0.86; transform-origin: top; transform: scaleY(0); transition: transform 2s cubic-bezier(.4,0,.2,1); box-shadow: 0 2px 4px rgba(0,0,0,0.6); pointer-events: none; }
 .win-tv { left: 30%; top: 18%; width: 40%; height: 26%; background: linear-gradient(135deg, #3C7CFF, #9CC7F0); box-shadow: 0 0 18px 6px rgba(120,170,255,0.6); color: #fff; font-size: 9px; letter-spacing: 1px; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.6s; pointer-events: none; }
 .win-hvac { left: auto; top: 6%; right: 6%; width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: rgba(8,10,14,0.55); backdrop-filter: blur(3px); opacity: 0; transition: opacity 0.5s; pointer-events: none; }
@@ -66,7 +71,7 @@ button { font-family: inherit; }
 .win-chip .ico, .rv-climate .ico, .status-tile .ico { margin-left: 6px; }
 .rv-climate .ico { width: 18px; height: 18px; margin-right: 2px; }
 .status-tile .ico { width: 22px; height: 22px; vertical-align: -4px; }
-.win:hover .win-glow { box-shadow: 0 0 0 2px var(--gold-light) !important; opacity: 1 !important; }
+.win:hover { outline: 2px solid var(--gold-light); outline-offset: 1px; }
 .win-chip { position: absolute; left: 50%; bottom: -30px; transform: translateX(-50%); white-space: nowrap; padding: 4px 10px; border-radius: 14px; background: rgba(11,14,19,0.8); border: 1px solid rgba(201,163,92,0.5); color: var(--ivory); font-size: 11px; letter-spacing: 1.5px; opacity: 0; transition: opacity 0.25s; pointer-events: none; backdrop-filter: blur(6px); z-index: 5; }
 .win-chip b { color: var(--gold-light); font-weight: 500; margin-right: 8px; }
 .win:hover .win-chip { opacity: 1; }
@@ -251,8 +256,8 @@ button { font-family: inherit; }
 }
 .btn:active { box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 2px 6px rgba(0,0,0,0.45); transform: scale(0.97); }
 .btn.sel { background-color: var(--t-sel-bg); border-color: var(--t-accent); color: var(--t-sel-fg); box-shadow: var(--t-sel-shadow); }
-.btn.green { background-color: #1F7A4A; border-color: #2A9A5E; } .btn.green.sel { background-color: #2A9A5E; border-color: #4CC46A; color: #fff; box-shadow: 0 0 24px rgba(76,196,106,0.5); }
-.btn.red { background-color: #A3322A; border-color: #C8463C; } .btn.red.sel { background-color: #C8463C; border-color: #E0574B; color: #fff; box-shadow: 0 0 24px rgba(224,87,75,0.5); }
+.btn.green { background-color: #1F7A4A; border-color: #2A9A5E; color: #fff; } .btn.green.sel { background-color: #1C7F4A; border-color: #4CC46A; color: #fff; box-shadow: 0 0 24px rgba(76,196,106,0.5); }
+.btn.red { background-color: #A3322A; border-color: #C8463C; color: #fff; } .btn.red.sel { background-color: #B83D33; border-color: #E0574B; color: #fff; box-shadow: 0 0 24px rgba(224,87,75,0.5); }
 .btn.sq { width: 56px; padding: 0; font-size: 22px; }
 .btn.lg { height: 72px; font-size: 17px; }
 .btn img { width: 28px; height: 28px; filter: var(--t-icon-filter); }
