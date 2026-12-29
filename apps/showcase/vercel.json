@@ -45,6 +45,11 @@
   ],
   "redirects": [
     {
+      "source": "/plan3d/media/tennis-two-angles.mp4",
+      "destination": "/plan3d/media/tennis-extended-20261229.mp4",
+      "permanent": true
+    },
+    {
       "source": "/interfaces/yacht2/:path*",
       "destination": "/interfaces/yacht/:path*",
       "permanent": true

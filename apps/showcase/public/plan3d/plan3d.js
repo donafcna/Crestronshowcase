@@ -25,8 +25,8 @@ import { furnishSpecialRoom } from './special-rooms.js?v=2026-09-17-rooms-1';
 import { createSalonPhoto } from './salon-photo.js?v=2026-11-28-1';
 import { createVillaPhoto } from './villa-photo.js?v=2026-12-25-shades-4';
 import { PHOTO_ROOMS } from './villa-photo-layouts.js?v=2026-11-29-textile-1';
-import { createTVStage } from './tv-stage.js?v=2026-12-25-library-1';
-import { TV_PROGRAMMES, getTVProgramme } from './tv-library.js?v=2026-12-25-library-1';
+import { createTVStage } from './tv-stage.js?v=2026-12-29-tennis-1';
+import { TV_PROGRAMMES, getTVProgramme } from './tv-library.js?v=2026-12-29-tennis-1';
 import { addNaturalMotion } from './natural-motion.js?v=2026-11-22-villa-4';
 
 export function createPlan3D(opts) {

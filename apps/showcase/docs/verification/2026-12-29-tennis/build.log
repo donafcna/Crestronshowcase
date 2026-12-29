@@ -1,0 +1,64 @@
+
+> crestronshowcase@2.3.83 prebuild
+> node scripts/check-catalogue.mjs && node scripts/generate-sitemap.mjs
+
+Catalogue valide : 21 projets publics (3 en retrait), 17 simulateurs, 8 secteurs.
+sitemap.xml : 56 URLs
+
+> crestronshowcase@2.3.83 build
+> vite build
+
+vite v8.1.5 building client environment for production...
+[2K
+transforming...✓ 1929 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                  2.62 kB │ gzip:   1.05 kB
+dist/assets/VenuePhone-DHVJ1pOU.css             11.47 kB │ gzip:   3.28 kB
+dist/assets/AVChannel-CMNz_qDK.css              12.06 kB │ gzip:   3.14 kB
+dist/assets/HuddleRoomNyon-B_4RMUKw.css         12.75 kB │ gzip:   2.98 kB
+dist/assets/AppartementEauxVives-D-pMcsep.css   12.85 kB │ gzip:   2.87 kB
+dist/assets/SuitePalaceMontreux-BB4aT8qY.css    13.45 kB │ gzip:   3.05 kB
+dist/assets/HomeCinemaCologny-CcZjmK0c.css      14.00 kB │ gzip:   3.16 kB
+dist/assets/SiegeNyon-DDfkobd7.css              14.18 kB │ gzip:   3.00 kB
+dist/assets/AppartementCarouge-BLYszvcq.css     14.82 kB │ gzip:   3.21 kB
+dist/assets/VillaLeman-BBsoUSCJ.css             17.67 kB │ gzip:   3.46 kB
+dist/assets/CrestronHome-Diygzu_x.css           24.51 kB │ gzip:   4.85 kB
+dist/assets/index-B8qwBgMd.css                 211.50 kB │ gzip:  35.99 kB
+dist/assets/YachtMonaco-CLr4wh5r.js              0.25 kB │ gzip:   0.21 kB
+dist/assets/BoutiqueHermes-bdNBxxAr.js           0.26 kB │ gzip:   0.21 kB
+dist/assets/jsx-runtime-B6jttwkn.js              0.43 kB │ gzip:   0.30 kB
+dist/assets/rolldown-runtime-Bh1tDfsg.js         0.56 kB │ gzip:   0.36 kB
+dist/assets/LuxuryControl-CuN2cAjS.js            1.20 kB │ gzip:   0.73 kB
+dist/assets/VenuePhone-DwNsafJs.js               1.92 kB │ gzip:   0.85 kB
+dist/assets/react-CES6V0Ih.js                    7.53 kB │ gzip:   2.88 kB
+dist/assets/Contact-m1h6E_La.js                  7.91 kB │ gzip:   2.69 kB
+dist/assets/SushiBarKyoto-CgM2J0O0.js            7.94 kB │ gzip:   2.66 kB
+dist/assets/BoardroomFutureAV-Vl4z7Jsd.js       12.87 kB │ gzip:   3.03 kB
+dist/assets/VillaGemini-CPtDxB0V.js             14.39 kB │ gzip:   3.53 kB
+dist/assets/ClubEtoile-DwTZrrQw.js              14.70 kB │ gzip:   4.43 kB
+dist/assets/HomeCinemaCologny-qAIXn4-N.js       15.70 kB │ gzip:   4.66 kB
+dist/assets/HuddleRoomNyon-DcIhFezU.js          17.24 kB │ gzip:   5.06 kB
+dist/assets/HotelGeneva-EvDRRgB6.js             18.76 kB │ gzip:   5.92 kB
+dist/assets/AppartementEauxVives-6MimCP8f.js    18.96 kB │ gzip:   5.30 kB
+dist/assets/SuitePalaceMontreux-B7BUsGGT.js     20.76 kB │ gzip:   6.70 kB
+dist/assets/AppartementCarouge-B555eEZk.js      22.73 kB │ gzip:   5.96 kB
+dist/assets/AuditoriumRichmond-DHVCSY2Y.js      23.15 kB │ gzip:   5.31 kB
+dist/assets/browser-Nztc4jrW.js                 23.47 kB │ gzip:   8.85 kB
+dist/assets/ChaletZermatt-nR_T9U8y.js           23.54 kB │ gzip:   4.90 kB
+dist/assets/VillaLeman-Cy2mnMiH.js              23.74 kB │ gzip:   7.00 kB
+dist/assets/SiegeNyon-DKd3U9On.js               24.21 kB │ gzip:   6.46 kB
+dist/assets/AVChannel-D0uoTwBA.js               34.91 kB │ gzip:   8.76 kB
+dist/assets/CrestronHome-BvfkGAqk.js            40.42 kB │ gzip:  10.70 kB
+dist/assets/html2canvas-CRV6Yc1K.js            199.56 kB │ gzip:  46.78 kB
+dist/assets/ProjectSheet-Buv1iZMw.js           390.68 kB │ gzip: 123.03 kB
+dist/assets/index-vsZM3tc5.js                  510.94 kB │ gzip: 167.10 kB
+
+[PLUGIN_TIMINGS] Your build spent significant time in plugins. Here is a breakdown:
+  - vite:prepare-out-dir (31%)
+  - vite:asset (28%)
+  - vite:css-post (27%)
+  - vite:css (5%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ built in 10.05s

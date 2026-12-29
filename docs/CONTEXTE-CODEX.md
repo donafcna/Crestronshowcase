@@ -1,5 +1,9 @@
 # Reprise Codex — Crestron CH5 Cowork
 
+## 29/12/2026 — Tennis : remplacement global de la vidéo courte
+
+Demande explicite : utiliser le nouvel essai tennis reçu (15,041667 s, pas une minute) à la place des versions courtes du site. Catalogue TV partagé mis à jour vers `tennis-extended-20261229.mp4` ; ancienne adresse `tennis-two-angles.mp4` redirigée vers ce média unique et ancien fichier retiré. H.264 1080p, 24 i/s, silencieux, issu de l’original Runway HEVC 1080p ; imports versionnés pour le cache. Aucun changement de commandes, GUI ou matériel. Le sélecteur Programme TV reste retiré selon la décision du 25 décembre. Production payante et automatisation toujours en pause : cette publication ne valide pas un nouveau budget Runway. Recette : `apps/showcase/docs/verification/2026-12-29-tennis/README.md`.
+
 ## 25/12/2026 — Bibliothèque TV : aventures et ski
 
 Intégration demandée sur le site : film aventures 60,125 s, nouveau ski 10,042 s. Catalogue partagé et sélecteur Programme TV dans la colonne Villa FTV Smartphone ; source simulée synchronisée, quatre affectations par défaut conservées. Médias web silencieux en 720p. Tests locaux des cinq programmes, pause/reprise/arrêt, trois thèmes et deux modes ; autres supports préservés. Détails et état de publication : apps/showcase/docs/verification/2026-12-25-tv-library/README.md. Aucun déploiement matériel.

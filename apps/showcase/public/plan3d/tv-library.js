@@ -6,7 +6,7 @@ export const TV_PROGRAMMES = [
     title: { fr: 'Course automobile', en: 'Motor racing', de: 'Autorennen' } },
   { id: 'football', source: 3, file: 'football-pressing.mp4', seconds: 20,
     title: { fr: 'Football', en: 'Football', de: 'Fussball' } },
-  { id: 'tennis', source: 4, file: 'tennis-two-angles.mp4', seconds: 10,
+  { id: 'tennis', source: 4, file: 'tennis-extended-20261229.mp4', seconds: 15.041667,
     title: { fr: 'Tennis', en: 'Tennis', de: 'Tennis' } },
   { id: 'ski', source: 4, file: 'ski-alpin-v1.mp4', seconds: 10.042,
     title: { fr: 'Ski alpin', en: 'Alpine skiing', de: 'Ski alpin' } },
