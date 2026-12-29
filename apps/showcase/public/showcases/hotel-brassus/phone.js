@@ -20,7 +20,7 @@
  const content=document.querySelector('#content'),nav=document.querySelector('nav'),theme=document.querySelector('#theme');
 
  theme.value=['clair','sombre'].includes(params.get('theme'))?params.get('theme'):'actuel';document.body.dataset.theme=theme.value;theme.onchange=()=>{document.body.dataset.theme=theme.value};
- const emit=(focus=false)=>{const s=state[zone],active=cur(s);parent.postMessage({focus,channel:'hdh-demo',zone,area:layout[zone].areas[s.area],level:active.lights.reduce((a,b)=>a+b)/active.lights.length,scene:active.scene,blinds:s.blinds.length?s.blinds.reduce((a,b)=>a+b)/s.blinds.length:0},location.origin)};
+ const emit=(focus=false)=>{const s=state[zone],active=cur(s);parent.postMessage({focus,channel:'hdh-demo',zone,area:layout[zone].areas[s.area],level:active.lights.reduce((a,b)=>a+b)/active.lights.length,lights:[...active.lights],scene:active.scene,blinds:s.blinds.length?s.blinds.reduce((a,b)=>a+b)/s.blinds.length:0},location.origin)};
  const dialog = document.querySelector('#places');
  const currentPlace = document.querySelector('#current-place');
  const placeOptions = document.querySelector('#place-options');

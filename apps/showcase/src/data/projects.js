@@ -531,35 +531,35 @@ export const projects = [
   "year": "2026",
   "text": {
     "fr": {
-      "description": "GUI CH5 de l’Hôtel des Horlogers au Brassus, avec maquette 3D issue des plans fournis.",
-      "details": "Interface originale CH5 2.13.5 : bar, lobby, restaurant, salons, wellness et séminaires. Démonstration locale des commandes AV, éclairages, stores et température. Maquette 3D des niveaux documentés ; implantation globale, hauteurs et finitions interprétées.",
+      "description": "GUI CH5 de l’Hôtel des Horlogers au Brassus, sur décors photo qui suivent l’heure et les commandes.",
+      "details": "Interface originale CH5 2.13.5 : bar, lobby, restaurant, salons, wellness et séminaires. Démonstration locale des commandes AV, éclairages, stores et température. Sur smartphone, huit décors photo passent du jour à la nuit et réagissent aux éclairages et aux rideaux ; images d’illustration, pas des vues de l’hôtel.",
       "features": [
         "GUI CH5 original et trois thèmes",
         "Sept espaces de démonstration",
         "Audio, éclairages, stores et température",
-        "Maquette 3D par niveau, coupe et rotation",
+        "Décors photo de jour, au crépuscule et de nuit",
         "Démonstration sans connexion à l’hôtel"
       ]
     },
     "en": {
-      "description": "Original CH5 GUI for Hôtel des Horlogers in Le Brassus, with a 3D model based on the supplied plans.",
-      "details": "Original CH5 2.13.5 interface for the bar, lobby, restaurant, lounges, wellness and seminar rooms. Local simulation of AV, lighting, blinds and temperature. 3D reconstruction of documented levels; overall positioning, heights and finishes are interpretive.",
+      "description": "Original CH5 GUI for Hôtel des Horlogers in Le Brassus, set in photo scenes that follow the time of day and your commands.",
+      "details": "Original CH5 2.13.5 interface for the bar, lobby, restaurant, lounges, wellness and seminar rooms. Local simulation of AV, lighting, blinds and temperature. On smartphone, eight photo scenes move from day to night and respond to lighting and curtains; illustrative images, not views of the hotel.",
       "features": [
         "Original CH5 GUI and three themes",
         "Seven demonstration spaces",
         "Audio, lighting, blinds and temperature",
-        "3D levels, cutaway and orbit controls",
+        "Photo scenes by day, dusk and night",
         "Offline simulation, no hotel connection"
       ]
     },
     "de": {
-      "description": "Originale CH5-Oberfläche des Hôtel des Horlogers in Le Brassus mit 3D-Modell nach den bereitgestellten Plänen.",
-      "details": "Originale CH5-Oberfläche 2.13.5 für Bar, Lobby, Restaurant, Salons, Wellness und Seminarräume. Lokale Simulation von AV, Licht, Beschattung und Temperatur. 3D-Rekonstruktion dokumentierter Ebenen; Gesamtanordnung, Höhen und Materialien sind interpretiert.",
+      "description": "Originale CH5-Oberfläche des Hôtel des Horlogers in Le Brassus mit Fotoszenen, die der Tageszeit und den Befehlen folgen.",
+      "details": "Originale CH5-Oberfläche 2.13.5 für Bar, Lobby, Restaurant, Salons, Wellness und Seminarräume. Lokale Simulation von AV, Licht, Beschattung und Temperatur. Auf dem Smartphone wechseln acht Fotoszenen von Tag zu Nacht und reagieren auf Licht und Vorhänge; Symbolbilder, keine Ansichten des Hotels.",
       "features": [
         "Originale CH5-Oberfläche mit drei Designs",
         "Sieben Demonstrationsbereiche",
         "Audio, Licht, Beschattung und Temperatur",
-        "3D-Ebenen, Schnittansicht und Rotation",
+        "Fotoszenen bei Tag, Dämmerung und Nacht",
         "Simulation ohne Verbindung zum Hotel"
       ]
     }

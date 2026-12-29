@@ -1,7 +1,6 @@
 import { HotelBrassusBackground } from './HotelBrassusBackground';
 import { RestaurantBackground } from './RestaurantBackground';
-import { DayPhotoLayer } from './DayPhotoLayer';
-import { DAY_PHOTOS } from './dayPhoto';
+import { DayPhotoBackground } from './DayPhotoBackground';
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BackgroundVideo } from "./BackgroundVideo";
 import { LuxuryBackground } from "../ftv-luxury/LuxuryBackground";
@@ -41,7 +40,7 @@ export const plan3dEnabled = (projectId, device, windowW) =>
   PLAN3D_RULES.some((r) => (!r.device || r.device === device) &&
     (r.minWidth === undefined || windowW >= r.minWidth) && (r.maxWidth === undefined || windowW <= r.maxWidth));
 
-export const Plan3DBackground = (props) => props.projectId === 'hotel-brassus' ? <HotelBrassusBackground {...props} /> : props.projectId === 'sushi-bar-kyoto' ? <RestaurantBackground {...props} /> : VENUE_PROJECTS[props.projectId]
+export const Plan3DBackground = (props) => props.projectId === 'hotel-brassus' ? <DayPhotoBackground {...props} fallback={<HotelBrassusBackground {...props} />} /> : props.projectId === 'appartement-crans' ? <DayPhotoBackground {...props} fallback={<VillaPlan3DBackground {...props} />} /> : props.projectId === 'sushi-bar-kyoto' ? <RestaurantBackground {...props} /> : VENUE_PROJECTS[props.projectId]
   ? <VenueBackground {...props} />
   : LUXURY_MODELS[props.projectId]
   ? <LuxuryBackground {...props} />
@@ -250,7 +249,6 @@ const VillaPlan3DBackground = ({ projectId, stageRef, guiFrameRef, tourSessionRe
     <div className="plan3d-bg-container villa-entry-background" data-ready={ready} aria-hidden="true">
       <canvas ref={canvasRef} className="plan3d-bg-canvas" style={{ opacity: ready ? 1 : 0, transition: 'opacity .5s ease' }} />
       {!ready && <span className="luxury-background-loading">Chargement du décor…</span>}
-      {ready && DAY_PHOTOS[projectId] && <DayPhotoLayer projectId={projectId} stageRef={stageRef} guiFrameRef={guiFrameRef} tourSessionRef={tourSessionRef} />}
     </div>
     {projectId === 'villa-gemini-frequencetv' && ready && <button type="button" onClick={() => apiRef.current?.overview()} style={{position:'absolute',right:240,top:76,zIndex:4,padding:'8px 14px',borderRadius:20,border:'1px solid #ffffff35',background:'#141c24cc',color:'white',cursor:'pointer'}}>Vue générale</button>}
     </>
